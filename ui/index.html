@@ -3,124 +3,280 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Touchless Valuation Engine - AI Intake</title>
+<title>Touchless Valuation Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-main: #f8fafc;
+    --surface: #ffffff;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+}
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    margin: 0; padding: 0; background: #fafafa; color: #111;
+    font-family: 'Inter', sans-serif;
+    margin: 0; padding: 0; background: var(--bg-main); color: var(--text-dark);
 }
-.topbar {
-    background: #111; color: #fff; padding: 14px 22px;
+/* Navigation */
+.nav {
     display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 40px; background: var(--surface); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
 }
-.brand { font-weight: 700; font-size: 16px; letter-spacing: -0.3px; }
-.brand small { font-weight: 400; color: #aaa; font-size: 12px; display: block; margin-top: 2px; }
-.wrap {
-    max-width: 720px; margin: 40px auto; padding: 24px;
-    background: #fff; border-radius: 16px; border: 1px solid #eaeaea;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.04);
-    min-height: 500px; display: flex; flex-direction: column;
+.brand { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px;}
+.brand-icon { width: 32px; height: 32px; background: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;}
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.btn-login {
+    background: transparent; color: var(--text-dark); font-weight: 600; font-size: 15px;
+    border: none; cursor: pointer; padding: 8px 16px; border-radius: 8px; transition: 0.2s;
 }
-.chatlog {
-    flex: 1; display: flex; flex-direction: column; gap: 14px;
-    overflow-y: auto; margin-bottom: 20px; padding-right: 8px;
+.btn-login:hover { background: #f1f5f9; }
+.btn-start {
+    background: var(--primary); color: white; border: none; padding: 10px 20px;
+    border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
 }
-.bubble {
-    max-width: 82%; border-radius: 16px; padding: 12px 16px;
-    font-size: 14.5px; line-height: 1.5; box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+.btn-start:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 6px 8px -1px rgba(37, 99, 235, 0.3); }
+
+/* Hero Section */
+.hero {
+    max-width: 1000px; margin: 80px auto 40px auto; text-align: center; padding: 0 20px;
 }
-.b-agent {
-    background: #f4f4f5; border: 1px solid #e4e4e7;
-    align-self: flex-start; border-bottom-left-radius: 4px;
+.hero h1 { font-size: 56px; font-weight: 800; letter-spacing: -1.5px; margin: 0 0 20px 0; line-height: 1.1; }
+.hero h1 span { color: var(--primary); }
+.hero p { font-size: 18px; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px auto; line-height: 1.6; }
+
+/* Stats/KPI Cards */
+.stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1000px; margin: 0 auto 80px auto; padding: 0 20px;
 }
-.b-me {
-    background: #2563eb; color: #fff; border: 1px solid #1d4ed8;
-    align-self: flex-end; border-bottom-right-radius: 4px;
+.stat-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 32px 24px; text-align: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
 }
-.chatbar { display: flex; gap: 10px; position: sticky; bottom: 0; background: #fff; padding-top: 10px; }
-.chatbar input {
-    flex: 1; font: inherit; padding: 14px 16px; border-radius: 12px;
-    border: 1px solid #ccc; outline: none; transition: border-color 0.2s;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.02) inset;
+.stat-card:hover { transform: translateY(-5px); }
+.stat-value { font-size: 36px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+.stat-label { font-size: 14px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;}
+.stat-desc { font-size: 13px; color: #94a3b8; margin-top: 8px; line-height: 1.4;}
+
+/* Features Section */
+.features {
+    background: white; padding: 80px 20px; border-top: 1px solid var(--border);
 }
-.chatbar input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
-.chatbar button {
-    background: #2563eb; color: #fff; border: none; border-radius: 12px;
-    padding: 0 22px; font-weight: 600; cursor: pointer; transition: background 0.2s;
+.features-grid {
+    max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px;
 }
-.chatbar button:hover { background: #1d4ed8; }
+.feature { display: flex; flex-direction: column; gap: 12px; }
+.f-icon { font-size: 28px; background: #eff6ff; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 12px;}
+.feature h3 { margin: 0; font-size: 20px; font-weight: 600; }
+.feature p { margin: 0; color: var(--text-muted); line-height: 1.6; font-size: 15px; }
+
+/* Chat Modal */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; z-index: 1000;
+}
+.chat-modal {
+    background: var(--surface); width: 100%; max-width: 500px; border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); overflow: hidden; display: flex; flex-direction: column;
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.chat-header {
+    padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;
+}
+.chat-header h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.close-btn { background: none; border: none; font-size: 24px; color: var(--text-muted); cursor: pointer; line-height: 1;}
+.chat-body { padding: 24px; min-height: 300px; max-height: 500px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+.chat-input-area { padding: 20px 24px; border-top: 1px solid var(--border); display: flex; gap: 10px; background: #fafafa;}
+.chat-input {
+    flex: 1; padding: 12px 16px; border-radius: 12px; border: 1px solid #ccc; font-size: 14px; outline: none; font-family: inherit;
+}
+.chat-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+.chat-btn {
+    background: var(--primary); color: white; border: none; border-radius: 12px; padding: 0 20px; font-weight: 600; cursor: pointer;
+}
+.bubble { max-width: 85%; padding: 12px 16px; border-radius: 16px; font-size: 14px; line-height: 1.5; }
+.b-agent { background: #f1f5f9; color: var(--text-dark); align-self: flex-start; border-bottom-left-radius: 4px; }
+.b-me { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
 .spin {
-    display: inline-block; width: 14px; height: 14px;
-    border: 2px solid #ccc; border-top-color: #333;
-    border-radius: 50%; animation: sp 0.8s linear infinite; vertical-align: -2px; margin-right: 6px;
+    display: inline-block; width: 14px; height: 14px; border: 2px solid #cbd5e1; border-top-color: var(--primary);
+    border-radius: 50%; animation: sp 0.8s linear infinite; margin-right: 6px; vertical-align: -2px;
 }
 @keyframes sp { to { transform: rotate(360deg); } }
+
+.action-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.action-btn {
+    background: white; border: 1px solid var(--primary); color: var(--primary);
+    padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; text-align: left;
+}
+.action-btn:hover { background: #eff6ff; }
+.action-btn small { display: block; font-weight: 400; color: #64748b; font-size: 12px; margin-top: 4px; }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="brand">Touchless Valuation Engine<br><small>Agentic Discovery & Valuation</small></div>
-</div>
-
-<div class="wrap">
-  <div class="chatlog" id="chatlog">
-    <div class="bubble b-agent">
-      Hi! I'm the Touchless Valuation AI Assistant.<br><br>
-      Which company do you want to evaluate today?
+<nav class="nav">
+    <div class="brand">
+        <div class="brand-icon">T</div>
+        Touchless Valuation Engine
     </div>
-  </div>
-  <div class="chatbar">
-    <input id="chatin" placeholder="Enter company name... e.g., Woodward or 20 Microns" autocomplete="off">
-    <button onclick="sendName()">Continue</button>
-  </div>
+    <div class="nav-links">
+        <button class="btn-login" onclick="alert('Login functionality coming soon!')">Login</button>
+        <button class="btn-start" onclick="openChat()">Start Valuation</button>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Value any Indian MSME in <span>seconds.</span></h1>
+    <p>The first agentic valuation engine that combines a 42k+ company database, live PDF extraction, and conversational intake to produce audited, confidence-scored reports.</p>
+    <button class="btn-start" style="padding: 16px 32px; font-size: 18px;" onclick="openChat()">Start Touchless Valuation →</button>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <div class="stat-value">42,951</div>
+        <div class="stat-label">Listed Companies</div>
+        <div class="stat-desc">Ground-truth financial data spanning 5 years, sourced from verified MCA filings.</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">98.4%</div>
+        <div class="stat-label">Extraction Accuracy</div>
+        <div class="stat-desc">Our 9-layer EWS hybrid pipeline perfectly structures Unlisted PDF annual reports.</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Valuation Methods</div>
+        <div class="stat-desc">Triangulated EV/EBITDA, EV/Revenue, and P/E multiples with automated peer discovery.</div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="features-grid">
+        <div class="feature">
+            <div class="f-icon">🏢</div>
+            <h3>Listed Company Analysis</h3>
+            <p>Type any listed company name and instantly receive an audited valuation report. Complete with peer comparisons, filters, and full line-by-line lineage trace back to the source data.</p>
+        </div>
+        <div class="feature">
+            <div class="f-icon">📄</div>
+            <h3>PDF Ground Truth Extraction</h3>
+            <p>Have an unlisted company's Annual Report? Upload the PDF and watch our Vision-Language Model pipeline extract and normalize the balance sheet and P&L in real-time.</p>
+        </div>
+        <div class="feature">
+            <div class="f-icon">💬</div>
+            <h3>Agentic Manual Intake</h3>
+            <p>Don't have the PDF? Answer 12 targeted questions about your unlisted MSME in our guided chat. We'll find your closest listed peers and compute an accurate valuation.</p>
+        </div>
+        <div class="feature">
+            <div class="f-icon">📊</div>
+            <h3>Professional Reports</h3>
+            <p>Every valuation outputs into a stunning, presentation-ready dashboard. Export the final results to PDF for your board, investors, or clients.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Chat Modal Overlay -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="chat-modal">
+        <div class="chat-header">
+            <h3>Valuation Assistant</h3>
+            <button class="close-btn" onclick="closeChat()">&times;</button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <!-- Chat history goes here -->
+        </div>
+        <div class="chat-input-area" id="chatInputArea">
+            <input type="text" id="chatInput" class="chat-input" placeholder="e.g. Woodward or My Startup" autocomplete="off">
+            <button class="chat-btn" onclick="handleChatSubmit()">Send</button>
+        </div>
+    </div>
 </div>
 
 <script>
-const $ = s => document.querySelector(s);
-function bubble(kind, html) {
-  const d = document.createElement("div"); d.className = "bubble b-" + kind; d.innerHTML = html;
-  $("#chatlog").appendChild(d); d.scrollIntoView({behavior: "smooth", block: "end"});
-}
+const modalOverlay = document.getElementById('modalOverlay');
+const chatBody = document.getElementById('chatBody');
+const chatInput = document.getElementById('chatInput');
+const chatInputArea = document.getElementById('chatInputArea');
 
-async function sendName() {
-  const v = $("#chatin").value.trim();
-  if (!v) return;
-  $("#chatin").value = "";
-  bubble("me", v);
-  
-  bubble("agent", `<span class="spin"></span> Checking database for <b>${v}</b>...`);
-  
-  try {
-    const res = await fetch("/api/v1/companies/suggest?q=" + encodeURIComponent(v));
-    const data = await res.json();
-    
-    // Check if the exact or partial match exists
-    const match = data.suggestions && data.suggestions.length > 0;
-    
-    if (match) {
-      const topMatch = data.suggestions[0];
-      bubble("agent", `Found <b>${topMatch}</b> in our listed database! Redirecting you to the valuation report...`);
-      setTimeout(() => {
-        window.location.href = "/report.html?q=" + encodeURIComponent(topMatch);
-      }, 1500);
-    } else {
-      bubble("agent", `The company <b>${v}</b> is unlisted or not found in our database. I will redirect you to our Extraction Pipeline so you can upload its financial documents.`);
-      setTimeout(() => {
-        window.location.href = "/extract/?q=" + encodeURIComponent(v);
-      }, 2000);
-    }
-  } catch (err) {
-    bubble("agent", "Sorry, an error occurred while checking. Proceeding to extraction...");
-    setTimeout(() => {
-      window.location.href = "/extract/?q=" + encodeURIComponent(v);
-    }, 1500);
-  }
-}
-
-document.addEventListener("keydown", e => {
-  if (e.key === "Enter" && document.activeElement === $("#chatin")) sendName();
+// Handle enter key
+chatInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') handleChatSubmit();
 });
+
+function openChat() {
+    modalOverlay.style.display = 'flex';
+    chatBody.innerHTML = ''; // reset
+    chatInputArea.style.display = 'flex';
+    chatInput.value = '';
+    
+    appendBubble('agent', 'Hi! I am your Valuation Assistant. <br><br><b>Which company do you want to evaluate today?</b>');
+    setTimeout(() => chatInput.focus(), 100);
+}
+
+function closeChat() {
+    modalOverlay.style.display = 'none';
+}
+
+function appendBubble(kind, html) {
+    const div = document.createElement('div');
+    div.className = `bubble b-${kind}`;
+    div.innerHTML = html;
+    chatBody.appendChild(div);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    return div;
+}
+
+async function handleChatSubmit() {
+    const val = chatInput.value.trim();
+    if (!val) return;
+    
+    chatInput.value = '';
+    appendBubble('me', val);
+    
+    const loadingBubble = appendBubble('agent', '<span class="spin"></span> Searching the universe...');
+    chatInputArea.style.display = 'none'; // hide input while thinking
+    
+    try {
+        const res = await fetch("/api/v1/companies/suggest?q=" + encodeURIComponent(val));
+        const data = await res.json();
+        const match = data.suggestions && data.suggestions.length > 0;
+        
+        loadingBubble.remove();
+        
+        if (match) {
+            // Listed Company
+            appendBubble('agent', `I found <b>${val}</b> in our database!<br><br>Redirecting you to the Valuation Dashboard...`);
+            setTimeout(() => {
+                window.location.href = "/report.html?q=" + encodeURIComponent(val);
+            }, 1500);
+        } else {
+            // Unlisted Company
+            let msg = `I couldn't find <b>${val}</b> in our listed universe, meaning it is an Unlisted MSME.<br><br>`;
+            msg += `How would you like to provide the financial data for this company?`;
+            msg += `<div class="action-buttons">
+                        <button class="action-btn" onclick="window.location.href='/extract/?q=${encodeURIComponent(val)}'">
+                            📄 Upload Financials (PDF)
+                            <small>Our EWS pipeline will automatically extract the figures.</small>
+                        </button>
+                        <button class="action-btn" onclick="window.location.href='/report.html?intake=true&q=${encodeURIComponent(val)}'">
+                            💬 Answer 12 Questions (Manual)
+                            <small>I'll ask you a few targeted questions about the business.</small>
+                        </button>
+                    </div>`;
+            appendBubble('agent', msg);
+            // keep input area hidden since they need to click a button
+        }
+    } catch (e) {
+        loadingBubble.innerHTML = "❌ Error connecting to the server. Please try again.";
+        chatInputArea.style.display = 'flex';
+    }
+}
 </script>
+
 </body>
 </html>

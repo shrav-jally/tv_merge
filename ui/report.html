@@ -350,7 +350,13 @@ $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")runValuation();});
 // Auto-run if passed via query parameter
 const urlParams = new URLSearchParams(window.location.search);
 const queryQ = urlParams.get('q');
-if (queryQ) {
+const queryIntake = urlParams.get('intake');
+
+if (queryIntake === 'true') {
+  setTimeout(() => {
+    startIntake();
+  }, 100);
+} else if (queryQ) {
   setTimeout(() => {
     $("#q").value = queryQ;
     runValuation();
