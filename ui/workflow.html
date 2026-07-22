@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Touchless Valuation - Vertical Interactive Agentic Flow</title>
+  <style>
+    :root {
+      --bg: #f7f2e9;
+      --ink: #112742;
+      --muted: #4d627c;
+      --card: #ffffff;
+      --line: #cfddec;
+      --primary: #154b82;
+      --agent: #2e7d4f;
+      --api: #b16e2d;
+      --decision: #8f5d1e;
+      --fallback: #b6523f;
+      --engine: #1f7082;
+      --active: #2a68cc;
+      --shadow: 0 12px 28px rgba(18, 40, 69, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Aptos", "Segoe UI", Calibri, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, #ffe6c8 0%, transparent 26%),
+        radial-gradient(circle at 86% 11%, #dae8ff 0%, transparent 29%),
+        linear-gradient(180deg, #fbf8f3 0%, var(--bg) 100%);
+    }
+
+    .page {
+      width: min(1320px, 96vw);
+      margin: 16px auto 28px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #143861 0%, #1b5a97 60%, #2675b7 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      top: -110px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.22), rgba(255,255,255,0));
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(22px, 2.8vw, 34px);
+      line-height: 1.12;
+    }
+
+    .hero p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #eaf3ff;
+      max-width: 940px;
+    }
+
+    .chips {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.12);
+      color: #f3f8ff;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .left-pane {
+      display: grid;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #d6e3f1;
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: var(--shadow);
+      width: fit-content;
+    }
+
+    .tab-btn {
+      border: 1px solid #c8d8ea;
+      background: #f4f8fd;
+      color: #2d5078;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      border-color: #1d5793;
+      background: linear-gradient(180deg, #2367ad, #1b548d);
+      color: #fff;
+    }
+
+    .timeline-shell,
+    .side {
+      background: var(--card);
+      border: 1px solid #d6e3f1;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .view-panel.hidden {
+      display: none;
+    }
+
+    .timeline-shell {
+      padding: 16px;
+      min-height: 0;
+    }
+
+    .flowchart-shell {
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid #d6e3f1;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: auto;
+    }
+
+    .flowchart-shell h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: #1a4a7a;
+    }
+
+    .flowchart-canvas {
+      min-height: 520px;
+      border: 1px solid #dce7f3;
+      border-radius: 12px;
+      background:
+        linear-gradient(#f8fbff 1px, transparent 1px),
+        linear-gradient(90deg, #f8fbff 1px, transparent 1px),
+        #ffffff;
+      background-size: 22px 22px;
+      padding: 10px;
+      overflow: auto;
+    }
+
+    #flowchartSvg {
+      width: 100%;
+      min-width: 760px;
+      display: block;
+    }
+
+    .flow-note {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: #4c6280;
+    }
+
+    .timeline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timeline-head h2 {
+      margin: 0;
+      font-size: 17px;
+      color: #1a4a7a;
+    }
+
+    .legend {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .legend span {
+      border: 1px solid #d4e2f0;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 11px;
+      color: #355273;
+      background: #fff;
+    }
+
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 72vh;
+      overflow-y: auto;
+      padding-right: 6px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .stage-group {
+      border: 1px solid #d6e3f1;
+      border-radius: 12px;
+      background: #fbfdff;
+      overflow: hidden;
+    }
+
+    .stage-group.active {
+      border-color: #9fbfe5;
+      box-shadow: 0 8px 16px rgba(34, 86, 147, 0.1);
+      background: #f7fbff;
+    }
+
+    .stage-toggle {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid #dbe7f4;
+      background: linear-gradient(180deg, #f7fbff, #eef5fd);
+      color: #1a4a7a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stage-toggle .left {
+      display: grid;
+      gap: 2px;
+      text-align: left;
+    }
+
+    .stage-toggle .left small {
+      font-size: 11px;
+      color: #4b6584;
+      font-weight: 600;
+    }
+
+    .stage-toggle .chev {
+      font-size: 14px;
+      color: #4f6b88;
+      transition: transform 120ms ease;
+    }
+
+    .stage-group.active .stage-toggle .chev {
+      transform: rotate(90deg);
+      color: #1e5ec0;
+    }
+
+    .stage-steps {
+      list-style: none;
+      margin: 0;
+      padding: 10px 10px 10px 28px;
+      position: relative;
+      display: grid;
+      gap: 10px;
+    }
+
+    .stage-steps::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, #9eb5d1, #d4e1ef);
+    }
+
+    .stage-steps.collapsed {
+      display: none;
+    }
+
+    .step {
+      position: relative;
+      padding: 0 0 12px 20px;
+      opacity: .56;
+      transform: translateX(0);
+      transition: opacity .22s ease, transform .22s ease;
+    }
+
+    .step:last-child { padding-bottom: 0; }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      left: -13px;
+      top: 14px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid #9eb8d4;
+      background: #fff;
+      z-index: 1;
+    }
+
+    .step-card {
+      border: 1px solid #d9e6f3;
+      border-left: 5px solid #8aa8ca;
+      background: #fcfdff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .step-card .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .step-card .badge {
+      border: 1px solid #c9d9ea;
+      border-radius: 999px;
+      padding: 3px 7px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #2f4f71;
+      text-transform: uppercase;
+      background: #f4f8fd;
+    }
+
+    .step-card h3 {
+      margin: 0;
+      font-size: 14px;
+      color: #163f6b;
+      line-height: 1.25;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 12px;
+      color: #3f5878;
+      line-height: 1.45;
+    }
+
+    .step-body {
+      display: block;
+      margin-top: 6px;
+    }
+
+    .meta {
+      margin-top: 7px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 11px;
+      color: #4b6280;
+    }
+
+    .meta div {
+      border: 1px dashed #cfdeec;
+      border-radius: 8px;
+      padding: 6px;
+      background: #f9fcff;
+    }
+
+    .step.active {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+
+    .step.active::before {
+      border-color: var(--active);
+      background: #dbe8fb;
+      box-shadow: 0 0 0 5px rgba(42,104,204,.16);
+    }
+
+    .step.past { opacity: .86; }
+
+    .step.active .step-card {
+      border-color: #a9c5eb;
+      border-left-color: var(--active);
+      box-shadow: 0 8px 18px rgba(34, 86, 147, 0.14);
+      background: #f7fbff;
+    }
+
+    .step.type-agent .step-card { border-left-color: var(--agent); }
+    .step.type-api .step-card { border-left-color: var(--api); }
+    .step.type-decision .step-card { border-left-color: var(--decision); }
+    .step.type-fallback .step-card { border-left-color: var(--fallback); }
+    .step.type-engine .step-card { border-left-color: var(--engine); }
+
+    .side {
+      position: sticky;
+      top: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      max-height: calc(100vh - 24px);
+      overflow-y: auto;
+    }
+
+    .side h3 {
+      margin: 0;
+      font-size: 15px;
+      color: #17466f;
+    }
+
+    .muted {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .scenario {
+      display: grid;
+      gap: 8px;
+    }
+
+    .scenario label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #d3e0ef;
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 12px;
+      color: #2e4d6f;
+      background: #f8fbff;
+      cursor: pointer;
+    }
+
+    .scenario input { margin: 0; }
+
+    .btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid #b8cde5;
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #214a76;
+      background: linear-gradient(180deg, #fff, #f1f6fd);
+      cursor: pointer;
+    }
+
+    button:hover { transform: translateY(-1px); }
+
+    button.primary {
+      color: #fff;
+      border-color: #1d5793;
+      background: linear-gradient(180deg, #2367ad, #1b548d);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .kpi {
+      border: 1px solid #d2e0ef;
+      border-radius: 10px;
+      text-align: center;
+      padding: 8px;
+      background: #f8fbff;
+    }
+
+    .kpi strong {
+      display: block;
+      color: #163f6a;
+      font-size: 17px;
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+
+    .kpi span {
+      font-size: 11px;
+      color: #4e6785;
+    }
+
+    .detail {
+      border: 1px solid #d5e2f1;
+      border-radius: 10px;
+      background: #f9fcff;
+      padding: 10px;
+      font-size: 12px;
+      color: #2f4f73;
+      line-height: 1.45;
+      min-height: 160px;
+    }
+
+    .detail .title {
+      color: #19456f;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+      .detail-grid {
+        margin-top: 8px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+
+      .detail-item {
+        border: 1px dashed #cfdeec;
+        border-radius: 8px;
+        padding: 7px;
+        background: #ffffff;
+        font-size: 11.5px;
+        color: #32506f;
+        line-height: 1.35;
+      }
+
+      .detail-item strong {
+        display: block;
+        color: #1b466f;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.2px;
+        margin-bottom: 2px;
+      }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #d5e2f1;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 6px 14px rgba(20, 43, 72, 0.06);
+    }
+
+    .card h4 {
+      margin: 0 0 7px;
+      color: #1a476f;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+      color: #3a5678;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 1080px) {
+      .layout { grid-template-columns: 1fr; }
+      .side { position: static; }
+    }
+
+    @media (max-width: 620px) {
+      .btns { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: 1fr; }
+      .meta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>Touchless Valuation - Vertical Interactive Agentic Flow</h1>
+      <p>A cleaner step-by-step experience showing agent orchestration, broad extraction (financial + company + governance), listed/unlisted automation, and deterministic valuation output.</p>
+      <div class="chips">
+        <span class="chip">Source: TV_New verison.xlsx</span>
+        <span class="chip">Peer Priority: Industry -> Sector -> Size/Scale -> Geography</span>
+        <span class="chip">Valuation: EV/EBITDA Primary | EV/Revenue Fallback</span>
+      </div>
+    </header>
+
+    <section class="layout">
+      <section class="left-pane">
+        <div class="view-tabs">
+          <button id="tabTimeline" class="tab-btn active" type="button">Vertical Timeline</button>
+          <button id="tabFlowchart" class="tab-btn" type="button">Flowchart View</button>
+        </div>
+
+        <section id="timelinePanel" class="timeline-shell view-panel">
+          <div class="timeline-head">
+            <h2>End-to-End Agentic Timeline</h2>
+            <div class="legend">
+              <span>Agent</span>
+              <span>API</span>
+              <span>Decision</span>
+              <span>Fallback</span>
+              <span>Engine</span>
+            </div>
+          </div>
+          <ol class="timeline" id="timeline"></ol>
+        </section>
+
+        <section id="flowchartPanel" class="flowchart-shell view-panel hidden">
+          <h2>Agentic Flowchart</h2>
+          <p class="flow-note">Flowchart notation: rounded process blocks, diamond decisions, I/O slanted blocks, fallback hexagons, and explicit PDF input/output documents.</p>
+          <div class="flowchart-canvas">
+            <svg id="flowchartSvg" viewBox="0 0 820 560" aria-label="Agentic flowchart"></svg>
+          </div>
+        </section>
+      </section>
+
+      <aside class="side">
+        <h3>Simulation Controls</h3>
+        <p class="muted">Play through the adaptive flow. If listed API does not return peers, fallback derives nearest listed peer from report context and continues.</p>
+
+        <div class="btns">
+          <button id="prevBtn">Previous</button>
+          <button id="nextBtn">Next</button>
+          <button id="playBtn" class="primary">Play</button>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><strong id="kStep">1/14</strong><span>Current Step</span></div>
+          <div class="kpi"><strong id="kProgress">7%</strong><span>Progress</span></div>
+          <div class="kpi"><strong id="kMode">Adaptive</strong><span>Route</span></div>
+          <div class="kpi"><strong id="kHuman">Yes</strong><span>HITL Required</span></div>
+        </div>
+
+        <div id="detailBox" class="detail"></div>
+      </aside>
+    </section>
+
+  </main>
+
+  <script>
+    const baseSteps = [
+      {
+        id: 's1',
+        type: 'agent',
+        stage: 'Stage 1',
+        title: 'Interview Agent Intake',
+        detail: 'User submits company name. Agent starts guided interview and checks annual report availability.',
+        api: 'None',
+        decision: 'Open valuation session'
+      },
+      {
+        id: 's2',
+        type: 'decision',
+        stage: 'Stage 1',
+        title: 'Annual Report Available?',
+        detail: 'Decision node that branches into extraction-enabled flow; unlisted companies must provide report PDF.',
+        api: 'None',
+        decision: 'Listed + No report: limited API route; Unlisted + No report: block and request PDF upload'
+      },
+      {
+        id: 's3',
+        type: 'agent',
+        stage: 'Stage 1',
+        title: 'Company Intelligence Extractor Agent',
+        detail: 'When report/data is present, extractor pulls financial, company profile, and governance fields with confidence tags.',
+        api: 'In-house Financial Data Extractor API',
+        decision: 'Flag uncertain Stage 1 fields for user check'
+      },
+      {
+        id: 's4',
+        type: 'api',
+        stage: 'Stage 1',
+        title: 'Parallel API Enrichment',
+        detail: 'System enriches target profile in parallel using external providers for finance, company, and governance context.',
+        api: 'D&B + Karza',
+        decision: 'Merge and preserve source precedence'
+      },
+      {
+        id: 's5',
+        type: 'agent',
+        stage: 'Stage 1',
+        title: 'Reflection Agent and User Confirmation',
+        detail: 'Agent reflects extracted profile, asks only unresolved fields, and captures user correction.',
+        api: 'None',
+        decision: 'Mandatory approval checkpoint'
+      },
+      {
+        id: 's6',
+        type: 'agent',
+        stage: 'Stage 2',
+        title: 'Peer Discovery Agent',
+        detail: 'Peer search runs in strict priority order: Industry, Sector, Size/Scale, Geography.',
+        api: 'Karza',
+        decision: 'Rank peer candidates by priority fit'
+      },
+      {
+        id: 's7',
+        type: 'decision',
+        stage: 'Stage 2',
+        title: 'Listed Company Check',
+        detail: 'System decides listed direct route vs unlisted fallback route.',
+        api: 'Karza listed signal',
+        decision: 'Listed or unlisted routing'
+      }
+    ];
+
+    const routeSteps = [
+      {
+        id: 's8',
+        type: 'api',
+        stage: 'Stage 2',
+        title: 'Listed API Peer Pull',
+        detail: 'System first attempts to fetch peers from listed-company APIs using available company context.',
+        api: 'Karza',
+        decision: 'If peers found, continue; if not found, trigger nearest-listed fallback method'
+      },
+      {
+        id: 's8u',
+        type: 'fallback',
+        stage: 'Stage 2',
+        title: 'Fallback: Nearest Listed Peer Method',
+        detail: 'If peer set is not found in listed APIs, extractor derives nearest listed peer from report context, then listed API data is reused for downstream steps.',
+        api: 'In-house Financial Data Extractor API',
+        decision: 'Fallback executes only when listed API peer pull is empty'
+      }
+    ];
+
+    const endSteps = [
+      {
+        id: 's9',
+        type: 'agent',
+        stage: 'Stage 3',
+        title: 'Peer Data and Governance Extraction Agent',
+        detail: 'Collects peer financial, company, and governance signals using API-first policy. Extractor used only when required.',
+        api: 'Karza primary, Financial Extractor fallback',
+        decision: 'Gap-fill only if completeness threshold not met'
+      },
+      {
+        id: 's10',
+        type: 'engine',
+        stage: 'Stage 4',
+        title: 'Valuation Engine',
+        detail: 'Deterministic calculations: EV/EBITDA primary, EV/Revenue fallback, net-debt bridge to equity.',
+        api: 'None',
+        decision: 'No AI reasoning in core formula'
+      },
+      {
+        id: 's11',
+        type: 'engine',
+        stage: 'Stage 4',
+        title: 'Confidence Scoring',
+        detail: 'Confidence is scored using peer quality, completeness, recency, and convergence factors.',
+        api: 'Internal scoring service',
+        decision: 'Medium/low confidence requires manual review'
+      },
+      {
+        id: 's12',
+        type: 'engine',
+        stage: 'Stage 4',
+        title: 'Final Valuation Report',
+        detail: 'Final output includes valuation range, assumptions, company/governance context, and source traceability.',
+        api: 'Reporting service',
+        decision: 'Automated release after integrity checks'
+      }
+    ];
+
+    let mode = 'adaptive';
+    let flow = [];
+    let idx = 0;
+    let timer = null;
+    let activeView = 'timeline';
+    let stageCollapsed = {};
+
+    const timeline = document.getElementById('timeline');
+    const flowchartSvg = document.getElementById('flowchartSvg');
+    const detailBox = document.getElementById('detailBox');
+    const kStep = document.getElementById('kStep');
+    const kProgress = document.getElementById('kProgress');
+    const kMode = document.getElementById('kMode');
+    const kHuman = document.getElementById('kHuman');
+    const tabTimeline = document.getElementById('tabTimeline');
+    const tabFlowchart = document.getElementById('tabFlowchart');
+    const timelinePanel = document.getElementById('timelinePanel');
+    const flowchartPanel = document.getElementById('flowchartPanel');
+
+    const stageDescriptions = {
+      'Stage 1': 'Interview intake, extraction, enrichment, and baseline confirmation.',
+      'Stage 2': 'Peer discovery with API-first pull and nearest-listed fallback when peers are not found.',
+      'Stage 3': 'Peer financial, company, and governance data collection.',
+      'Stage 4': 'Deterministic valuation, confidence scoring, and report release.'
+    };
+
+    const stageAgentHeaders = {
+      'Stage 1': 'Interview Agent, Company Intelligence Extractor Agent, Reflection Agent',
+      'Stage 2': 'Peer Discovery Agent, Extractor API Orchestrator',
+      'Stage 3': 'Peer Data and Governance Extraction Agent',
+      'Stage 4': 'Valuation Agent, Confidence Scoring Agent, Reporting Agent'
+    };
+
+    function buildFlow() {
+      flow = [...baseSteps, ...routeSteps, ...endSteps];
+      stageCollapsed = {};
+    }
+
+    function ensureStageCollapseState(openCurrent = true) {
+      if (!flow.length) return;
+      const currentStage = flow[idx].stage;
+      flow.forEach(s => {
+        if (stageCollapsed[s.stage] === undefined) {
+          stageCollapsed[s.stage] = s.stage !== currentStage;
+        }
+      });
+      if (openCurrent) {
+        stageCollapsed[currentStage] = false;
+      }
+    }
+
+    function stepTypeLabel(type) {
+      if (type === 'agent') return 'Agent';
+      if (type === 'api') return 'API';
+      if (type === 'decision') return 'Decision';
+      if (type === 'fallback') return 'Fallback';
+      return 'Engine';
+    }
+
+    function isHitlRequired(step) {
+      return step.id === 's1' || step.id === 's3' || step.id === 's5' || step.id === 's8u';
+    }
+
+    function renderTimeline(openCurrentStage = true) {
+      timeline.innerHTML = '';
+      ensureStageCollapseState(openCurrentStage);
+
+      const stageOrder = [];
+      const grouped = {};
+      flow.forEach((s, i) => {
+        if (!grouped[s.stage]) {
+          grouped[s.stage] = [];
+          stageOrder.push(s.stage);
+        }
+        grouped[s.stage].push({ step: s, index: i });
+      });
+
+      const currentStage = flow[idx].stage;
+
+      stageOrder.forEach(stageName => {
+        const stageRows = grouped[stageName];
+        const stageActive = stageName === currentStage;
+
+        const stageLi = document.createElement('li');
+        stageLi.className = 'stage-group' + (stageActive ? ' active' : '');
+
+        const startNum = stageRows[0].index + 1;
+        const endNum = stageRows[stageRows.length - 1].index + 1;
+        const rangeText = startNum === endNum ? ('Step ' + startNum) : ('Steps ' + startNum + '-' + endNum);
+        const stageDesc = stageDescriptions[stageName] || 'Stage activities';
+        const stageAgent = stageAgentHeaders[stageName] || 'Agent(s)';
+
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'stage-toggle';
+        toggle.innerHTML =
+          '<span class="left">' +
+            '<span>' + stageName + ' - ' + stageAgent + ' (' + rangeText + ')</span>' +
+            '<small>' + stageDesc + '</small>' +
+          '</span>' +
+          '<span class="chev">&#9654;</span>';
+
+        toggle.addEventListener('click', () => {
+          stopPlay();
+          stageCollapsed[stageName] = !stageCollapsed[stageName];
+          renderTimeline(false);
+        });
+
+        const stepList = document.createElement('ol');
+        stepList.className = 'stage-steps' + (stageCollapsed[stageName] ? ' collapsed' : '');
+
+        stageRows.forEach(({ step: s, index: i }) => {
+          const li = document.createElement('li');
+          li.className = 'step type-' + s.type + (i === idx ? ' active' : '') + (i < idx ? ' past' : '');
+          li.dataset.index = i;
+
+          li.innerHTML =
+            '<article class="step-card">' +
+              '<div class="top">' +
+                '<span class="badge">' + s.stage + '</span>' +
+                '<span class="badge">' + stepTypeLabel(s.type) + '</span>' +
+              '</div>' +
+              '<h3>' + (i + 1) + '. ' + s.title + '</h3>' +
+              '<div class="step-body">' +
+                '<p>' + s.detail + '</p>' +
+                '<div class="meta">' +
+                  '<div><strong>API/Service:</strong><br />' + s.api + '</div>' +
+                  '<div><strong>Decision Logic:</strong><br />' + s.decision + '</div>' +
+                  '<div><strong>HITL Required:</strong><br />' + (isHitlRequired(s) ? 'Yes' : 'No') + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+
+          li.addEventListener('click', () => {
+            stopPlay();
+            idx = i;
+            render();
+          });
+
+          stepList.appendChild(li);
+        });
+
+        stageLi.appendChild(toggle);
+        stageLi.appendChild(stepList);
+        timeline.appendChild(stageLi);
+      });
+
+      const activeStep = timeline.querySelector('.step.active');
+      if (activeStep) {
+        activeStep.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+
+    function typeColor(type) {
+      if (type === 'agent') return '#2e7d4f';
+      if (type === 'api') return '#b16e2d';
+      if (type === 'decision') return '#8f5d1e';
+      if (type === 'fallback') return '#b6523f';
+      return '#1f7082';
+    }
+
+    function renderFlowchart() {
+      const ns = 'http://www.w3.org/2000/svg';
+      flowchartSvg.innerHTML = '';
+
+      const defs = document.createElementNS(ns, 'defs');
+      const marker = document.createElementNS(ns, 'marker');
+      marker.setAttribute('id', 'arrowHeadFlow');
+      marker.setAttribute('markerWidth', '10');
+      marker.setAttribute('markerHeight', '7');
+      marker.setAttribute('refX', '9');
+      marker.setAttribute('refY', '3.5');
+      marker.setAttribute('orient', 'auto');
+      const poly = document.createElementNS(ns, 'polygon');
+      poly.setAttribute('points', '0 0, 10 3.5, 0 7');
+      poly.setAttribute('fill', '#6a84a6');
+      marker.appendChild(poly);
+      defs.appendChild(marker);
+      flowchartSvg.appendChild(defs);
+
+      const laneX = 220;
+      const boxW = 360;
+      const boxH = 66;
+      const gap = 32;
+      const topPad = 38;
+
+      const totalH = topPad + flow.length * (boxH + gap) + 120;
+      flowchartSvg.setAttribute('viewBox', `0 0 900 ${totalH}`);
+
+      const stageBands = [
+        { name: 'Stage 1 - Interview & Enrichment', start: 0, end: 4, color: '#edf4ff' },
+        { name: 'Stage 2 - Peer Discovery & Fallback', start: 5, end: 8, color: '#eefaf2' },
+        { name: 'Stage 3 - Peer Data', start: 9, end: 9, color: '#fff7ec' },
+        { name: 'Stage 4 - Valuation & Output', start: 10, end: flow.length - 1, color: '#ecf9fc' }
+      ];
+
+      function makeText(x, y, text, size, weight, color, anchor = 'start') {
+        const t = document.createElementNS(ns, 'text');
+        t.setAttribute('x', String(x));
+        t.setAttribute('y', String(y));
+        t.setAttribute('font-size', String(size));
+        t.setAttribute('font-weight', String(weight));
+        t.setAttribute('fill', color);
+        t.setAttribute('text-anchor', anchor);
+        t.textContent = text;
+        return t;
+      }
+
+      function shadowFilterDef() {
+        const filter = document.createElementNS(ns, 'filter');
+        filter.setAttribute('id', 'nodeShadow');
+        filter.setAttribute('x', '-20%');
+        filter.setAttribute('y', '-20%');
+        filter.setAttribute('width', '140%');
+        filter.setAttribute('height', '140%');
+        const feDrop = document.createElementNS(ns, 'feDropShadow');
+        feDrop.setAttribute('dx', '0');
+        feDrop.setAttribute('dy', '2');
+        feDrop.setAttribute('stdDeviation', '2.5');
+        feDrop.setAttribute('flood-color', '#2f4f77');
+        feDrop.setAttribute('flood-opacity', '0.15');
+        filter.appendChild(feDrop);
+        return filter;
+      }
+
+      defs.appendChild(shadowFilterDef());
+
+      function drawProcess(g, x, y, w, h, stroke, fill, isActive) {
+        const rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', String(x));
+        rect.setAttribute('y', String(y));
+        rect.setAttribute('width', String(w));
+        rect.setAttribute('height', String(h));
+        rect.setAttribute('rx', '12');
+        rect.setAttribute('fill', fill);
+        rect.setAttribute('stroke', stroke);
+        rect.setAttribute('stroke-width', isActive ? '2.8' : '1.7');
+        rect.setAttribute('filter', 'url(#nodeShadow)');
+        g.appendChild(rect);
+      }
+
+      function drawDecision(g, x, y, w, h, stroke, fill, isActive) {
+        const cx = x + w / 2;
+        const cy = y + h / 2;
+        const poly = document.createElementNS(ns, 'polygon');
+        poly.setAttribute('points', `${cx},${y} ${x + w},${cy} ${cx},${y + h} ${x},${cy}`);
+        poly.setAttribute('fill', fill);
+        poly.setAttribute('stroke', stroke);
+        poly.setAttribute('stroke-width', isActive ? '2.8' : '1.8');
+        poly.setAttribute('filter', 'url(#nodeShadow)');
+        g.appendChild(poly);
+      }
+
+      function drawInputOutput(g, x, y, w, h, stroke, fill, isActive) {
+        const skew = 18;
+        const poly = document.createElementNS(ns, 'polygon');
+        poly.setAttribute('points', `${x + skew},${y} ${x + w},${y} ${x + w - skew},${y + h} ${x},${y + h}`);
+        poly.setAttribute('fill', fill);
+        poly.setAttribute('stroke', stroke);
+        poly.setAttribute('stroke-width', isActive ? '2.8' : '1.8');
+        poly.setAttribute('filter', 'url(#nodeShadow)');
+        g.appendChild(poly);
+      }
+
+      function drawFallback(g, x, y, w, h, stroke, fill, isActive) {
+        const dx = 18;
+        const poly = document.createElementNS(ns, 'polygon');
+        poly.setAttribute(
+          'points',
+          `${x + dx},${y} ${x + w - dx},${y} ${x + w},${y + h / 2} ${x + w - dx},${y + h} ${x + dx},${y + h} ${x},${y + h / 2}`
+        );
+        poly.setAttribute('fill', fill);
+        poly.setAttribute('stroke', stroke);
+        poly.setAttribute('stroke-width', isActive ? '2.8' : '1.8');
+        poly.setAttribute('filter', 'url(#nodeShadow)');
+        g.appendChild(poly);
+      }
+
+      function drawDocumentNode(x, y, labelTop, labelBottom, active) {
+        const w = 146;
+        const h = 72;
+        const g = document.createElementNS(ns, 'g');
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', `M ${x} ${y} L ${x + w - 24} ${y} L ${x + w} ${y + 24} L ${x + w} ${y + h} L ${x} ${y + h} Z`);
+        path.setAttribute('fill', '#ffffff');
+        path.setAttribute('stroke', active ? '#2a68cc' : '#7393b6');
+        path.setAttribute('stroke-width', active ? '2.4' : '1.6');
+        path.setAttribute('filter', 'url(#nodeShadow)');
+        g.appendChild(path);
+
+        const fold = document.createElementNS(ns, 'polygon');
+        fold.setAttribute('points', `${x + w - 24},${y} ${x + w - 24},${y + 24} ${x + w},${y + 24}`);
+        fold.setAttribute('fill', '#e8f2ff');
+        fold.setAttribute('stroke', active ? '#2a68cc' : '#7393b6');
+        fold.setAttribute('stroke-width', active ? '2.0' : '1.2');
+        g.appendChild(fold);
+
+        g.appendChild(makeText(x + 12, y + 24, labelTop, 11, 700, '#1d436d'));
+        g.appendChild(makeText(x + 12, y + 44, labelBottom, 10, 500, '#466285'));
+        return g;
+      }
+
+      function drawClock(x, y) {
+        const g = document.createElementNS(ns, 'g');
+        const c = document.createElementNS(ns, 'circle');
+        c.setAttribute('cx', String(x));
+        c.setAttribute('cy', String(y));
+        c.setAttribute('r', '22');
+        c.setAttribute('fill', '#f2f8ff');
+        c.setAttribute('stroke', '#6e8fb3');
+        c.setAttribute('stroke-width', '1.6');
+        g.appendChild(c);
+
+        const h1 = document.createElementNS(ns, 'line');
+        h1.setAttribute('x1', String(x));
+        h1.setAttribute('y1', String(y));
+        h1.setAttribute('x2', String(x));
+        h1.setAttribute('y2', String(y - 10));
+        h1.setAttribute('stroke', '#48678a');
+        h1.setAttribute('stroke-width', '2');
+        g.appendChild(h1);
+
+        const h2 = document.createElementNS(ns, 'line');
+        h2.setAttribute('x1', String(x));
+        h2.setAttribute('y1', String(y));
+        h2.setAttribute('x2', String(x + 8));
+        h2.setAttribute('y2', String(y + 4));
+        h2.setAttribute('stroke', '#48678a');
+        h2.setAttribute('stroke-width', '2');
+        g.appendChild(h2);
+
+        g.appendChild(makeText(x - 34, y + 38, 'Play Clock', 10, 700, '#4a6280'));
+        return g;
+      }
+
+      function nodeShape(type) {
+        if (type === 'decision') return 'decision';
+        if (type === 'api') return 'io';
+        if (type === 'fallback') return 'fallback';
+        return 'process';
+      }
+
+      const nodes = [];
+
+      stageBands.forEach(b => {
+        const y1 = topPad + b.start * (boxH + gap) - 14;
+        const y2 = topPad + b.end * (boxH + gap) + boxH + 14;
+        const h = Math.max(42, y2 - y1);
+        const r = document.createElementNS(ns, 'rect');
+        r.setAttribute('x', '18');
+        r.setAttribute('y', String(y1));
+        r.setAttribute('width', '864');
+        r.setAttribute('height', String(h));
+        r.setAttribute('rx', '10');
+        r.setAttribute('fill', b.color);
+        r.setAttribute('stroke', '#d6e2f0');
+        r.setAttribute('stroke-width', '1');
+        flowchartSvg.appendChild(r);
+
+        flowchartSvg.appendChild(makeText(34, y1 + 18, b.name, 11, 700, '#315270'));
+      });
+
+      flow.forEach((s, i) => {
+        const x = laneX;
+        const y = topPad + i * (boxH + gap);
+        nodes.push({ x, y, shape: nodeShape(s.type), type: s.type });
+
+        const g = document.createElementNS(ns, 'g');
+        const active = i === idx;
+        const stroke = active ? '#2a68cc' : typeColor(s.type);
+        const fill = active ? '#f3f8ff' : '#ffffff';
+
+        const shape = nodeShape(s.type);
+        if (shape === 'decision') drawDecision(g, x, y, boxW, boxH, stroke, fill, active);
+        else if (shape === 'io') drawInputOutput(g, x, y, boxW, boxH, stroke, fill, active);
+        else if (shape === 'fallback') drawFallback(g, x, y, boxW, boxH, stroke, fill, active);
+        else drawProcess(g, x, y, boxW, boxH, stroke, fill, active);
+
+        const tx = x + 16;
+        const ty1 = y + 24;
+        const ty2 = y + 44;
+
+        g.appendChild(makeText(tx, ty1, `${i + 1}. ${s.title}`, 13, 700, '#163f6b'));
+        g.appendChild(makeText(tx, ty2, `${s.stage} | ${stepTypeLabel(s.type)} | HITL: ${isHitlRequired(s) ? 'Yes' : 'No'} | ${s.api}`, 10.5, 500, '#446084'));
+
+        g.style.cursor = 'pointer';
+        g.addEventListener('click', () => {
+          stopPlay();
+          idx = i;
+          render();
+        });
+
+        flowchartSvg.appendChild(g);
+      });
+
+      const inputDoc = drawDocumentNode(38, topPad + 8, 'INPUT', 'Annual Report (.pdf)', idx <= 2);
+      flowchartSvg.appendChild(inputDoc);
+
+      const outputDocY = topPad + (flow.length - 1) * (boxH + gap) + 2;
+      const outputDoc = drawDocumentNode(716, outputDocY, 'OUTPUT', 'Valuation_Report.pdf', idx >= flow.length - 2);
+      flowchartSvg.appendChild(outputDoc);
+
+      const clk = drawClock(112, topPad + 170);
+      flowchartSvg.appendChild(clk);
+
+      const decisionIdx = flow.findIndex(s => s.id === 's7');
+      if (decisionIdx >= 0) {
+        const yD = topPad + decisionIdx * (boxH + gap);
+
+        const listedBadge = document.createElementNS(ns, 'rect');
+        listedBadge.setAttribute('x', '610');
+        listedBadge.setAttribute('y', String(yD + 6));
+        listedBadge.setAttribute('width', '138');
+        listedBadge.setAttribute('height', '24');
+        listedBadge.setAttribute('rx', '12');
+        listedBadge.setAttribute('fill', '#dff3e7');
+        listedBadge.setAttribute('stroke', '#2e7d4f');
+        listedBadge.setAttribute('stroke-width', '1.8');
+        flowchartSvg.appendChild(listedBadge);
+        flowchartSvg.appendChild(makeText(679, yD + 23, 'Peers Found -> Continue', 10, 700, '#335572', 'middle'));
+
+        const unlistedBadge = document.createElementNS(ns, 'rect');
+        unlistedBadge.setAttribute('x', '610');
+        unlistedBadge.setAttribute('y', String(yD + 36));
+        unlistedBadge.setAttribute('width', '170');
+        unlistedBadge.setAttribute('height', '24');
+        unlistedBadge.setAttribute('rx', '12');
+        unlistedBadge.setAttribute('fill', '#feece8');
+        unlistedBadge.setAttribute('stroke', '#b6523f');
+        unlistedBadge.setAttribute('stroke-width', '1.8');
+        flowchartSvg.appendChild(unlistedBadge);
+        flowchartSvg.appendChild(makeText(695, yD + 53, 'Not Found -> Nearest Listed Fallback', 10, 700, '#335572', 'middle'));
+      }
+
+      const addLink = (x1, y1, x2, y2, dashed = false, color = '#89a1be') => {
+        const l = document.createElementNS(ns, 'path');
+        const cx = (x1 + x2) / 2;
+        l.setAttribute('d', `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
+        l.setAttribute('fill', 'none');
+        l.setAttribute('stroke', color);
+        l.setAttribute('stroke-width', '1.5');
+        if (dashed) l.setAttribute('stroke-dasharray', '6 4');
+        l.setAttribute('marker-end', 'url(#arrowHeadFlow)');
+        flowchartSvg.insertBefore(l, flowchartSvg.children[1]);
+      };
+
+      addLink(184, topPad + 42, laneX, topPad + 42, false, '#87a1bf');
+      addLink(laneX + boxW, outputDocY + 36, 716, outputDocY + 36, false, '#87a1bf');
+      addLink(136, topPad + 170, laneX, topPad + 190, true, '#6e8fb3');
+
+      for (let i = 0; i < nodes.length - 1; i++) {
+        const from = nodes[i];
+        const to = nodes[i + 1];
+        const fromX = from.x + boxW / 2;
+        const fromY = from.y + boxH;
+        const toX = to.x + boxW / 2;
+        const toY = to.y;
+
+        const p = document.createElementNS(ns, 'path');
+        const cY = (fromY + toY) / 2;
+        p.setAttribute('d', `M ${fromX} ${fromY} C ${fromX} ${cY}, ${toX} ${cY}, ${toX} ${toY - 6}`);
+        p.setAttribute('fill', 'none');
+        p.setAttribute('stroke', i < idx ? '#2a68cc' : '#9bb0c8');
+        p.setAttribute('stroke-width', i < idx ? '2.3' : '1.5');
+        p.setAttribute('marker-end', 'url(#arrowHeadFlow)');
+        flowchartSvg.insertBefore(p, flowchartSvg.children[1]);
+      }
+    }
+
+    function renderDetail() {
+      const s = flow[idx];
+
+        const detailCatalog = {
+          s1: {
+            objective: 'Start a valuation session and capture correct company identity.',
+            inputs: 'Company name, initial user context.',
+            outputs: 'Session ID and intake state.',
+            controls: 'Validate company name quality and deduplicate aliases.',
+            fallback: 'If identifier ambiguity remains, ask user to confirm legal name/CIN.',
+            human: 'User starts and confirms basic identity.'
+          },
+          s2: {
+            objective: 'Choose extraction route based on annual report availability.',
+            inputs: 'User response on document availability.',
+            outputs: 'Route branch with API-first peer pull and report-backed fallback readiness.',
+            controls: 'Decision logged for audit and reproducibility.',
+            fallback: 'If report missing and fallback needed later, prompt upload before fallback step.',
+            human: 'No human-in-loop (touchless automation after Step 1).'
+          },
+          s3: {
+            objective: 'Extract structured financial, company, and governance parameters from uploaded records.',
+            inputs: 'Annual report PDF/document and available company records.',
+            outputs: 'Field-level extracted finance, company profile, and governance metrics with confidence tags.',
+            controls: 'Confidence thresholding for uncertain values and citation storage.',
+            fallback: 'Uncertain fields are handled through automated confidence annotation.',
+            human: 'HITL required: user confirms extracted fields before downstream use.'
+          },
+          s4: {
+            objective: 'Enrich target profile from approved external sources in parallel for finance, company, and governance context.',
+            inputs: 'Company identifiers from intake/extraction.',
+            outputs: 'Merged profile with source provenance across finance, company, and governance fields.',
+            controls: 'Source precedence rules and conflict resolution policy.',
+            fallback: 'Preserve user/extracted values when APIs are incomplete.',
+            human: 'No human-in-loop (touchless automation after Step 1).'
+          },
+          s5: {
+            objective: 'Close data gaps before moving to peer discovery.',
+            inputs: 'Merged target profile and required parameter checklist.',
+            outputs: 'Approved and complete target profile.',
+            controls: 'Ask only missing fields and capture change history.',
+            fallback: 'Automatically carry forward best-confidence values with flags.',
+            human: 'HITL required: user confirms final data that will be used.'
+          },
+          s6: {
+            objective: 'Generate candidate peers using strict business priority order.',
+            inputs: 'Approved profile: industry, sector, scale, geography.',
+            outputs: 'Ranked peer candidate list.',
+            controls: 'Priority order enforced: Industry -> Sector -> Size/Scale -> Geography.',
+            fallback: 'If low peer count, progressively relax filters in controlled order.',
+            human: 'No human-in-loop (touchless automation after Stage 1).'
+          },
+          s7: {
+            objective: 'Route peer retrieval using listing status decision logic.',
+            inputs: 'Listing status and peer availability signals.',
+            outputs: 'API peer pull route with fallback trigger condition.',
+            controls: 'Decision branch and reason stored for governance.',
+            fallback: 'If peer set not found in listed API, trigger nearest-listed fallback method.',
+            human: 'No human-in-loop (touchless automation after Stage 1).'
+          },
+          s8: {
+            objective: 'Fetch listed peers directly from primary provider.',
+            inputs: 'Listed target context and filters.',
+            outputs: 'Peer list from direct pull.',
+            controls: 'Coverage and quality checks before downstream extraction.',
+            fallback: 'If peer count/coverage weak, route to controlled fallback.',
+            human: 'No human-in-loop (touchless automation after Stage 1).'
+          },
+          s8u: {
+            objective: 'Handle peer-not-found scenario using nearest listed peer method.',
+            inputs: 'Missing peer result + uploaded annual report PDF when required.',
+            outputs: 'Proxy-based comparable peer set.',
+            controls: 'Extractor derives nearest listed peer from report context, then listed API data is reused downstream.',
+            fallback: 'If report is missing at fallback time, block and request upload.',
+            human: 'HITL required when report upload/confirmation is needed for fallback.'
+          },
+          s9: {
+            objective: 'Collect all required peer financial, company, and governance metrics for valuation and comparability.',
+            inputs: 'Peer shortlist and required metric schema.',
+            outputs: 'Normalized peer dataset including financial and governance context for valuation engine.',
+            controls: 'API-first retrieval and completeness threshold checks.',
+            fallback: 'Call extractor only for missing fields and flag confidence impact.',
+            human: 'No human-in-loop (touchless automation after Stage 1).'
+          },
+          s10: {
+            objective: 'Compute valuation with deterministic, auditable formulas.',
+            inputs: 'Target profile and peer multiples.',
+            outputs: 'Enterprise value and equity value range.',
+            controls: 'Primary EV/EBITDA; fallback EV/Revenue; net-debt bridge.',
+            fallback: 'Fallback path invoked for unreliable EBITDA scenarios.',
+            human: 'No human-in-loop (touchless automation after Stage 1).'
+          },
+          s11: {
+            objective: 'Quantify output reliability before report release.',
+            inputs: 'Peer quality, completeness, recency, convergence indicators.',
+            outputs: 'Confidence score and confidence band.',
+            controls: 'Weighted scoring framework with threshold rules.',
+            fallback: 'Low confidence triggers automated caution annotation.',
+            human: 'No human-in-loop (touchless automation after Stage 1).'
+          },
+          s12: {
+            objective: 'Publish a business-ready valuation pack with full traceability and business context.',
+            inputs: 'Valuation outputs, confidence, and provenance.',
+            outputs: 'Final valuation report (PDF) and audit record.',
+            controls: 'Release after deterministic workflow completion and integrity checks.',
+            fallback: 'If integrity checks fail, hold report release.',
+            human: 'No human-in-loop (touchless automation after Stage 1).'
+          }
+        };
+
+        const d = detailCatalog[s.id] || {
+          objective: 'Execute workflow step in current route.',
+          inputs: 'Route context and validated upstream data.',
+          outputs: 'Step output passed to next stage.',
+          controls: 'Standard validation and governance checks.',
+          fallback: 'Use configured fallback if data quality is low.',
+          human: 'No human-in-loop outside Stage 1.'
+        };
+
+      detailBox.innerHTML =
+        '<div class="title">' + s.title + '</div>' +
+          '<div>' + s.detail + '</div>' +
+          '<div class="detail-grid">' +
+            '<div class="detail-item"><strong>Objective</strong>' + d.objective + '</div>' +
+            '<div class="detail-item"><strong>Inputs</strong>' + d.inputs + '</div>' +
+            '<div class="detail-item"><strong>Outputs</strong>' + d.outputs + '</div>' +
+            '<div class="detail-item"><strong>API / Service</strong>' + s.api + '</div>' +
+            '<div class="detail-item"><strong>Decision Logic</strong>' + s.decision + '</div>' +
+            '<div class="detail-item"><strong>Controls</strong>' + d.controls + '</div>' +
+            '<div class="detail-item"><strong>Fallback</strong>' + d.fallback + '</div>' +
+            '<div class="detail-item"><strong>HITL Required</strong>' + (isHitlRequired(s) ? 'Yes' : 'No') + '</div>' +
+            '<div class="detail-item"><strong>Human Action</strong>' + d.human + '</div>' +
+          '</div>';
+    }
+
+    function updateKpis() {
+      const total = flow.length;
+      const stepNum = idx + 1;
+      const pct = Math.round((stepNum / total) * 100);
+      const hitlRequired = isHitlRequired(flow[idx]);
+
+      kStep.textContent = stepNum + '/' + total;
+      kProgress.textContent = pct + '%';
+      kMode.textContent = 'Adaptive';
+      kHuman.textContent = hitlRequired ? 'Yes' : 'No';
+    }
+
+    function render() {
+      renderTimeline();
+      renderFlowchart();
+      renderDetail();
+      updateKpis();
+    }
+
+    function next() {
+      idx = (idx + 1) % flow.length;
+      render();
+    }
+
+    function prev() {
+      idx = (idx - 1 + flow.length) % flow.length;
+      render();
+    }
+
+    function startPlay() {
+      if (timer) return;
+      document.getElementById('playBtn').textContent = 'Pause';
+      timer = setInterval(next, 1400);
+    }
+
+    function stopPlay() {
+      if (!timer) return;
+      clearInterval(timer);
+      timer = null;
+      document.getElementById('playBtn').textContent = 'Play';
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      stopPlay();
+      next();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      stopPlay();
+      prev();
+    });
+
+    document.getElementById('playBtn').addEventListener('click', () => {
+      if (timer) stopPlay();
+      else startPlay();
+    });
+
+    function setView(view) {
+      activeView = view;
+      const isTimeline = view === 'timeline';
+
+      timelinePanel.classList.toggle('hidden', !isTimeline);
+      flowchartPanel.classList.toggle('hidden', isTimeline);
+      tabTimeline.classList.toggle('active', isTimeline);
+      tabFlowchart.classList.toggle('active', !isTimeline);
+    }
+
+    tabTimeline.addEventListener('click', () => setView('timeline'));
+    tabFlowchart.addEventListener('click', () => setView('flowchart'));
+
+    buildFlow();
+    setView('timeline');
+    render();
+  </script>
+</body>
+</html>
