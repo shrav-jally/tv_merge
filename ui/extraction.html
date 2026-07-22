@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Touchless Valuation Engine - Extraction Pipeline</title>
+<style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0; padding: 0; background: #fafafa; color: #111;
+}
+.topbar {
+    background: #111; color: #fff; padding: 14px 22px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.brand { font-weight: 700; font-size: 16px; letter-spacing: -0.3px; }
+.brand small { font-weight: 400; color: #aaa; font-size: 12px; display: block; margin-top: 2px; }
+.wrap {
+    max-width: 680px; margin: 40px auto; padding: 24px;
+    background: #fff; border-radius: 16px; border: 1px solid #eaeaea;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+}
+.badge {
+    display: inline-block; padding: 4px 12px; border-radius: 9999px; font-size: 11px;
+    font-weight: 600; letter-spacing: 0.5px; margin-bottom: 12px;
+    background: rgba(16, 185, 129, 0.15); color: #0c5c3f; border: 1px solid rgba(16, 185, 129, 0.3);
+}
+h2 { margin: 0 0 10px 0; font-size: 22px; font-weight: 700; color: #111; }
+p { margin: 0 0 24px 0; color: #555; font-size: 14px; line-height: 1.6; }
+.file-upload {
+    position: relative; border: 2px dashed #ccc; border-radius: 16px;
+    padding: 40px 20px; cursor: pointer; transition: all 0.3s ease; text-align: center;
+    margin-bottom: 16px; background: #fafafa;
+}
+.file-upload:hover, .file-upload.dragover { border-color: #2563eb; background: #f0f4ff; }
+.file-upload input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.file-icon { font-size: 32px; margin-bottom: 10px; }
+.file-name { font-weight: 500; color: #2563eb; }
+.btn {
+    background: #2563eb; color: white; border: none; padding: 14px 24px;
+    border-radius: 12px; font-size: 15px; font-weight: 600; width: 100%;
+    cursor: pointer; transition: all 0.2s ease;
+}
+.btn:hover { background: #1d4ed8; }
+.btn:disabled { background: #94a3b8; cursor: not-allowed; }
+.progress-container { display: none; margin-top: 24px; text-align: left; }
+.progress-bar { width: 100%; height: 8px; background: #eee; border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+.progress-fill { height: 100%; width: 0%; background: #2563eb; border-radius: 4px; transition: width 0.4s ease; }
+.status-text { font-size: 13px; color: #666; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">Touchless Valuation Engine<br><small>Agentic Discovery & Valuation</small></div>
+</div>
+
+<div class="wrap">
+  <div class="badge">EWS PIPELINE</div>
+  <h2>Ground Truth Extraction</h2>
+  <p id="desc">Upload the unlisted company's Annual Report PDF. The 9-layer hybrid pipeline will extract its financials and automatically pipe them into the Valuation Engine.</p>
+
+  <form id="uploadForm">
+    <div class="file-upload" id="dropZone">
+      <input type="file" id="pdfFile" accept=".pdf" required onchange="updateFileName(this)">
+      <div class="file-icon">📄</div>
+      <div id="fileLabel">Drag & drop your PDF here or click to browse</div>
+    </div>
+
+    <button type="button" class="btn" id="submitBtn" onclick="startExtraction()">Extract & Value</button>
+
+    <div class="progress-container" id="progressContainer">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="status-text">
+        <span id="statusMsg">Initializing Pipeline...</span>
+        <span id="timeElapsed">00:00</span>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+let timerInterval;
+const urlParams = new URLSearchParams(window.location.search);
+const targetCompany = urlParams.get('q') || 'Unknown Company';
+if(urlParams.get('q')) {
+    document.getElementById('desc').innerHTML = `Upload the Annual Report PDF for <b>${targetCompany}</b>. The 9-layer hybrid pipeline will extract its financials and automatically pipe them into the Valuation Engine.`;
+}
+
+function updateFileName(input) {
+    const label = document.getElementById('fileLabel');
+    if (input.files.length > 0) {
+        label.innerHTML = `<span class="file-name">${input.files[0].name}</span>`;
+    } else {
+        label.innerHTML = "Drag & drop your PDF here or click to browse";
+    }
+}
+
+function updateTimer(startTime) {
+    const elapsed = document.getElementById('timeElapsed');
+    const now = new Date();
+    const diff = Math.floor((now - startTime) / 1000);
+    const m = String(Math.floor(diff / 60)).padStart(2, '0');
+    const s = String(diff % 60).padStart(2, '0');
+    elapsed.innerText = `${m}:${s}`;
+}
+
+async function startExtraction() {
+    const fileInput = document.getElementById('pdfFile');
+    if (!fileInput.files[0]) {
+        alert("Please select a PDF file first.");
+        return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    const progContainer = document.getElementById('progressContainer');
+    const progFill = document.getElementById('progressFill');
+    const statusMsg = document.getElementById('statusMsg');
+
+    btn.disabled = true;
+    btn.innerText = "Processing...";
+    progContainer.style.display = 'block';
+
+    let progress = 0;
+    progFill.style.width = '0%';
+
+    const simInterval = setInterval(() => {
+        if (progress < 95) {
+            progress += Math.random() * 2;
+            progFill.style.width = progress + '%';
+
+            if (progress < 10) statusMsg.innerText = "Layer 1: Ingesting PDF pages...";
+            else if (progress < 25) statusMsg.innerText = "Layer 3: Classifying pages (LLM)...";
+            else if (progress < 45) statusMsg.innerText = "Layer 4: Detecting tables...";
+            else if (progress < 70) statusMsg.innerText = "Layer 5-7: Extracting financial tables (VLM)...";
+            else if (progress < 85) statusMsg.innerText = "Layer 9: Validating data completeness...";
+            else statusMsg.innerText = "Piping data to Valuation Engine...";
+        }
+    }, 1000);
+
+    const startTime = new Date();
+    timerInterval = setInterval(() => updateTimer(startTime), 1000);
+
+    const formData = new FormData();
+    formData.append('file', fileInput.files[0]);
+
+    try {
+        // Run full extraction via the backend
+        const response = await fetch('/extract/extract/full', { method: 'POST', body: formData });
+        if (!response.ok) throw new Error("Extraction failed.");
+
+        clearInterval(simInterval);
+        progFill.style.width = '100%';
+        statusMsg.innerText = "Success! Redirecting to valuation report...";
+
+        // Simulate downloading the ZIP if needed, or simply route to the report dashboard
+        setTimeout(() => {
+            window.location.href = "/report.html?q=" + encodeURIComponent(targetCompany);
+        }, 2000);
+
+    } catch (err) {
+        clearInterval(simInterval);
+        clearInterval(timerInterval);
+        statusMsg.innerText = "Error occurred.";
+        statusMsg.style.color = "#ef4444";
+        btn.disabled = false;
+        btn.innerText = "Try Again";
+    }
+}
+</script>
+</body>
+</html>

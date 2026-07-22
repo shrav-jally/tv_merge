@@ -5,21 +5,20 @@ An end-to-end pipeline that produces ranged, confidence-scored equity valuations
 ## Architecture
 
 ```
-Stage 1: Interview & Enrichment        Stage 2: Peer Discovery
-┌─────────────────────┐               ┌──────────────────────┐
-│ Interview Agent     │               │ Peer Discovery       │
-│ Company Intelligence│───┐     ┌────▶│ (5-dimension scoring)│
-│ Reflection Agent    │   │     │     │ Listed/Unlisted Route│
-│ API Enrichment      │   │     │     └──────────┬───────────┘
-└─────────────────────┘   │     │                │
-                          ▼     │                ▼
-                   Stage 3: Peer Data     Stage 4: Valuation & Output
-                   ┌──────────────────┐   ┌──────────────────────────┐
-                   │ Peer Financial   │   │ Valuation Engine         │
-                   │ & Governance     │──▶│ (EV/EBITDA, EV/Revenue)  │
-                   │ Extraction       │   │ Confidence Scoring       │
-                   └──────────────────┘   │ Report + Audit Trail     │
-                                          └──────────────────────────┘
+Stage 1: Landing & Routing             Stage 2: Peer Discovery & Extraction
+┌─────────────────────┐               ┌──────────────────────────────┐
+│ Chat Landing Page   │── Listed ────▶│ Peer Discovery               │
+│ (Company Search)    │               │ (5-dimension scoring)        │
+│                     │── Unlisted ──▶│ EWS Extraction Pipeline      │
+└─────────────────────┘               └───────────┬──────────────────┘
+                                                  │
+                                                  ▼
+                                       Stage 3: Valuation & Output
+                                       ┌──────────────────────────────┐
+                                       │ Valuation Engine             │
+                                       │ (EV/EBITDA, EV/Revenue)      │
+                                       │ Report + Audit Trail         │
+                                       └──────────────────────────────┘
 ```
 
 ## Tech Stack
@@ -65,11 +64,11 @@ uvicorn app:app --port 8733 --reload
 |-----|-------------|
 | `http://localhost:8733/docs` | Swagger API documentation |
 | `http://localhost:8733/health` | Health check |
-| `http://localhost:8733/` | Upload UI (extraction) |
+| `http://localhost:8733/` | Chat Landing Page (UI routing) |
+| `http://localhost:8733/report.html` | Valuation Dashboard |
+| `http://localhost:8733/extract/` | Ground Truth Extraction UI |
 | `http://localhost:8733/api/v1/valuations?name=<company>` | Valuation JSON |
-| `http://localhost:8733/api/v1/valuations/report?name=<company>` | HTML valuation report |
 | `http://localhost:8733/api/v1/companies/suggest?q=<query>` | Company name autocomplete |
-| `ui/index.html` | Main SPA (open directly in browser) |
 | `ui/workflow.html` | Interactive agentic flow visualizer |
 
 ## API Endpoints

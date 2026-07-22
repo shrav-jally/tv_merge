@@ -59,6 +59,7 @@ from dashboard.build_dashboard import render_dashboard
 
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 UI_PATH = os.path.join(BASE, "ui", "index.html")
+REPORT_UI_PATH = os.path.join(BASE, "ui", "report.html")
 DB_PATH = os.path.join(BASE, "realdata.db")
 PORT = int(os.environ.get("PORT", "8733"))
 API_VERSION = "1"
@@ -179,6 +180,13 @@ def ui_root():
     if not os.path.exists(UI_PATH):
         return _err(404, "ui/index.html not found")
     return FileResponse(UI_PATH, media_type="text/html")
+
+
+@router.get("/report.html", include_in_schema=False)
+def ui_report():
+    if not os.path.exists(REPORT_UI_PATH):
+        return _err(404, "ui/report.html not found")
+    return FileResponse(REPORT_UI_PATH, media_type="text/html")
 
 
 @router.get("/workflow.html", include_in_schema=False)

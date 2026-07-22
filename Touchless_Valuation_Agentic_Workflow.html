@@ -1,5 +1,6 @@
-<!doctype html>
+!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,7 +22,9 @@
       --shadow: 0 12px 28px rgba(18, 40, 69, 0.12);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -58,7 +61,7 @@
       width: 280px;
       height: 280px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,.22), rgba(255,255,255,0));
+      background: radial-gradient(circle, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0));
     }
 
     .hero h1 {
@@ -82,8 +85,8 @@
     }
 
     .chip {
-      border: 1px solid rgba(255,255,255,.35);
-      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255, 255, 255, .35);
+      background: rgba(255, 255, 255, .12);
       color: #f3f8ff;
       border-radius: 999px;
       padding: 6px 10px;
@@ -312,7 +315,9 @@
       transition: opacity .22s ease, transform .22s ease;
     }
 
-    .step:last-child { padding-bottom: 0; }
+    .step:last-child {
+      padding-bottom: 0;
+    }
 
     .step::before {
       content: "";
@@ -398,10 +403,12 @@
     .step.active::before {
       border-color: var(--active);
       background: #dbe8fb;
-      box-shadow: 0 0 0 5px rgba(42,104,204,.16);
+      box-shadow: 0 0 0 5px rgba(42, 104, 204, .16);
     }
 
-    .step.past { opacity: .86; }
+    .step.past {
+      opacity: .86;
+    }
 
     .step.active .step-card {
       border-color: #a9c5eb;
@@ -410,11 +417,25 @@
       background: #f7fbff;
     }
 
-    .step.type-agent .step-card { border-left-color: var(--agent); }
-    .step.type-api .step-card { border-left-color: var(--api); }
-    .step.type-decision .step-card { border-left-color: var(--decision); }
-    .step.type-fallback .step-card { border-left-color: var(--fallback); }
-    .step.type-engine .step-card { border-left-color: var(--engine); }
+    .step.type-agent .step-card {
+      border-left-color: var(--agent);
+    }
+
+    .step.type-api .step-card {
+      border-left-color: var(--api);
+    }
+
+    .step.type-decision .step-card {
+      border-left-color: var(--decision);
+    }
+
+    .step.type-fallback .step-card {
+      border-left-color: var(--fallback);
+    }
+
+    .step.type-engine .step-card {
+      border-left-color: var(--engine);
+    }
 
     .side {
       position: sticky;
@@ -458,7 +479,9 @@
       cursor: pointer;
     }
 
-    .scenario input { margin: 0; }
+    .scenario input {
+      margin: 0;
+    }
 
     .btns {
       display: grid;
@@ -477,7 +500,9 @@
       cursor: pointer;
     }
 
-    button:hover { transform: translateY(-1px); }
+    button:hover {
+      transform: translateY(-1px);
+    }
 
     button.primary {
       color: #fff;
@@ -529,31 +554,32 @@
       font-weight: 700;
       margin-bottom: 4px;
     }
-      .detail-grid {
-        margin-top: 8px;
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 7px;
-      }
 
-      .detail-item {
-        border: 1px dashed #cfdeec;
-        border-radius: 8px;
-        padding: 7px;
-        background: #ffffff;
-        font-size: 11.5px;
-        color: #32506f;
-        line-height: 1.35;
-      }
+    .detail-grid {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
 
-      .detail-item strong {
-        display: block;
-        color: #1b466f;
-        font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: 0.2px;
-        margin-bottom: 2px;
-      }
+    .detail-item {
+      border: 1px dashed #cfdeec;
+      border-radius: 8px;
+      padding: 7px;
+      background: #ffffff;
+      font-size: 11.5px;
+      color: #32506f;
+      line-height: 1.35;
+    }
+
+    .detail-item strong {
+      display: block;
+      color: #1b466f;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+      margin-bottom: 2px;
+    }
 
     .cards {
       display: grid;
@@ -586,22 +612,37 @@
     }
 
     @media (max-width: 1080px) {
-      .layout { grid-template-columns: 1fr; }
-      .side { position: static; }
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side {
+        position: static;
+      }
     }
 
     @media (max-width: 620px) {
-      .btns { grid-template-columns: 1fr; }
-      .kpis { grid-template-columns: 1fr; }
-      .meta { grid-template-columns: 1fr; }
+      .btns {
+        grid-template-columns: 1fr;
+      }
+
+      .kpis {
+        grid-template-columns: 1fr;
+      }
+
+      .meta {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
+
 <body>
   <main class="page">
     <header class="hero">
       <h1>Touchless Valuation - Vertical Interactive Agentic Flow</h1>
-      <p>A cleaner step-by-step experience showing agent orchestration, broad extraction (financial + company + governance), listed/unlisted automation, and deterministic valuation output.</p>
+      <p>A cleaner step-by-step experience showing agent orchestration, broad extraction (financial + company +
+        governance), listed/unlisted automation, and deterministic valuation output.</p>
       <div class="chips">
         <span class="chip">Source: TV_New verison.xlsx</span>
         <span class="chip">Peer Priority: Industry -> Sector -> Size/Scale -> Geography</span>
@@ -632,7 +673,8 @@
 
         <section id="flowchartPanel" class="flowchart-shell view-panel hidden">
           <h2>Agentic Flowchart</h2>
-          <p class="flow-note">Flowchart notation: rounded process blocks, diamond decisions, I/O slanted blocks, fallback hexagons, and explicit PDF input/output documents.</p>
+          <p class="flow-note">Flowchart notation: rounded process blocks, diamond decisions, I/O slanted blocks,
+            fallback hexagons, and explicit PDF input/output documents.</p>
           <div class="flowchart-canvas">
             <svg id="flowchartSvg" viewBox="0 0 820 560" aria-label="Agentic flowchart"></svg>
           </div>
@@ -641,7 +683,8 @@
 
       <aside class="side">
         <h3>Simulation Controls</h3>
-        <p class="muted">Play through the adaptive flow. If listed API does not return peers, fallback derives nearest listed peer from report context and continues.</p>
+        <p class="muted">Play through the adaptive flow. If listed API does not return peers, fallback derives nearest
+          listed peer from report context and continues.</p>
 
         <div class="btns">
           <button id="prevBtn">Previous</button>
@@ -886,8 +929,8 @@
         toggle.className = 'stage-toggle';
         toggle.innerHTML =
           '<span class="left">' +
-            '<span>' + stageName + ' - ' + stageAgent + ' (' + rangeText + ')</span>' +
-            '<small>' + stageDesc + '</small>' +
+          '<span>' + stageName + ' - ' + stageAgent + ' (' + rangeText + ')</span>' +
+          '<small>' + stageDesc + '</small>' +
           '</span>' +
           '<span class="chev">&#9654;</span>';
 
@@ -907,19 +950,19 @@
 
           li.innerHTML =
             '<article class="step-card">' +
-              '<div class="top">' +
-                '<span class="badge">' + s.stage + '</span>' +
-                '<span class="badge">' + stepTypeLabel(s.type) + '</span>' +
-              '</div>' +
-              '<h3>' + (i + 1) + '. ' + s.title + '</h3>' +
-              '<div class="step-body">' +
-                '<p>' + s.detail + '</p>' +
-                '<div class="meta">' +
-                  '<div><strong>API/Service:</strong><br />' + s.api + '</div>' +
-                  '<div><strong>Decision Logic:</strong><br />' + s.decision + '</div>' +
-                  '<div><strong>HITL Required:</strong><br />' + (isHitlRequired(s) ? 'Yes' : 'No') + '</div>' +
-                '</div>' +
-              '</div>' +
+            '<div class="top">' +
+            '<span class="badge">' + s.stage + '</span>' +
+            '<span class="badge">' + stepTypeLabel(s.type) + '</span>' +
+            '</div>' +
+            '<h3>' + (i + 1) + '. ' + s.title + '</h3>' +
+            '<div class="step-body">' +
+            '<p>' + s.detail + '</p>' +
+            '<div class="meta">' +
+            '<div><strong>API/Service:</strong><br />' + s.api + '</div>' +
+            '<div><strong>Decision Logic:</strong><br />' + s.decision + '</div>' +
+            '<div><strong>HITL Required:</strong><br />' + (isHitlRequired(s) ? 'Yes' : 'No') + '</div>' +
+            '</div>' +
+            '</div>' +
             '</article>';
 
           li.addEventListener('click', () => {
@@ -1261,136 +1304,136 @@
     function renderDetail() {
       const s = flow[idx];
 
-        const detailCatalog = {
-          s1: {
-            objective: 'Start a valuation session and capture correct company identity.',
-            inputs: 'Company name, initial user context.',
-            outputs: 'Session ID and intake state.',
-            controls: 'Validate company name quality and deduplicate aliases.',
-            fallback: 'If identifier ambiguity remains, ask user to confirm legal name/CIN.',
-            human: 'User starts and confirms basic identity.'
-          },
-          s2: {
-            objective: 'Choose extraction route based on annual report availability.',
-            inputs: 'User response on document availability.',
-            outputs: 'Route branch with API-first peer pull and report-backed fallback readiness.',
-            controls: 'Decision logged for audit and reproducibility.',
-            fallback: 'If report missing and fallback needed later, prompt upload before fallback step.',
-            human: 'No human-in-loop (touchless automation after Step 1).'
-          },
-          s3: {
-            objective: 'Extract structured financial, company, and governance parameters from uploaded records.',
-            inputs: 'Annual report PDF/document and available company records.',
-            outputs: 'Field-level extracted finance, company profile, and governance metrics with confidence tags.',
-            controls: 'Confidence thresholding for uncertain values and citation storage.',
-            fallback: 'Uncertain fields are handled through automated confidence annotation.',
-            human: 'HITL required: user confirms extracted fields before downstream use.'
-          },
-          s4: {
-            objective: 'Enrich target profile from approved external sources in parallel for finance, company, and governance context.',
-            inputs: 'Company identifiers from intake/extraction.',
-            outputs: 'Merged profile with source provenance across finance, company, and governance fields.',
-            controls: 'Source precedence rules and conflict resolution policy.',
-            fallback: 'Preserve user/extracted values when APIs are incomplete.',
-            human: 'No human-in-loop (touchless automation after Step 1).'
-          },
-          s5: {
-            objective: 'Close data gaps before moving to peer discovery.',
-            inputs: 'Merged target profile and required parameter checklist.',
-            outputs: 'Approved and complete target profile.',
-            controls: 'Ask only missing fields and capture change history.',
-            fallback: 'Automatically carry forward best-confidence values with flags.',
-            human: 'HITL required: user confirms final data that will be used.'
-          },
-          s6: {
-            objective: 'Generate candidate peers using strict business priority order.',
-            inputs: 'Approved profile: industry, sector, scale, geography.',
-            outputs: 'Ranked peer candidate list.',
-            controls: 'Priority order enforced: Industry -> Sector -> Size/Scale -> Geography.',
-            fallback: 'If low peer count, progressively relax filters in controlled order.',
-            human: 'No human-in-loop (touchless automation after Stage 1).'
-          },
-          s7: {
-            objective: 'Route peer retrieval using listing status decision logic.',
-            inputs: 'Listing status and peer availability signals.',
-            outputs: 'API peer pull route with fallback trigger condition.',
-            controls: 'Decision branch and reason stored for governance.',
-            fallback: 'If peer set not found in listed API, trigger nearest-listed fallback method.',
-            human: 'No human-in-loop (touchless automation after Stage 1).'
-          },
-          s8: {
-            objective: 'Fetch listed peers directly from primary provider.',
-            inputs: 'Listed target context and filters.',
-            outputs: 'Peer list from direct pull.',
-            controls: 'Coverage and quality checks before downstream extraction.',
-            fallback: 'If peer count/coverage weak, route to controlled fallback.',
-            human: 'No human-in-loop (touchless automation after Stage 1).'
-          },
-          s8u: {
-            objective: 'Handle peer-not-found scenario using nearest listed peer method.',
-            inputs: 'Missing peer result + uploaded annual report PDF when required.',
-            outputs: 'Proxy-based comparable peer set.',
-            controls: 'Extractor derives nearest listed peer from report context, then listed API data is reused downstream.',
-            fallback: 'If report is missing at fallback time, block and request upload.',
-            human: 'HITL required when report upload/confirmation is needed for fallback.'
-          },
-          s9: {
-            objective: 'Collect all required peer financial, company, and governance metrics for valuation and comparability.',
-            inputs: 'Peer shortlist and required metric schema.',
-            outputs: 'Normalized peer dataset including financial and governance context for valuation engine.',
-            controls: 'API-first retrieval and completeness threshold checks.',
-            fallback: 'Call extractor only for missing fields and flag confidence impact.',
-            human: 'No human-in-loop (touchless automation after Stage 1).'
-          },
-          s10: {
-            objective: 'Compute valuation with deterministic, auditable formulas.',
-            inputs: 'Target profile and peer multiples.',
-            outputs: 'Enterprise value and equity value range.',
-            controls: 'Primary EV/EBITDA; fallback EV/Revenue; net-debt bridge.',
-            fallback: 'Fallback path invoked for unreliable EBITDA scenarios.',
-            human: 'No human-in-loop (touchless automation after Stage 1).'
-          },
-          s11: {
-            objective: 'Quantify output reliability before report release.',
-            inputs: 'Peer quality, completeness, recency, convergence indicators.',
-            outputs: 'Confidence score and confidence band.',
-            controls: 'Weighted scoring framework with threshold rules.',
-            fallback: 'Low confidence triggers automated caution annotation.',
-            human: 'No human-in-loop (touchless automation after Stage 1).'
-          },
-          s12: {
-            objective: 'Publish a business-ready valuation pack with full traceability and business context.',
-            inputs: 'Valuation outputs, confidence, and provenance.',
-            outputs: 'Final valuation report (PDF) and audit record.',
-            controls: 'Release after deterministic workflow completion and integrity checks.',
-            fallback: 'If integrity checks fail, hold report release.',
-            human: 'No human-in-loop (touchless automation after Stage 1).'
-          }
-        };
+      const detailCatalog = {
+        s1: {
+          objective: 'Start a valuation session and capture correct company identity.',
+          inputs: 'Company name, initial user context.',
+          outputs: 'Session ID and intake state.',
+          controls: 'Validate company name quality and deduplicate aliases.',
+          fallback: 'If identifier ambiguity remains, ask user to confirm legal name/CIN.',
+          human: 'User starts and confirms basic identity.'
+        },
+        s2: {
+          objective: 'Choose extraction route based on annual report availability.',
+          inputs: 'User response on document availability.',
+          outputs: 'Route branch with API-first peer pull and report-backed fallback readiness.',
+          controls: 'Decision logged for audit and reproducibility.',
+          fallback: 'If report missing and fallback needed later, prompt upload before fallback step.',
+          human: 'No human-in-loop (touchless automation after Step 1).'
+        },
+        s3: {
+          objective: 'Extract structured financial, company, and governance parameters from uploaded records.',
+          inputs: 'Annual report PDF/document and available company records.',
+          outputs: 'Field-level extracted finance, company profile, and governance metrics with confidence tags.',
+          controls: 'Confidence thresholding for uncertain values and citation storage.',
+          fallback: 'Uncertain fields are handled through automated confidence annotation.',
+          human: 'HITL required: user confirms extracted fields before downstream use.'
+        },
+        s4: {
+          objective: 'Enrich target profile from approved external sources in parallel for finance, company, and governance context.',
+          inputs: 'Company identifiers from intake/extraction.',
+          outputs: 'Merged profile with source provenance across finance, company, and governance fields.',
+          controls: 'Source precedence rules and conflict resolution policy.',
+          fallback: 'Preserve user/extracted values when APIs are incomplete.',
+          human: 'No human-in-loop (touchless automation after Step 1).'
+        },
+        s5: {
+          objective: 'Close data gaps before moving to peer discovery.',
+          inputs: 'Merged target profile and required parameter checklist.',
+          outputs: 'Approved and complete target profile.',
+          controls: 'Ask only missing fields and capture change history.',
+          fallback: 'Automatically carry forward best-confidence values with flags.',
+          human: 'HITL required: user confirms final data that will be used.'
+        },
+        s6: {
+          objective: 'Generate candidate peers using strict business priority order.',
+          inputs: 'Approved profile: industry, sector, scale, geography.',
+          outputs: 'Ranked peer candidate list.',
+          controls: 'Priority order enforced: Industry -> Sector -> Size/Scale -> Geography.',
+          fallback: 'If low peer count, progressively relax filters in controlled order.',
+          human: 'No human-in-loop (touchless automation after Stage 1).'
+        },
+        s7: {
+          objective: 'Route peer retrieval using listing status decision logic.',
+          inputs: 'Listing status and peer availability signals.',
+          outputs: 'API peer pull route with fallback trigger condition.',
+          controls: 'Decision branch and reason stored for governance.',
+          fallback: 'If peer set not found in listed API, trigger nearest-listed fallback method.',
+          human: 'No human-in-loop (touchless automation after Stage 1).'
+        },
+        s8: {
+          objective: 'Fetch listed peers directly from primary provider.',
+          inputs: 'Listed target context and filters.',
+          outputs: 'Peer list from direct pull.',
+          controls: 'Coverage and quality checks before downstream extraction.',
+          fallback: 'If peer count/coverage weak, route to controlled fallback.',
+          human: 'No human-in-loop (touchless automation after Stage 1).'
+        },
+        s8u: {
+          objective: 'Handle peer-not-found scenario using nearest listed peer method.',
+          inputs: 'Missing peer result + uploaded annual report PDF when required.',
+          outputs: 'Proxy-based comparable peer set.',
+          controls: 'Extractor derives nearest listed peer from report context, then listed API data is reused downstream.',
+          fallback: 'If report is missing at fallback time, block and request upload.',
+          human: 'HITL required when report upload/confirmation is needed for fallback.'
+        },
+        s9: {
+          objective: 'Collect all required peer financial, company, and governance metrics for valuation and comparability.',
+          inputs: 'Peer shortlist and required metric schema.',
+          outputs: 'Normalized peer dataset including financial and governance context for valuation engine.',
+          controls: 'API-first retrieval and completeness threshold checks.',
+          fallback: 'Call extractor only for missing fields and flag confidence impact.',
+          human: 'No human-in-loop (touchless automation after Stage 1).'
+        },
+        s10: {
+          objective: 'Compute valuation with deterministic, auditable formulas.',
+          inputs: 'Target profile and peer multiples.',
+          outputs: 'Enterprise value and equity value range.',
+          controls: 'Primary EV/EBITDA; fallback EV/Revenue; net-debt bridge.',
+          fallback: 'Fallback path invoked for unreliable EBITDA scenarios.',
+          human: 'No human-in-loop (touchless automation after Stage 1).'
+        },
+        s11: {
+          objective: 'Quantify output reliability before report release.',
+          inputs: 'Peer quality, completeness, recency, convergence indicators.',
+          outputs: 'Confidence score and confidence band.',
+          controls: 'Weighted scoring framework with threshold rules.',
+          fallback: 'Low confidence triggers automated caution annotation.',
+          human: 'No human-in-loop (touchless automation after Stage 1).'
+        },
+        s12: {
+          objective: 'Publish a business-ready valuation pack with full traceability and business context.',
+          inputs: 'Valuation outputs, confidence, and provenance.',
+          outputs: 'Final valuation report (PDF) and audit record.',
+          controls: 'Release after deterministic workflow completion and integrity checks.',
+          fallback: 'If integrity checks fail, hold report release.',
+          human: 'No human-in-loop (touchless automation after Stage 1).'
+        }
+      };
 
-        const d = detailCatalog[s.id] || {
-          objective: 'Execute workflow step in current route.',
-          inputs: 'Route context and validated upstream data.',
-          outputs: 'Step output passed to next stage.',
-          controls: 'Standard validation and governance checks.',
-          fallback: 'Use configured fallback if data quality is low.',
-          human: 'No human-in-loop outside Stage 1.'
-        };
+      const d = detailCatalog[s.id] || {
+        objective: 'Execute workflow step in current route.',
+        inputs: 'Route context and validated upstream data.',
+        outputs: 'Step output passed to next stage.',
+        controls: 'Standard validation and governance checks.',
+        fallback: 'Use configured fallback if data quality is low.',
+        human: 'No human-in-loop outside Stage 1.'
+      };
 
       detailBox.innerHTML =
         '<div class="title">' + s.title + '</div>' +
-          '<div>' + s.detail + '</div>' +
-          '<div class="detail-grid">' +
-            '<div class="detail-item"><strong>Objective</strong>' + d.objective + '</div>' +
-            '<div class="detail-item"><strong>Inputs</strong>' + d.inputs + '</div>' +
-            '<div class="detail-item"><strong>Outputs</strong>' + d.outputs + '</div>' +
-            '<div class="detail-item"><strong>API / Service</strong>' + s.api + '</div>' +
-            '<div class="detail-item"><strong>Decision Logic</strong>' + s.decision + '</div>' +
-            '<div class="detail-item"><strong>Controls</strong>' + d.controls + '</div>' +
-            '<div class="detail-item"><strong>Fallback</strong>' + d.fallback + '</div>' +
-            '<div class="detail-item"><strong>HITL Required</strong>' + (isHitlRequired(s) ? 'Yes' : 'No') + '</div>' +
-            '<div class="detail-item"><strong>Human Action</strong>' + d.human + '</div>' +
-          '</div>';
+        '<div>' + s.detail + '</div>' +
+        '<div class="detail-grid">' +
+        '<div class="detail-item"><strong>Objective</strong>' + d.objective + '</div>' +
+        '<div class="detail-item"><strong>Inputs</strong>' + d.inputs + '</div>' +
+        '<div class="detail-item"><strong>Outputs</strong>' + d.outputs + '</div>' +
+        '<div class="detail-item"><strong>API / Service</strong>' + s.api + '</div>' +
+        '<div class="detail-item"><strong>Decision Logic</strong>' + s.decision + '</div>' +
+        '<div class="detail-item"><strong>Controls</strong>' + d.controls + '</div>' +
+        '<div class="detail-item"><strong>Fallback</strong>' + d.fallback + '</div>' +
+        '<div class="detail-item"><strong>HITL Required</strong>' + (isHitlRequired(s) ? 'Yes' : 'No') + '</div>' +
+        '<div class="detail-item"><strong>Human Action</strong>' + d.human + '</div>' +
+        '</div>';
     }
 
     function updateKpis() {
@@ -1468,4 +1511,5 @@
     render();
   </script>
 </body>
+
 </html>
