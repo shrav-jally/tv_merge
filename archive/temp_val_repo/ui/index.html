@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSME Valuation — Live Report</title>
+<style>
+/* ============ validated reference palette (dataviz) ============ */
+:root{
+  --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --hairline:rgba(11,11,11,.10);
+  --s1:#2a78d6; --s2:#1baf7a; --s3:#eda100;              /* categorical 1-3, fixed order */
+  --seq250:#86b6ef; --seq350:#5598e7; --seq450:#2a78d6; --seq550:#1c5cab; /* ordinal ramp */
+  --good:#0ca30c; --warnst:#fab219; --serious:#ec835a; --crit:#d03b3b;   /* status (reserved) */
+  --goodtext:#006300;
+  --navy:#123a63; --accent:#2a78d6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14.5px;line-height:1.55}
+h1,h2,h3{margin:0;font-weight:700}
+button{font:inherit;cursor:pointer}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+
+/* ============ top bar ============ */
+.topbar{background:var(--navy);color:#fff;padding:12px 22px;display:flex;gap:14px;
+  align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:40}
+.topbar .brand{font-weight:800;font-size:15.5px;letter-spacing:.01em}
+.topbar .brand small{display:block;font-weight:400;font-size:11px;opacity:.75}
+.controls{display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.controls input{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #ffffff40;
+  background:#ffffff14;color:#fff;min-width:280px;outline:none}
+.controls input::placeholder{color:#ffffffa0}
+.controls input:focus{background:#fff;color:var(--ink)}
+.btn{border:none;border-radius:8px;padding:8px 16px;font-weight:700}
+.btn-run{background:#fff;color:var(--navy)}
+.btn-pdf{background:transparent;color:#fff;border:1px solid #ffffff66}
+.btn:disabled{opacity:.5;cursor:wait}
+
+/* ============ tab nav ============ */
+nav.tabs{background:var(--surface);border-bottom:1px solid var(--grid);
+  padding:0 18px;display:flex;gap:2px;position:sticky;top:58px;z-index:39;overflow-x:auto}
+nav.tabs button{background:none;border:none;padding:11px 15px;color:var(--ink2);
+  font-weight:600;font-size:13.5px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button.active{color:var(--accent);border-bottom-color:var(--accent)}
+nav.tabs button:hover{color:var(--ink)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:20px 20px 80px}
+section.tab{display:none}
+section.tab.active{display:block}
+
+/* ============ report header (cover strip) ============ */
+.cover{background:var(--surface);border:1px solid var(--grid);border-radius:12px;
+  padding:18px 22px;margin-bottom:18px;display:flex;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;align-items:flex-start}
+.cover h1{font-size:21px}
+.cover .sub{color:var(--ink2);font-size:12.5px;margin-top:4px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:18px;
+  padding:5px 13px;font-weight:700;font-size:12.5px;color:var(--ink)}
+.badge.b-good{background:#0ca30c1c;border:1px solid #0ca30c66}
+.badge.b-warn{background:#fab21926;border:1px solid #fab21980}
+.badge.b-crit{background:#d03b3b1a;border:1px solid #d03b3b66}
+.badge.b-info{background:#2a78d614;border:1px solid #2a78d64d}
+
+/* ============ cards / layout ============ */
+.card{background:var(--surface);border:1px solid var(--grid);border-radius:12px;
+  padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:15.5px;margin-bottom:2px}
+.card .purpose{color:var(--muted);font-size:12px;margin-bottom:12px}
+.explain{border-left:3px solid var(--grid);padding:2px 0 2px 12px;color:var(--ink2);
+  font-size:13px;margin:0 0 14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+.tile{border:1px solid var(--grid);border-radius:10px;padding:12px 14px;background:#fff}
+.tile .k{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.tile .v{font-size:21px;font-weight:800;margin-top:3px}
+.tile .s{color:var(--ink2);font-size:12px;margin-top:2px}
+
+/* ============ tables ============ */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
+th{color:var(--ink2);font-size:11px;text-transform:uppercase;letter-spacing:.04em;
+  border-bottom:2px solid var(--axis);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:#2a78d60d}
+tr.hl{background:#2a78d612}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:1px 9px}
+.tag-listed{background:#2a78d61a;color:#1c5cab;border:1px solid #2a78d64d}
+.tag-unl{background:#89878122;color:var(--ink2);border:1px solid var(--hairline)}
+.tag-bl{background:#fab21926;color:#6b4e00;border:1px solid #fab21980}
+.tag-rej{background:#d03b3b14;color:#8d2a2a;border:1px solid #d03b3b4d}
+.wbar{display:inline-block;height:8px;border-radius:4px;background:var(--seq250);vertical-align:middle}
+.wbar.full{background:var(--seq450)}
+.stagechip{display:inline-block;border-radius:8px;padding:2px 10px;font-size:11px;font-weight:700}
+.st-a{background:#86b6ef33;color:#123a63}.st-b{background:#d03b3b14;color:#8d2a2a}
+.st-c{background:#2a78d61a;color:#1c5cab}.st-d{background:#1baf7a1f;color:#0c5c3f}
+
+/* ============ charts ============ */
+.chart{margin:8px 0 4px}
+.axislab{fill:var(--muted);font-size:11px}
+.gridline{stroke:var(--grid);stroke-width:1}
+.baseline{stroke:var(--axis);stroke-width:1}
+.dlabel{fill:var(--ink2);font-size:11px}
+.dlabel.b{fill:var(--ink);font-weight:700}
+.tip{position:fixed;background:var(--ink);color:#fff;font-size:12px;border-radius:7px;
+  padding:6px 10px;pointer-events:none;z-index:90;display:none;max-width:280px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
+.legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* confidence bars */
+.cb{display:grid;grid-template-columns:170px 1fr 70px;gap:10px;align-items:center;
+  font-size:12.5px;margin:6px 0}
+.cb .lab{color:var(--ink2)} .cb .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.track{height:8px;background:#eceae4;border-radius:5px;overflow:hidden;border:1px solid var(--grid)}
+.fill{height:100%;background:linear-gradient(90deg,var(--seq350),var(--seq450))}
+
+/* ============ peer detail cards (stacked) ============ */
+.pcard{background:var(--surface);border:1px solid var(--grid);border-radius:12px;
+  padding:14px 18px;margin-bottom:12px;break-inside:avoid}
+.pcard-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  gap:8px;border-bottom:1px solid var(--grid);padding-bottom:9px;margin-bottom:12px}
+.pcard-head .rank{display:inline-flex;width:26px;height:26px;border-radius:50%;
+  background:var(--navy);color:#fff;font-weight:800;font-size:12px;align-items:center;
+  justify-content:center;margin-right:8px}
+.pcard-head .nm{font-size:15px;font-weight:700}
+.pcard-head .sub{color:var(--muted);font-size:11.5px;margin-top:1px}
+.matchpct{text-align:right}
+.matchpct .big{font-size:19px;font-weight:800;color:var(--accent)}
+.matchpct .s{font-size:11px;color:var(--muted)}
+.pcols{display:grid;grid-template-columns:1.05fr 1.25fr 1.05fr;gap:18px}
+@media(max-width:900px){.pcols{grid-template-columns:1fr}}
+.pcols h4{font-size:11px;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.05em;margin:0 0 7px;font-weight:700}
+.mini{width:100%;border-collapse:collapse;font-size:12.5px}
+.mini td{padding:3.5px 6px;border-bottom:1px solid var(--grid)}
+.mini td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.pchecks{font-size:12.3px;color:var(--ink2)}
+.pchecks div{margin:3px 0}
+.pk-pass{color:var(--goodtext);font-weight:700}
+.pk-warn{color:#6b4e00;font-weight:700}
+.pwhy{font-size:12px;color:var(--ink2);margin-top:9px;border-top:1px dashed var(--grid);padding-top:7px}
+
+/* ============ API tab ============ */
+.apirow td:first-child{white-space:nowrap}
+.method{display:inline-block;border-radius:6px;padding:1px 8px;font-size:10.5px;
+  font-weight:800;letter-spacing:.03em}
+.m-get{background:#1baf7a1f;color:#0c5c3f;border:1px solid #1baf7a55}
+.m-post{background:#2a78d61a;color:#1c5cab;border:1px solid #2a78d64d}
+.apiurl{font-family:ui-monospace,Consolas,monospace;font-size:12px;word-break:break-all}
+a.apiurl{color:var(--accent);text-decoration:none}
+a.apiurl:hover{text-decoration:underline}
+
+/* callouts */
+.callout{border-radius:10px;padding:11px 15px;font-size:13px;margin:12px 0;border:1px solid}
+.co-good{background:#0ca30c10;border-color:#0ca30c55}
+.co-warn{background:#fab2191a;border-color:#fab21980}
+.co-info{background:#2a78d60d;border-color:#2a78d64d}
+
+/* empty / loading */
+.hero{text-align:center;padding:44px 20px 30px;color:var(--ink2)}
+.hero h2{font-size:19px;color:var(--ink);margin-bottom:8px}
+
+/* ============ intake option cards ============ */
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1020px;
+  margin:26px auto 0;text-align:left}
+@media(max-width:860px){.options{grid-template-columns:1fr}}
+.optcard{background:var(--surface);border:1px solid var(--grid);border-radius:12px;
+  padding:18px;display:flex;flex-direction:column}
+.optcard h3{font-size:15px;margin-bottom:6px}
+.optcard p{color:var(--ink2);font-size:12.5px;margin:0 0 14px;flex:1}
+.optcard .btn{background:var(--accent);color:#fff;align-self:flex-start}
+.optcard.muted{border-style:dashed}
+.optcard.muted .btn{background:#eceae4;color:var(--muted);cursor:not-allowed}
+.soon{display:inline-block;background:#fab21926;border:1px solid #fab21980;color:#6b4e00;
+  border-radius:10px;font-size:10.5px;font-weight:700;padding:1px 8px;margin-left:6px;
+  vertical-align:2px}
+
+/* ============ chat (guided intake) ============ */
+.chatwrap{max-width:760px;margin:0 auto}
+.iprog{height:6px;background:#eceae4;border-radius:4px;overflow:hidden;margin:14px 0 2px}
+.iprog .fill{height:100%;background:linear-gradient(90deg,var(--seq350),var(--seq450));
+  transition:width .3s}
+.iproglab{font-size:11.5px;color:var(--muted);text-align:right}
+.chatlog{display:flex;flex-direction:column;gap:10px;padding:14px 0}
+.bubble{max-width:84%;border-radius:14px;padding:10px 14px;font-size:13.5px;line-height:1.5}
+.b-agent{background:var(--surface);border:1px solid var(--grid);align-self:flex-start;
+  border-bottom-left-radius:4px}
+.b-agent .help{color:var(--muted);font-size:12px;margin-top:7px;
+  border-top:1px dashed var(--grid);padding-top:6px}
+.b-me{background:var(--accent);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.b-err{background:#d03b3b10;border:1px solid #d03b3b4d;align-self:flex-start;color:#8d2a2a}
+.chatbar{display:flex;gap:8px;position:sticky;bottom:0;background:var(--page);
+  padding:10px 0 20px}
+.chatbar input{flex:1;font:inherit;padding:10px 14px;border-radius:10px;
+  border:1px solid var(--grid);outline:none;background:var(--surface)}
+.chatbar input:focus{border-color:var(--accent)}
+.chatbar .btn{background:var(--accent);color:#fff}
+
+/* ============ enrichment popup (partial-data companies) ============ */
+.epop{position:fixed;right:22px;bottom:22px;width:350px;background:var(--surface);
+  border:1px solid var(--grid);border-radius:14px;box-shadow:0 12px 40px rgba(11,11,11,.18);
+  z-index:80;padding:14px 16px}
+.epop .ehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.epop .ehead button{background:none;border:none;font-size:14px;color:var(--muted)}
+.epop .eq b{font-size:13.5px}
+.epop .ewhy{color:var(--muted);font-size:11.5px;margin:4px 0 10px}
+.epop input{flex:1;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--grid);outline:none}
+.epop .btn{background:var(--accent);color:#fff;padding:8px 12px}
+.epop .btn.eskip{background:var(--surface);color:var(--ink2);border:1px solid var(--grid)}
+.epop .eprog{color:var(--muted);font-size:11px;margin-top:9px}
+.chips{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.chips button{background:var(--surface);border:1px solid var(--grid);border-radius:18px;
+  padding:7px 15px;font-size:13px;color:var(--accent);font-weight:600}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid #ffffff55;
+  border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ============ print / PDF ============ */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;font-size:12px}
+  .topbar,nav.tabs,.no-print{display:none !important}
+  .wrap{max-width:none;padding:0}
+  section.tab{display:block !important;page-break-before:always}
+  section.tab:first-of-type{page-break-before:avoid}
+  .card{border-color:#bbb;break-inside:avoid}
+  tbody tr:hover{background:none}
+  a{color:inherit;text-decoration:none}
+}
+.printhead{display:none}
+@media print{.printhead{display:block;font-size:11px;color:#555;border-bottom:1px solid #999;
+  padding-bottom:6px;margin-bottom:12px}}
+</style>
+</head>
+<body>
+
+<div class="topbar no-print">
+  <div class="brand">MSME Comparable Valuation<br><small>D&amp;B-grounded · deterministic · touchless</small></div>
+  <div class="controls">
+    <input id="q" list="companies" placeholder="Type a company name… e.g. Woodward" autocomplete="off">
+    <datalist id="companies"></datalist>
+    <button class="btn btn-run" id="runBtn" onclick="runValuation()">Run valuation</button>
+    <button class="btn btn-pdf no-print" id="rptBtn" onclick="openReport()" disabled>Full report</button>
+    <button class="btn btn-pdf no-print" id="pdfBtn" onclick="window.print()" disabled>Download PDF</button>
+  </div>
+</div>
+
+<nav class="tabs no-print" id="tabnav" style="display:none">
+  <button data-tab="overview" class="active" onclick="showTab('overview')">Overview</button>
+  <button data-tab="filters" onclick="showTab('filters')">Filters</button>
+  <button data-tab="peers" onclick="showTab('peers')">Peer Analysis</button>
+  <button data-tab="valuation" onclick="showTab('valuation')">Valuation</button>
+  <button data-tab="validation" onclick="showTab('validation')">Validation</button>
+  <button data-tab="audit" onclick="showTab('audit')">Audit Trail</button>
+  <button data-tab="api" onclick="showTab('api')">API &amp; Report</button>
+</nav>
+
+<div class="wrap">
+  <div id="hero" class="hero">
+    <h2>Value an Indian MSME — audited, ranged, explained</h2>
+    <p>The engine screens the whole universe through a 15-control filter chain and produces a
+    ranged, confidence-scored equity valuation with a complete audit trail — downloadable as PDF.</p>
+    <div class="options">
+      <div class="optcard">
+        <h3>🔎 Search the database</h3>
+        <p>The company already exists in the universe — type its name in the search box above
+        and every figure comes with file-and-row lineage from the source extracts.</p>
+        <div class="chips" style="justify-content:flex-start;margin:0" id="heroChips"></div>
+      </div>
+      <div class="optcard">
+        <h3>💬 Describe your company</h3>
+        <p>Not in the database? A guided intake agent asks ~12 questions — each with the theory
+        of why it matters — then values your company against database peers, with an explicit
+        penalty when no exact match exists.</p>
+        <button class="btn" onclick="startIntake()">Start guided intake</button>
+      </div>
+      <div class="optcard muted">
+        <h3>📄 Upload financial PDFs<span class="soon">COMING SOON</span></h3>
+        <p>Drop annual-report PDFs and the figures will be extracted automatically into the
+        same intake flow. The extraction layer is not wired up yet — use the guided intake.</p>
+        <button class="btn" disabled>Upload PDFs</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="chat" style="display:none" class="chatwrap no-print">
+    <div class="iprog"><div class="fill" id="iprogfill" style="width:0%"></div></div>
+    <div class="iproglab" id="iproglab">0 answered</div>
+    <div class="chatlog" id="chatlog"></div>
+    <div class="chatbar">
+      <input id="chatin" placeholder="Type your answer… ('skip' for optional questions)" autocomplete="off">
+      <datalist id="indlist"></datalist>
+      <button class="btn" onclick="sendIntake()">Send</button>
+      <button class="btn" style="background:transparent;color:var(--ink2);border:1px solid var(--grid)"
+        onclick="cancelIntake()">Cancel</button>
+    </div>
+  </div>
+
+  <div id="enrich" class="epop no-print" style="display:none">
+    <div class="ehead"><b>💬 Improve this valuation</b>
+      <button onclick="closeEnrich()" title="dismiss">✕</button></div>
+    <div id="ebody"></div>
+  </div>
+
+  <div id="report" style="display:none"></div>
+</div>
+
+<div class="tip" id="tip"></div>
+
+<script>
+"use strict";
+let DATA=null;
+
+/* ---------------- utilities ---------------- */
+const $=s=>document.querySelector(s);
+const esc=x=>String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const num=(x,d=1)=>x==null?"n/a":Number(x).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(x,d=1)=>x==null?"n/a":(100*x).toFixed(d)+"%";
+const cr=(x,d=0)=>x==null?"n/a":"₹"+num(x,d)+" Cr";
+
+function showTab(id){
+  document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("active",s.id==="tab-"+id));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+}
+function quick(n){$("#q").value=n;runValuation();}
+
+const tip=$("#tip");
+function tipOn(ev,html){tip.innerHTML=html;tip.style.display="block";tipMove(ev);}
+function tipMove(ev){tip.style.left=(ev.clientX+14)+"px";tip.style.top=(ev.clientY+10)+"px";}
+function tipOff(){tip.style.display="none";}
+
+/* ---------------- boot ---------------- */
+let STATUS=null;
+fetch("/api/status").then(r=>r.json()).then(j=>{STATUS=j;
+  $("#q").placeholder=`Search ${Number(j.universe).toLocaleString("en-IN")} companies… `+
+    (j.data_source==="real"?"e.g. 20 Microns":"e.g. Woodward");
+  const names=j.data_source==="real"
+    ?["20 Microns Ltd.","Aarti Industries Ltd.","Kirloskar Brothers Ltd."]
+    :["Woodward","Kirloskar Brothers Pumps","Bharat Forge Components"];
+  $("#heroChips").innerHTML=names.map(n=>`<button onclick="quick('${n.replace(/'/g,"\\'")}')">${esc(n)}</button>`).join("");
+}).catch(()=>{});
+fetch("/api/companies").then(r=>r.json()).then(j=>{
+  $("#companies").innerHTML=(j.companies||[]).map(c=>`<option value="${esc(c)}">`).join("");
+});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")runValuation();});
+/* server-side suggestions — a 14k-name universe can't ship as a static datalist */
+let _sugTimer=null;
+$("#q").addEventListener("input",()=>{
+  if(!STATUS||STATUS.data_source!=="real")return;
+  clearTimeout(_sugTimer);
+  const q=$("#q").value.trim(); if(q.length<2)return;
+  _sugTimer=setTimeout(async()=>{
+    try{const j=await(await fetch("/api/suggest?q="+encodeURIComponent(q))).json();
+      $("#companies").innerHTML=(j.suggestions||[]).map(c=>`<option value="${esc(c)}">`).join("");
+    }catch(e){}
+  },160);
+});
+
+/* ---------------- run ---------------- */
+async function runValuation(){
+  const name=$("#q").value.trim(); if(!name)return;
+  cancelIntake();
+  const btn=$("#runBtn"); btn.disabled=true;
+  btn.innerHTML='<span class="spin"></span>&nbsp;Valuing…';
+  try{
+    const r=await fetch("/api/value?name="+encodeURIComponent(name));
+    DATA=await r.json();
+    render();
+  }catch(e){
+    $("#report").style.display="block";$("#hero").style.display="none";
+    $("#report").innerHTML=`<div class="card"><h2>Error</h2><p>${esc(e)}</p></div>`;
+  }
+  btn.disabled=false;btn.textContent="Run valuation";
+}
+
+/* ---------------- guided intake (conversational agent) ---------------- */
+let INTAKE=null;
+async function startIntake(){
+  try{
+    const j=await(await fetch("/api/v1/intake/start",{method:"POST"})).json();
+    INTAKE={sid:j.session_id};
+    $("#hero").style.display="none";$("#report").style.display="none";
+    $("#tabnav").style.display="none";$("#chat").style.display="block";
+    $("#chatlog").innerHTML="";
+    bubble("agent",`Hi — I'll build your company's profile question by question, then value it against `+
+      (STATUS?`<b>${Number(STATUS.universe).toLocaleString("en-IN")}</b> companies in the database`
+             :`the database universe`)+
+      `. Every question explains <i>why</i> it matters. Optional ones can be skipped.`);
+    askQ(j.question,j.progress);
+  }catch(e){alert("Could not start intake: "+e);}
+}
+function cancelIntake(){
+  INTAKE=null;$("#chat").style.display="none";
+  if($("#report").innerHTML==="" || $("#report").style.display==="none")
+    $("#hero").style.display=DATA?"none":"block";
+}
+function bubble(kind,html){
+  const d=document.createElement("div");d.className="bubble b-"+kind;d.innerHTML=html;
+  $("#chatlog").appendChild(d);d.scrollIntoView({behavior:"smooth",block:"end"});
+}
+function askQ(q,prog){
+  if(!q)return;
+  INTAKE.q=q;
+  bubble("agent",`<b>${esc(q.prompt)}</b>${q.optional?' <span style="color:var(--muted)">(optional — type “skip”)</span>':""}
+    <div class="help">💡 ${esc(q.help)}</div>`);
+  if(prog){$("#iprogfill").style.width=prog.pct+"%";
+    $("#iproglab").textContent=`${prog.answered}/${prog.total} answered`;}
+  const inp=$("#chatin");
+  if(q.choices&&q.choices.length){
+    $("#indlist").innerHTML=q.choices.map(c=>`<option value="${esc(c)}">`).join("");
+    inp.setAttribute("list","indlist");
+    inp.placeholder=`Type to search ${q.choices.length} sectors and pick one…`;
+  }else{
+    inp.removeAttribute("list");
+    inp.placeholder="Type your answer… ('skip' for optional questions)";
+  }
+  inp.focus();
+}
+async function sendIntake(){
+  if(!INTAKE)return;
+  const v=$("#chatin").value.trim(); if(!v)return;
+  bubble("me",esc(v)); $("#chatin").value="";
+  try{
+    const r=await fetch(`/api/v1/intake/${INTAKE.sid}/answer`,
+      {method:"POST",headers:{"Content-Type":"application/json"},
+       body:JSON.stringify({value:v})});
+    const j=await r.json();
+    if(!j.ok&&j.error){bubble("err","⚠ "+esc(j.error)+" — try again.");return;}
+    if(j.done){
+      $("#iprogfill").style.width="100%";$("#iproglab").textContent="complete";
+      bubble("agent",'✅ That\'s everything. <span class="spin" style="border-color:#ccc;border-top-color:var(--accent)"></span> Screening the universe and valuing your company…');
+      const vr=await fetch(`/api/v1/intake/${INTAKE.sid}/value`,{method:"POST"});
+      DATA=await vr.json();
+      window.LAST_SID=INTAKE.sid;
+      $("#chat").style.display="none";INTAKE=null;
+      render();
+      return;
+    }
+    askQ(j.question,j.progress);
+  }catch(e){bubble("err","⚠ "+esc(e));}
+}
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&document.activeElement===$("#chatin"))sendIntake();
+  if(e.key==="Enter"&&document.activeElement===document.querySelector("#ein"))ansEnrich();
+});
+
+/* ---------- enrichment popup: DB companies with partial source data ---------- */
+const ENRICH_FIELDS={
+  debt_cr:{q:"Total borrowings / debt, in ₹ Crore?",
+    why:"The source has no borrowings — net debt is assumed 0, the single largest gap in the equity bridge."},
+  cash_cr:{q:"Cash and equivalents, in ₹ Crore?",
+    why:"The other half of the net-debt bridge (net debt = debt − cash)."},
+  depreciation_cr:{q:"Annual depreciation, in ₹ Crore?",
+    why:"Enables EBIT = EBITDA − depreciation → adds the EV/EBIT triangulation method."},
+  revenue_prior_cr:{q:"Previous year's revenue, in ₹ Crore?",
+    why:"Gives revenue growth, sharpening peer comparison."}};
+let EN=null, _enrichShownFor=null;
+function detectMissing(){
+  if(!DATA||!DATA.target||!DATA.valuation)return[];
+  if(String(DATA.target.duns||"").startsWith("CUSTOM-"))return[];
+  const fillable=["debt_cr","cash_cr","depreciation_cr","revenue_prior_cr"];
+  return (DATA.parameter_checklist||[]).filter(c=>c.status==="missing"&&fillable.includes(c.key)).map(c=>c.key);
+}
+function maybeEnrich(force){
+  const key=DATA&&DATA.query;
+  if(!key)return;
+  if(!force&&_enrichShownFor===key)return;
+  const m=detectMissing(); if(!m.length)return;
+  _enrichShownFor=key;
+  EN={fields:m,i:0,vals:{}};
+  $("#enrich").style.display="block";
+  nextEnrichQ();
+}
+function nextEnrichQ(){
+  if(!EN)return;
+  if(EN.i>=EN.fields.length){submitEnrich();return;}
+  const f=EN.fields[EN.i],d=ENRICH_FIELDS[f];
+  $("#ebody").innerHTML=`
+    <div class="eq"><b>${esc(d.q)}</b><div class="ewhy">💡 ${esc(d.why)}</div></div>
+    <div style="display:flex;gap:6px">
+      <input id="ein" inputmode="decimal" placeholder="e.g. 25 — or Skip" autocomplete="off">
+      <button class="btn" onclick="ansEnrich()">OK</button>
+      <button class="btn eskip" onclick="skipEnrich()">Skip</button></div>
+    <div class="eprog">${EN.i+1} of ${EN.fields.length} figures missing from the source —
+      answers are marked user-provided in the lineage</div>`;
+  $("#ein").focus();
+}
+function ansEnrich(){
+  const el=document.querySelector("#ein"); if(!el||!EN)return;
+  const v=el.value.trim().replace(/,/g,"");
+  if(v&&v.toLowerCase()!=="skip"){
+    const x=parseFloat(v);
+    if(isNaN(x)||x<0){el.style.borderColor="var(--crit)";return;}
+    EN.vals[EN.fields[EN.i]]=x;
+  }
+  EN.i++;nextEnrichQ();
+}
+function skipEnrich(){if(EN){EN.i++;nextEnrichQ();}}
+function closeEnrich(){$("#enrich").style.display="none";EN=null;}
+async function submitEnrich(){
+  const vals=EN?EN.vals:{}; closeEnrich();
+  if(!Object.keys(vals).length)return;
+  const btn=$("#runBtn");btn.disabled=true;
+  btn.innerHTML='<span class="spin"></span>&nbsp;Re-valuing…';
+  try{
+    const r=await fetch("/api/v1/valuations/enrich",{method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name:DATA.query||DATA.target.name,...vals})});
+    DATA=await r.json();
+    _enrichShownFor=DATA.query;      // don't re-nag after an enriched run
+    render();
+  }catch(e){}
+  btn.disabled=false;btn.textContent="Run valuation";
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  $("#hero").style.display="none";
+  const rep=$("#report"); rep.style.display="block";
+  $("#tabnav").style.display="flex"; $("#pdfBtn").disabled=false;
+
+  if(DATA.error){rep.innerHTML=`<div class="card"><h2>Error</h2><p>${esc(DATA.error)}</p></div>`;return;}
+  const t=DATA.target, val=DATA.valuation, meta=DATA.meta||{};
+  if(!t||!val){
+    rep.innerHTML=cover()+`<section class="tab active" id="tab-overview">
+      <div class="card"><h2>No valuation produced</h2>
+      <p class="explain">Status <b>${esc(meta.status)}</b>. Nothing is fabricated — the audit trail records why.</p>
+      <div class="callout co-info"><b>Have the figures yourself?</b> The data source can't support this
+        valuation, but you can supply the numbers directly — the guided intake agent asks ~12 questions
+        (with the theory behind each) and values your company against the same database peers.<br>
+        <button class="btn btn-run no-print" style="background:var(--accent);color:#fff;margin-top:10px"
+          onclick="startIntake()">Describe the company instead → guided intake</button></div>
+      ${auditTable()}</div></section>`;
+    $("#tabnav").style.display="none"; return;
+  }
+  rep.innerHTML = cover()
+    + `<section class="tab active" id="tab-overview">${overviewTab()}</section>`
+    + `<section class="tab" id="tab-filters">${filtersTab()}</section>`
+    + `<section class="tab" id="tab-peers">${peersTab()}</section>`
+    + `<section class="tab" id="tab-valuation">${valuationTab()}</section>`
+    + `<section class="tab" id="tab-validation">${validationTab()}</section>`
+    + `<section class="tab" id="tab-audit"><div class="card"><h2>Audit Trail</h2>
+        <div class="purpose">every D&B call and engine decision — typed, ordered, replayable</div>
+        ${auditTable()}</div></section>`
+    + `<section class="tab" id="tab-api">${apiTab()}</section>`;
+  $("#rptBtn").disabled=false;
+  showTab("overview");
+  drawField(); drawFunnel();
+  setTimeout(maybeEnrich,600);
+}
+
+/* ---------------- cover strip ---------------- */
+function confBadge(){
+  const c=DATA.confidence||{}; const cls=c.label==="HIGH"?"b-good":(c.label==="MEDIUM"?"b-warn":"b-crit");
+  const ic=c.label==="HIGH"?"✓":(c.label==="MEDIUM"?"◐":"!");
+  return `<span class="badge ${cls}">${ic} Confidence ${esc(c.label)} · ${num(c.score,2)}</span>`;
+}
+function cover(){
+  const t=DATA.target||{}, meta=DATA.meta||{}, dq=DATA.data_quality||{};
+  const ref="DNB-VAL-"+(meta.run_timestamp||"").slice(0,10)+"-"+(t.duns||"");
+  const dqcls=(dq.grade==="A"||dq.grade==="B")?"b-good":(dq.grade==="C"?"b-warn":"b-crit");
+  return `
+  <div class="printhead">Comparable Company Analysis · ${esc(t.name||DATA.query)} · ${esc(meta.run_timestamp)} ·
+    ${esc(meta.engine)} v${esc(meta.methodology_version)} · ref ${esc(ref)}</div>
+  <div class="cover">
+    <div>
+      <h1>Comparable Company Analysis — ${esc(t.name||DATA.query)}</h1>
+      <div class="sub">DUNS ${esc(t.duns||"—")} · CIN ${esc(t.cin||"—")} · ${esc(t.city||"")} ·
+        ${t.listed?"Listed":"Unlisted (private)"} · NAICS ${esc(t.naics||"—")}</div>
+      <div class="sub mono">ref ${esc(ref)} · run ${esc(meta.run_timestamp)} · ${esc(meta.data_source)} ·
+        methodology v${esc(meta.methodology_version)} · units ${esc(meta.source_units)}→${esc(meta.reporting_units)} · touchless</div>
+    </div>
+    <div class="badges">
+      ${DATA.confidence?confBadge():""}
+      ${dq.grade?`<span class="badge ${dqcls}">◆ Data quality ${esc(dq.grade)} · ${num(dq.score,2)}</span>`:""}
+      <span class="badge b-info">${esc((meta.status||"").toUpperCase())}</span>
+      <span class="badge ${(meta.data_source||"").indexOf("real")>=0?"b-good":"b-warn"}">🗄 ${
+        (meta.data_source||"").indexOf("real")>=0?"REAL DATA":"SYNTHETIC MOCK"}</span>
+    </div>
+  </div>`;
+}
+
+/* ---------------- overview tab ---------------- */
+function eqWithheld(){const v=DATA&&DATA.valuation;return !!(v&&v.equity_mid_cr==null&&(v.equity_requires||[]).length);}
+function hMethod(){const v=DATA.valuation;return v.methods.find(m=>m.method===v.headline_method)||v.methods[0]||{};}
+function checklistCard(){
+  const cl=DATA.parameter_checklist||[];
+  if(!cl.length)return "";
+  const rows=cl.map(c=>{
+    const ic=c.status==="available"?'<span style="color:var(--goodtext);font-weight:800">✓</span>'
+      :c.status==="user_provided"?'<span style="color:var(--accent);font-weight:800">✓*</span>'
+      :'<span style="color:#8d2a2a;font-weight:800">✗</span>';
+    const vv=c.status==="missing"?'<span class="tag tag-rej">NOT AVAILABLE</span>'
+      :(typeof c.value==="number"?num(c.value,2):esc(String(c.value)).slice(0,46));
+    return `<tr><td style="width:26px">${ic}</td><td><b>${esc(c.label)}</b></td>
+      <td>${vv}</td><td style="color:var(--muted);font-size:12px">${esc(c.needed_for)}</td></tr>`;
+  }).join("");
+  const missing=cl.filter(c=>c.status==="missing").length;
+  return `<div class="card" style="margin-top:16px"><h2>Essential parameters — what this valuation actually has</h2>
+    <div class="purpose">✓ from source · ✓* user-provided · ✗ not available (never assumed — fill in chat)</div>
+    <table><tbody>${rows}</tbody></table>
+    ${missing?`<button class="btn btn-run no-print" style="background:var(--accent);color:#fff;margin-top:10px"
+      onclick="maybeEnrich(true)">Fill ${missing} missing in chat</button>`:""}
+  </div>`;
+}
+function overviewTab(){
+  const t=DATA.target, tp=DATA.target_profile||{}, val=DATA.valuation;
+  const xc=val.market_cross_check;
+  return `
+  ${eqWithheld()?`<div class="callout co-warn" style="margin-bottom:14px"><b>Equity value withheld — nothing is assumed.</b>
+    The source has no ${esc((val.equity_requires||[]).join(" or "))}. The ENTERPRISE-VALUE range below is the honest
+    answer; supply the missing figures to bridge EV → equity.
+    <button class="btn btn-run no-print" style="background:var(--accent);color:#fff;margin-left:10px"
+      onclick="maybeEnrich(true)">Fill missing figures in chat</button></div>`:""}
+  <div class="grid g4">
+    ${eqWithheld()
+      ?`<div class="tile"><div class="k">Enterprise value (mid)</div><div class="v" style="color:var(--accent)">${cr(hMethod().ev_mid_cr)}</div>
+        <div class="s">range ${cr(hMethod().ev_low_cr)} – ${cr(hMethod().ev_high_cr)} · equity needs ${esc((val.equity_requires||[]).join(" + "))}</div></div>`
+      :`<div class="tile"><div class="k">Equity value (mid)</div><div class="v" style="color:var(--accent)">${cr(val.equity_mid_cr)}</div>
+        <div class="s">range ${cr(val.equity_low_cr)} – ${cr(val.equity_high_cr)}</div></div>`}
+    <div class="tile"><div class="k">Headline method</div><div class="v">${esc(val.headline_method)}</div>
+      <div class="s">triangulated with ${val.methods.length} methods</div></div>
+    <div class="tile"><div class="k">Peers used</div><div class="v">${DATA.peers.length}</div>
+      <div class="s">effective ${num(val.effective_peer_count,2)} · ${val.n_borderline} borderline</div></div>
+    <div class="tile"><div class="k">DLOM</div><div class="v">${pct(val.discount,0)}</div>
+      <div class="s">${esc(val.discount_reason)}</div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>Valuation summary — football field</h2>
+    <div class="purpose">${eqWithheld()?"the ENTERPRISE-value range each method implies (equity withheld until debt/cash provided)":"the equity-value range each method implies; the dashed line is the company's own market value (listed targets)"}</div>
+    <p class="explain"><b>How to read it.</b> Each bar spans that method's low→high equity value; the thick tick is the
+      central (positioned) estimate. Tight overlap across bars means the methods corroborate one another.</p>
+    <div id="ffchart" class="chart"></div>
+    <div class="legend" id="fflegend"></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card"><h2>Company profile</h2>
+      <div class="purpose">who is being valued (from D&amp;B)</div>
+      <table><tbody>
+        <tr><td>Economic profile</td><td class="num"><b>${esc(tp.operating_model)}</b> / ${esc(tp.value_chain)}</td></tr>
+        <tr><td>Customer / export</td><td class="num">${esc(tp.customer_type)} · ${t.is_exporter?"Exporter":"Domestic"}</td></tr>
+        <tr><td>Industry</td><td class="num">NAICS ${esc(t.naics)} (sub ${esc(tp.naics_subsector)})</td></tr>
+        <tr><td>Revenue</td><td class="num">${cr(t.revenue_cr)} <span style="color:var(--muted)">(growth ${pct(t.revenue_growth)})</span></td></tr>
+        <tr><td>EBITDA</td><td class="num">${cr(t.ebitda_cr)} <span style="color:var(--muted)">(margin ${pct(t.ebitda_margin)})</span></td></tr>
+        <tr><td>EBIT</td><td class="num">${cr(t.ebit_cr)}</td></tr>
+        <tr><td>Net debt</td><td class="num">${cr(val.net_debt_cr)}</td></tr>
+        ${t.market_cap_cr?`<tr><td>Own market cap</td><td class="num">${cr(t.market_cap_cr)}</td></tr>`:""}
+      </tbody></table>
+    </div>
+    <div class="card"><h2>Confidence breakdown</h2>
+      <div class="purpose">six weighted signals — includes whether the methods agree, so it is not always high</div>
+      ${confBars()}
+      ${xc?`<div class="callout ${xc.within_25pct?"co-good":"co-warn"}">
+        <b>${xc.within_25pct?"✓ Market sanity check — in range.":"⚠ Market sanity check — review."}</b>
+        Comps mid ${cr(xc.comps_mid_equity_cr)} vs own market cap ${cr(xc.own_market_cap_cr)}
+        (<b>${xc.delta_pct>0?"+":""}${num(xc.delta_pct,1)}%</b>). Positioning never sees the market cap — this is independent validation.</div>`:""}
+      ${val.warnings.map(w=>`<div class="callout co-warn">⚠ ${esc(w)}</div>`).join("")}
+    </div>
+  </div>
+  ${checklistCard()}
+  ${lineageCard()}`;
+}
+function lineageCard(){
+  const lin=DATA.target_lineage||{}, cavs=DATA.source_caveats||[];
+  const keys=Object.keys(lin);
+  if(!keys.length && !cavs.length) return "";
+  const rows=keys.map(k=>{
+    const l=lin[k]||{};
+    return `<tr><td><b>${esc(k)}</b></td><td class="mono">${esc(l.file||"—")}</td>
+      <td class="num mono">${l.row!=null?esc(l.row):"—"}</td>
+      <td class="mono">${l.fy?esc(l.fy):"—"}${l.status?` · ${esc(l.status)}`:""}</td></tr>`;
+  }).join("");
+  return `<div class="card" style="margin-top:16px"><h2>Data lineage — where every number came from</h2>
+    <div class="purpose">each key figure traced to its exact source file and row (provenance recorded at ETL time)</div>
+    ${keys.length?`<table><thead><tr><th>Figure(s)</th><th>Source file</th><th class="num">Row</th><th>Fiscal yr / status</th></tr></thead>
+    <tbody>${rows}</tbody></table>`:""}
+    ${cavs.map(cv=>`<div class="callout co-warn">⚠ <b>Source caveat:</b> ${esc(cv)}</div>`).join("")}
+  </div>`;
+}
+function confBars(){
+  const cb=(DATA.confidence||{}).breakdown||{};
+  const max={profile:.20,peer_coverage:.20,ebitda_positive:.10,methods:.10,triangulation:.25,comp_tightness:.15};
+  const lab={profile:"Profile clarity",peer_coverage:"Peer coverage (effective)",ebitda_positive:"EBITDA positive",
+             methods:"Methods computed",triangulation:"Triangulation agreement",comp_tightness:"Comparable tightness"};
+  return Object.keys(max).map(k=>{
+    const v=cb[k]||0, f=Math.min(1,v/max[k]);
+    return `<div class="cb"><div class="lab">${lab[k]}</div>
+      <div class="track"><div class="fill" style="width:${(f*100).toFixed(0)}%"></div></div>
+      <div class="val">${v.toFixed(2)} / ${max[k].toFixed(2)}</div></div>`;
+  }).join("");
+}
+
+/* ---------------- filters tab ---------------- */
+const FILTERS=[
+ ["A","1","Geography","Search is restricted to India (countryISOAlpha2Code = IN).","company_search request","—"],
+ ["A","2","Self-exclusion","The target's own DUNS is removed from the candidate pool.","run.py universe loop","—"],
+ ["B","3","Operating model","Peer must have the SAME classified model (manufacturer / distributor / retailer / service). Rejects traders, retailers, service firms.","PEER_REJECTED","hard knock-out"],
+ ["B","4","Value chain","finished_goods vs raw_material must match — rejects raw-material suppliers (e.g. steel billets).","PEER_REJECTED","hard knock-out"],
+ ["B","5","Major industry","D&B major code must match (D=Manufacturing, F=Wholesale, G=Retail, I=Services).","PEER_REJECTED","hard knock-out"],
+ ["C","6","Industry proximity","1.0 same NAICS 3-digit subsector · 0.6 same Hoovers class · else 0.","similarity score","weight 0.40"],
+ ["C","7","Scale proximity","1 / (1 + |log1p(rev_t) − log1p(rev_p)|) — closeness of revenue on a log scale.","similarity score","weight 0.20"],
+ ["C","8","Profitability proximity","max(0, 1 − 5·|margin_t − margin_p|) — EBITDA-margin closeness.","similarity score","weight 0.15"],
+ ["C","9","Customer type","B2B / B2C / mixed must match (1.0 else 0).","similarity score","weight 0.15"],
+ ["C","10","Export profile","Same exporter flag = 1.0, different = 0.3. (The ONLY trade-related filter — see note.)","similarity score","weight 0.10"],
+ ["D","11","Top-N cut","Only the 15 highest-scoring peers enter the valuation.","compute_valuation","top_n = 15"],
+ ["D","12","Similarity weighting","Borderline peers (score < 0.85) are down-weighted, tapering to a 0.15 floor — inexact comps cannot distort the answer.","PEERS_WEIGHTED","weighted percentile"],
+ ["D","13","Multiple eligibility","Only LISTED comps with market EV feed trading multiples (book capital-employed fallback if < 3 listed); the driver must be > 0.","FALLBACK_BOOK_EV","per method"],
+ ["D","14","Outlier trim","Tukey fence: multiples outside [Q1−1.5·IQR, Q3+1.5·IQR] are dropped.","METHOD_COMPUTED","1.5 × IQR"],
+ ["D","15","Scale-mismatch penalty","Target outside the peer revenue band → all multiples adjusted (−7.5% per log-decade below the band, capped 15%; +5%/decade above, capped 10%). The explicit penalty for 'no exact-size peer exists'.","COMPARABILITY_ADJUSTMENT","disclosed ±%"]];
+const STAGE={A:["st-a","Stage A — Universe & eligibility"],B:["st-b","Stage B — Hard knock-outs (reject before scoring)"],
+             C:["st-c","Stage C — Weighted similarity scoring (0–1)"],D:["st-d","Stage D — Post-scoring quality controls"]};
+function filtersTab(){
+  const rej=DATA.rejected||[];
+  let rows="",cur="";
+  FILTERS.forEach(f=>{
+    if(f[0]!==cur){cur=f[0];
+      rows+=`<tr><td colspan="5" style="background:#f4f6f2;border-bottom:1px solid var(--axis)">
+        <span class="stagechip ${STAGE[cur][0]}">${STAGE[cur][1]}</span></td></tr>`;}
+    rows+=`<tr><td class="num">${f[1]}</td><td><b>${esc(f[2])}</b></td><td>${esc(f[3])}</td>
+      <td class="mono">${esc(f[4])}</td><td>${esc(f[5])}</td></tr>`;
+  });
+  const rejTotal=DATA.rejected_total!=null?DATA.rejected_total:rej.length;
+  return `<div class="card">
+    <h2>The filter chain — how ${(DATA.peers_ranked_count+rejTotal).toLocaleString("en-IN")} candidates become ${DATA.peers.length} priced peers</h2>
+    <div class="purpose">every screen applied between "all companies in the database" and the final peer list</div>
+    <p class="explain"><b>Four stages.</b> Eligibility (A) shapes the pool; knock-outs (B) reject economically
+      different businesses outright — each with a recorded reason; similarity scoring (C) ranks survivors on five
+      weighted dimensions; quality controls (D) decide how much each surviving peer actually influences the number.</p>
+    <div id="funnel" class="chart"></div>
+    <table style="margin-top:14px"><thead><tr><th>#</th><th>Filter</th><th>Rule</th><th>Where (audit code)</th><th>Parameter</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <div class="callout co-info"><b>What is NOT used:</b> import data and per-capita metrics are not part of the
+      calculation — they are not in the D&amp;B financial payload. The only trade-related signal is the
+      <b>export flag</b> (filter&nbsp;10). Everything above is the complete list.</div>
+    <div class="callout co-good"><b>What the chain guarantees (can never happen):</b>
+      a peer with a different operating model, value chain or major industry reaching the valuation ·
+      a single outlier multiple moving the answer · borderline comps dominating (weights taper to a
+      0.15 floor and the range widens on the effective count) · a size-mismatched peer set silently
+      inflating a small company's value · a fabricated number when nothing survives — the answer is
+      honestly "none" with the audit trail explaining why.</div>
+    <div class="callout co-warn"><b>What it cannot guarantee:</b> filters compare what the data contains —
+      a misdescribed company misclassifies <i>visibly</i> (in the audit trail), not silently · industry
+      codes approximate product overlap, they don't prove it · on the real extract, multiples are
+      book-basis (no market prices in the source) with disclosed caveats · precedent transactions are
+      derived from a control premium, not observed deals.</div>
+    <h3 style="margin-top:16px;font-size:14px">Rejected this run (${rejTotal.toLocaleString("en-IN")} total${rejTotal>rej.length?`, first ${rej.length} shown — full counts by check in the audit trail`:""})</h3>
+    <table><thead><tr><th>Entity</th><th>Model</th><th>Value chain</th><th>Major</th><th>Reason</th></tr></thead>
+    <tbody>${rej.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.operating_model)}</td>
+      <td>${esc(r.value_chain)}</td><td>${esc(r.major_industry)}</td>
+      <td><span class="tag tag-rej">✕</span> ${esc(r.reason)}</td></tr>`).join("")}</tbody></table>
+  </div>`;
+}
+
+/* ---------------- peers tab (stacked detail cards) ---------------- */
+const DIMW={industry:.40,scale:.20,margin:.15,customer:.15,export:.10};
+const DIMLAB={industry:"Industry proximity",scale:"Scale proximity",margin:"Margin proximity",
+              customer:"Customer type",export:"Export profile"};
+function peerCard(p,i){
+  const m=p.multiples||{};
+  const dims=Object.keys(DIMW).map(k=>{
+    const v=(p.components||{})[k]||0, f=Math.min(1,v/DIMW[k]);
+    return `<div class="cb" style="grid-template-columns:126px 1fr 78px;margin:4px 0">
+      <div class="lab">${DIMLAB[k]}</div>
+      <div class="track"><div class="fill" style="width:${(f*100).toFixed(0)}%"></div></div>
+      <div class="val">${v.toFixed(2)}/${DIMW[k].toFixed(2)}</div></div>`;
+  }).join("");
+  const checks=[
+    ["Geography — India",1],["Not the target itself",1],
+    ["Operating model = target's",1],["Value chain = target's",1],
+    ["Major industry = target's",1],
+    [`Similarity rank #${i+1} → inside top-15 cut`,1],
+    [`Multiple basis: ${p.ev_basis}`,p.ev_basis!=="none"],
+    [p.borderline?`Borderline match — down-weighted to ${num(p.weight,2)}`
+                 :`Full-strength match (weight ${num(p.weight,2)})`,!p.borderline],
+  ];
+  const passed=checks.filter(c=>c[1]).length;
+  const checkRows=checks.map(c=>`<div><span class="${c[1]?"pk-pass":"pk-warn"}">${c[1]?"✓":"⚠"}</span> ${esc(c[0])}</div>`).join("");
+  return `<div class="pcard">
+    <div class="pcard-head">
+      <div style="display:flex;align-items:center">
+        <span class="rank">${i+1}</span>
+        <div><div class="nm">${esc(p.name)}
+          ${p.listed?'<span class="tag tag-listed">LISTED</span>':'<span class="tag tag-unl">unlisted</span>'}
+          ${p.borderline?'<span class="tag tag-bl">⚠ borderline</span>':""}</div>
+        <div class="sub">${esc(p.city||"")} · DUNS ${esc(p.duns)}</div></div>
+      </div>
+      <div class="matchpct"><div class="big">${(p.score*100).toFixed(1)}%</div>
+        <div class="s">match confidence · checks ${passed}/${checks.length}</div></div>
+    </div>
+    <div class="pcols">
+      <div><h4>Financial profile</h4>
+        <table class="mini"><tbody>
+          <tr><td>Revenue</td><td>${cr(p.revenue_cr)}</td></tr>
+          <tr><td>EBITDA margin</td><td>${pct(p.ebitda_margin)}</td></tr>
+          <tr><td>Revenue growth</td><td>${pct(p.revenue_growth)}</td></tr>
+          <tr><td>EV/EBITDA</td><td>${m["EV/EBITDA"]?num(m["EV/EBITDA"],1)+"x":"—"}</td></tr>
+          <tr><td>EV/Revenue</td><td>${m["EV/Revenue"]?num(m["EV/Revenue"],2)+"x":"—"}</td></tr>
+          <tr><td>EV/EBIT</td><td>${m["EV/EBIT"]?num(m["EV/EBIT"],1)+"x":"—"}</td></tr>
+          <tr><td>EV basis</td><td>${esc(p.ev_basis)} ${p.market_ev_cr?`(${cr(p.market_ev_cr)})`:(p.book_ev_cr?`(book ${cr(p.book_ev_cr)})`:"")}</td></tr>
+        </tbody></table>
+      </div>
+      <div><h4>Similarity — 5 weighted dimensions (Σ = ${num(p.score,3)})</h4>${dims}
+        <div style="font-size:11.5px;color:var(--muted);margin-top:5px">weight in the multiple math:
+        <span class="wbar ${p.weight>=1?"full":""}" style="width:${(46*p.weight).toFixed(0)}px"></span> ${num(p.weight,2)}</div>
+      </div>
+      <div><h4>Checks passed (${passed}/${checks.length})</h4>
+        <div class="pchecks">${checkRows}</div>
+      </div>
+    </div>
+    <div class="pwhy"><b>Why selected:</b> ${esc((p.selected_because||[]).join("; ")||"—")}
+      ${(p.differences||[]).length?`<br><b>Differences:</b> ${esc(p.differences.join("; "))}`:""}</div>
+  </div>`;
+}
+function peersTab(){
+  return `<div class="card" style="margin-bottom:14px">
+    <h2>Comparable companies (${DATA.peers.length} of ${DATA.peers_ranked_count} ranked)</h2>
+    <div class="purpose">one detail card per peer — match confidence, every check it passed, all five similarity dimensions, and its multiples</div>
+    <p class="explain"><b>Match confidence</b> is the 5-dimension similarity score (industry 40% · scale 20% ·
+      margin 15% · customer 15% · export 10%). Every peer below already survived the hard knock-outs — a
+      company with a different operating model, value chain or major industry can never appear here.
+      <b>Weight</b> is how much the peer's multiple counts: full matches (≥ 85%) count fully, borderline
+      comps taper toward a 0.15 floor so they cannot distort the valuation.</p>
+  </div>
+  ${DATA.peers.map((p,i)=>peerCard(p,i)).join("")}`;
+}
+
+/* ---------------- valuation tab ---------------- */
+function valuationTab(){
+  const val=DATA.valuation;
+  const rows=val.methods.map(m=>{
+    const hl=m.method===val.headline_method;
+    return `<tr class="${hl?"hl":""}">
+      <td><b>${esc(m.method)}</b>${hl?" ★":""}</td>
+      <td>${esc(m.ev_basis)}</td>
+      <td class="num">${m.n_multiples}<span style="color:var(--muted)"> (eff ${num(m.effective_n,1)})</span></td>
+      <td class="num">${m.n_outliers_dropped}</td>
+      <td class="num">${num(m.multiple_p25,2)} / <b>${num(m.multiple_median,2)}</b> / ${num(m.multiple_p75,2)}</td>
+      <td class="num">${cr(m.target_driver)}</td>
+      <td class="num">${cr(m.ev_mid_cr)}</td>
+      <td class="num"><b>${m.equity_mid_cr==null?'<span class="tag tag-bl">withheld — needs debt/cash</span>':`${cr(m.equity_low_cr)} – <span style="color:var(--accent)">${cr(m.equity_mid_cr)}</span> – ${cr(m.equity_high_cr)}`}</b></td></tr>`;
+  }).join("");
+  const h=val.methods.find(m=>m.method===val.headline_method)||{};
+  return `<div class="card">
+    <h2>Valuation methods — triangulation</h2>
+    <div class="purpose">the same company valued three independent ways</div>
+    <p class="explain"><b>Recipe per method.</b> Take listed comps' multiples → drop statistical outliers
+      (Tukey 1.5×IQR) → read the multiple at the target's <b>quality position</b> (its EBITDA-margin percentile among
+      peers, so a weaker business earns a lower multiple) using similarity weights → × the target's driver = enterprise
+      value → − net debt → − DLOM (private targets only) = equity. A spread across methods is informative, not an error.</p>
+    <div style="overflow-x:auto"><table><thead><tr><th>Method</th><th>Basis</th><th class="num">Comps</th>
+      <th class="num">Outliers cut</th><th class="num">Multiple low/<b>pos</b>/high</th><th class="num">Driver</th>
+      <th class="num">EV (mid)</th><th class="num">Equity low–mid–high</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${eqWithheld()
+      ?`<div class="callout co-warn"><b>Bridge stops at EV.</b> ${esc(val.headline_method)} ${num(h.multiple_median,2)}x ×
+        ${cr(h.target_driver)} = <b style="color:var(--accent)">EV ${cr(h.ev_mid_cr)}</b>. Equity needs
+        ${esc((val.equity_requires||[]).join(" + "))} — nothing is assumed. Fill them in chat to complete the bridge.</div>`
+      :`<div class="callout co-info"><b>Equity bridge (headline).</b>
+        ${esc(val.headline_method)} ${num(h.multiple_median,2)}x × ${cr(h.target_driver)} =
+        EV ${cr(h.ev_mid_cr)} &nbsp;−&nbsp; net debt ${cr(val.net_debt_cr)} &nbsp;−&nbsp; DLOM ${pct(val.discount,0)}
+        &nbsp;=&nbsp; <b style="color:var(--accent)">equity ${cr(val.equity_mid_cr)}</b></div>`}
+    ${compAdjBlock()}
+    ${txnBlock()}
+    <p class="explain" style="margin-top:10px"><b>Positioning.</b> ${esc(val.positioning||"—")}<br>
+      <b>Range basis.</b> ${esc(h.range_basis||"")} · <b>EV basis.</b> ${esc(val.ev_basis)}</p>
+  </div>`;
+}
+function compAdjBlock(){
+  const ca=(DATA.valuation||{}).comparability_adjustment;
+  if(!ca)return "";
+  if(!ca.applied)
+    return `<div class="callout co-good"><b>✓ Comparability check — no scale mismatch.</b>
+      Target revenue ${cr(ca.target_revenue_cr)} sits inside the peer band
+      (${cr(ca.peer_revenue_min_cr)} – ${cr(ca.peer_revenue_max_cr)}), so no size adjustment
+      was needed.</div>`;
+  return `<div class="callout co-warn"><b>Comparability adjustment — multiples
+      ${ca.direction==="down"?"▼ marked DOWN":"▲ marked UP"} ${ca.pct>0?"+":""}${num(ca.pct,1)}%.</b>
+      ${esc(ca.reason)}.<br><span style="color:var(--ink2);font-size:12.5px"><b>Why.</b>
+      No peer of comparable size exists, and size-premium evidence shows smaller companies
+      trade at lower multiples than larger ones. This explicit, audited penalty
+      (<span class="mono">COMPARABILITY_ADJUSTMENT</span>) replaces silent over/under-statement.</span></div>`;
+}
+function txnBlock(){
+  const tx=(DATA.valuation||{}).transaction_analysis;
+  if(!tx)return "";
+  if(tx.txn_multiple){
+    return `<div class="callout co-good"><b>Comparable transaction (OBSERVED, user-provided) —
+      ${num(tx.txn_multiple,1)}x EV/EBITDA → acquisition EV ${cr(tx.acquisition_ev_low_cr)} –
+      <span style="color:var(--accent)">${cr(tx.acquisition_ev_mid_cr)}</span> – ${cr(tx.acquisition_ev_high_cr)}.</b><br>
+      <span style="color:var(--ink2);font-size:12.5px">${esc(tx.caveat)}</span></div>`;
+  }
+  return `<div class="callout co-info"><b>Comparable-transactions view (indicative) —
+      what a control buyer might pay: ${cr(tx.acquisition_equity_low_cr)} –
+      <span style="color:var(--accent)">${cr(tx.acquisition_equity_mid_cr)}</span> –
+      ${cr(tx.acquisition_equity_high_cr)}.</b><br>
+      <span style="color:var(--ink2);font-size:12.5px"><b>Theory.</b> The headline range above is a
+      MINORITY trading value. Acquirers of control pay a premium (control of cash flows, synergies) —
+      empirical studies cluster at <b>20–30%</b>. ${esc(tx.caveat)}</span></div>`;
+}
+
+/* ---------------- validation tab ---------------- */
+function validationTab(){
+  const v=DATA.validation;
+  let core="";
+  if(v&&v.kind==="observed_market_validation"){
+    const rows=(v.rows||[]).filter(r=>r.status==="ok").map(r=>
+      `<tr><td><b>${esc(r.company)}</b></td>
+        <td class="num">${cr(r.engine_ev_low_cr)} – <b>${cr(r.engine_ev_mid_cr)}</b> – ${cr(r.engine_ev_high_cr)}</td>
+        <td class="num">${cr(r.actual_mcap_cr)}</td>
+        <td class="num">${r.delta_pct>0?"+":""}${num(r.delta_pct,1)}%</td>
+        <td>${r.in_range?'<span class="tag tag-listed">IN RANGE</span>':'<span class="tag tag-bl">outside</span>'}</td></tr>`).join("");
+    core=`<table><thead><tr><th>Company</th><th class="num">Engine EV (low–mid–high)</th>
+      <th class="num">Actual market cap</th><th class="num">Δ mid</th><th>Range</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+      <div class="callout ${v.verdict_ok?"co-good":"co-warn"}">
+        <b>${v.verdict_ok?"✓ VERDICT: PASS":"⚠ VERDICT: REVIEW"}</b> — median |error|
+        <b>${num(v.median_abs_pct,1)}%</b> · mean ${num(v.mean_abs_pct,1)}% · actual inside the
+        published range on ${v.n_in_range}/${v.n} · as of ${esc(v.as_of)}.</div>
+      <div class="callout co-warn">⚠ <b>Basis.</b> ${esc(v.basis)}. ${esc(v.note)}</div>`;
+  }else{core=`<p class="explain">Validation summary not available for this run.</p>`;}
+  return `<div class="card">
+    <h2>Observed-market validation — checked against real NSE prices</h2>
+    <div class="purpose">nothing simulated: the engine's output vs each company's own observed market value (dated, sourced)</div>
+    <p class="explain"><b>Why this matters.</b> A single good calibration can be luck. This table re-values a
+      pinned set of listed database companies and compares to their real market caps — including two known
+      idiosyncratic outliers kept in deliberately, because hiding them would overstate accuracy.</p>
+    ${core}
+  </div>`;
+}
+
+/* ---------------- API & Report tab ---------------- */
+function reportLinks(){
+  const t=DATA.target||{};
+  const isCustom=String(t.duns||"").startsWith("CUSTOM-");
+  if(isCustom&&window.LAST_SID){
+    const b=`/api/v1/intake/${window.LAST_SID}`;
+    return {json:[["GET",b,"intake session state (answers, progress)"],
+                  ["POST",b+"/value","re-run this valuation → full JSON"]],
+            report:b+"/report", print:b+"/report?print=1"};
+  }
+  const nm=encodeURIComponent(DATA.query||t.name||"");
+  return {json:[["GET","/api/v1/valuations?name="+nm,
+                 "this valuation → full JSON (peers, adjustments, audit, lineage)"]],
+          report:"/api/v1/valuations/report?name="+nm,
+          print:"/api/v1/valuations/report?name="+nm+"&print=1"};
+}
+function openReport(){ if(DATA) window.open(reportLinks().report,"_blank"); }
+function apiTab(){
+  const L=reportLinks();
+  const mine=[...L.json,
+    ["GET",L.report,"full HTML report (all sections + theory)"],
+    ["GET",L.print,"report that auto-opens the print-to-PDF dialog"]];
+  const mineRows=mine.map(r=>`<tr class="apirow">
+    <td><span class="method ${r[0]==="GET"?"m-get":"m-post"}">${r[0]}</span></td>
+    <td>${r[0]==="GET"?`<a class="apiurl" target="_blank" href="${r[1]}">${esc(r[1])}</a>`
+                      :`<span class="apiurl">${esc(r[1])}</span>`}</td>
+    <td>${esc(r[2])}</td></tr>`).join("");
+  const cat=[
+    ["GET","/api/v1/health","liveness + readiness (universe cache warm?)"],
+    ["GET","/api/v1/status","data source, universe size, versions, caveats"],
+    ["GET","/api/v1/companies/suggest?q=","company-name autocomplete"],
+    ["GET","/api/v1/valuations?name=","full valuation JSON · 404 no match · 422 insufficient data"],
+    ["GET","/api/v1/valuations/report?name=&print=1","HTML report; print=1 opens the PDF dialog"],
+    ["POST","/api/v1/intake/start","open a guided-intake conversation"],
+    ["POST","/api/v1/intake/{sid}/answer","answer or skip the current question"],
+    ["GET","/api/v1/intake/{sid}","intake session state"],
+    ["POST","/api/v1/intake/{sid}/value","value the intake company against the database"],
+    ["GET","/api/v1/intake/{sid}/report?print=1","intake valuation report (HTML/PDF)"],
+    ["GET","/api/v1/filters","complete filter chain + guarantees + limitations"],
+    ["GET","/api/v1/validation","anti-overfitting backtest (methodology proof)"],
+    ["GET","/api/v1/database/status","ETL provenance: counts, recon rate, source hashes, age"]];
+  const catRows=cat.map(r=>`<tr class="apirow">
+    <td><span class="method ${r[0]==="GET"?"m-get":"m-post"}">${r[0]}</span></td>
+    <td><span class="apiurl">${esc(r[1])}</span></td><td>${esc(r[2])}</td></tr>`).join("");
+  return `<div class="card">
+    <h2>This valuation, programmatically</h2>
+    <div class="purpose">every number on this page is served by the API — same JSON, same report</div>
+    <table><thead><tr><th style="width:70px">Method</th><th>Endpoint</th><th>Returns</th></tr></thead>
+    <tbody>${mineRows}</tbody></table>
+    <div style="margin-top:12px">
+      <button class="btn btn-run" style="background:var(--accent);color:#fff" onclick="openReport()">Open full report</button>
+      <button class="btn" style="border:1px solid var(--grid);background:var(--surface);margin-left:8px"
+        onclick="window.open(reportLinks().print,'_blank')">Report → PDF</button>
+      <a class="apiurl" style="margin-left:14px" target="_blank" href="/docs">interactive OpenAPI docs → /docs</a>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Full API catalog</h2>
+    <div class="purpose">every part of the pipeline has an endpoint — nothing on this page is UI-only</div>
+    <table><thead><tr><th style="width:70px">Method</th><th>Endpoint</th><th>Returns</th></tr></thead>
+    <tbody>${catRows}</tbody></table>
+  </div>`;
+}
+
+/* ---------------- audit ---------------- */
+function auditTable(){
+  const lv={INFO:["#89878122","var(--ink2)"],WARN:["#fab21926","#6b4e00"],
+            DECISION:["#4a3aa71a","#3a2f86"],ERROR:["#d03b3b14","#8d2a2a"]};
+  const rows=(DATA.audit_trail||[]).map(a=>{
+    const c=lv[a.level]||lv.INFO;
+    return `<tr><td class="num">${a.seq}</td><td class="mono">${esc((a.ts||"").slice(11,23))}</td>
+      <td class="mono">${esc(a.stage)}</td>
+      <td><span class="tag" style="background:${c[0]};color:${c[1]};border:1px solid var(--hairline)">${esc(a.level)}</span></td>
+      <td class="mono">${esc(a.code)}</td><td>${esc(a.detail)}</td></tr>`;}).join("");
+  return `<div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Time</th><th>Stage</th><th>Level</th>
+    <th>Code</th><th>Detail</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------------- charts (SVG, hover tooltips) ---------------- */
+function drawField(){
+  const el=$("#ffchart"); if(!el)return;
+  const val=DATA.valuation, t=DATA.target;
+  const series=[["EV/EBITDA","var(--s1)","#1c5cab"],["EV/Revenue","var(--s2)","#0c5c3f"],["EV/EBIT","var(--s3)","#7a5300"]];
+  const useEV=eqWithheld();
+  const ms=val.methods.map(m=>useEV?{...m,equity_low_cr:m.ev_low_cr,equity_mid_cr:m.ev_mid_cr,equity_high_cr:m.ev_high_cr}:m);
+  const lows=ms.map(m=>m.equity_low_cr), highs=ms.map(m=>m.equity_high_cr);
+  let dom=[Math.min(...lows),Math.max(...highs)];
+  if(t.market_cap_cr){dom[0]=Math.min(dom[0],t.market_cap_cr);dom[1]=Math.max(dom[1],t.market_cap_cr);}
+  const pad=(dom[1]-dom[0])*0.08; dom=[Math.max(0,dom[0]-pad),dom[1]+pad];
+  const W=Math.min(el.clientWidth||900,980), H=54*ms.length+46, L=104, R=24;
+  const x=v=>L+(v-dom[0])/(dom[1]-dom[0])*(W-L-R);
+  let g="";
+  const ticks=5;
+  for(let i=0;i<=ticks;i++){const v=dom[0]+(dom[1]-dom[0])*i/ticks;
+    g+=`<line class="gridline" x1="${x(v)}" y1="8" x2="${x(v)}" y2="${H-30}"/>
+        <text class="axislab" x="${x(v)}" y="${H-14}" text-anchor="middle">${Math.round(v).toLocaleString("en-IN")}</text>`;}
+  ms.forEach((m,i)=>{
+    const s=series.find(z=>z[0]===m.method)||series[0];
+    const y=18+i*54, bh=16;
+    const lo=x(m.equity_low_cr),hi=x(m.equity_high_cr),mid=x(m.equity_mid_cr);
+    g+=`<text class="dlabel b" x="${L-8}" y="${y+bh/2+4}" text-anchor="end">${m.method}${m.method===val.headline_method?" ★":""}</text>
+      <rect x="${lo}" y="${y}" width="${Math.max(2,hi-lo)}" height="${bh}" rx="4" fill="${s[1]}" opacity="0.85"
+        data-tip="<b>${m.method}</b><br>low ${cr(m.equity_low_cr)}<br>mid ${cr(m.equity_mid_cr)}<br>high ${cr(m.equity_high_cr)}"/>
+      <rect x="${mid-2}" y="${y-3}" width="4" height="${bh+6}" rx="1.5" fill="${s[2]}"/>
+      <text class="dlabel" x="${lo-5}" y="${y+bh/2+4}" text-anchor="end">${Math.round(m.equity_low_cr).toLocaleString("en-IN")}</text>
+      <text class="dlabel" x="${hi+5}" y="${y+bh/2+4}">${Math.round(m.equity_high_cr).toLocaleString("en-IN")}</text>
+      <text class="dlabel b" x="${mid}" y="${y-7}" text-anchor="middle">${Math.round(m.equity_mid_cr).toLocaleString("en-IN")}</text>`;
+  });
+  if(t.market_cap_cr){
+    const mx=x(t.market_cap_cr);
+    g+=`<line x1="${mx}" y1="6" x2="${mx}" y2="${H-30}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <text class="dlabel b" x="${mx}" y="${H-32}" text-anchor="middle" transform="translate(0,-2)"></text>`;
+  }
+  g+=`<line class="baseline" x1="${L}" y1="${H-30}" x2="${W-R}" y2="${H-30}"/>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Equity value range by method">${g}</svg>`;
+  $("#fflegend").innerHTML=series.filter(s=>ms.some(m=>m.method===s[0]))
+    .map(s=>`<span><span class="sw" style="background:${s[1]}"></span>${s[0]}</span>`).join("")
+    +(t.market_cap_cr?`<span><span class="sw" style="background:var(--ink);height:2px;width:14px;border-radius:0"></span>own market cap ${cr(t.market_cap_cr)}</span>`:"")
+    +`<span style="color:var(--muted)">axis: ${eqWithheld()?"enterprise value":"equity value"}, ₹ Cr</span>`;
+  attachTips(el);
+}
+function drawFunnel(){
+  const el=$("#funnel"); if(!el)return;
+  const val=DATA.valuation;
+  const total=DATA.peers_ranked_count+(DATA.rejected_total!=null?DATA.rejected_total:(DATA.rejected||[]).length);
+  const stages=[["Candidates screened (universe − target)",total,"var(--seq250)"],
+                ["Survive hard knock-outs (B)",DATA.peers_ranked_count,"var(--seq350)"],
+                ["Top-15 by similarity (C)",DATA.peers.length,"var(--seq450)"],
+                ["Effective after weighting (D)",val.effective_peer_count,"var(--seq550)"]];
+  const W=Math.min(el.clientWidth||900,980),BH=26,GAP=12,L=6,R=90,H=(BH+GAP)*stages.length+6;
+  const maxv=stages[0][1];
+  let g="";
+  stages.forEach((s,i)=>{
+    const y=4+i*(BH+GAP), w=Math.max(8,(W-L-R)*(s[1]/maxv));
+    g+=`<rect x="${L}" y="${y}" width="${w}" height="${BH}" rx="4" fill="${s[2]}"
+        data-tip="<b>${esc(s[0])}</b><br>${num(s[1],s[1]%1?2:0)} companies"/>
+      <text class="dlabel b" x="${L+w+8}" y="${y+BH/2+4}">${num(s[1],s[1]%1?2:0)}</text>
+      <text x="${L+10}" y="${y+BH/2+4}" style="fill:#fff;font-size:12px;font-weight:600">${esc(s[0])}</text>`;
+  });
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Peer filter funnel">${g}</svg>`;
+  attachTips(el);
+}
+function attachTips(root){
+  root.querySelectorAll("[data-tip]").forEach(n=>{
+    n.addEventListener("mousemove",e=>{tipOn(e,n.getAttribute("data-tip"));});
+    n.addEventListener("mouseleave",tipOff);
+  });
+}
+</script>
+</body>
+</html>

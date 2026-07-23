@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System & Primitives</title>
+  <link rel="stylesheet" href="/design-system.css?v=2">
+  <style>
+    .ds-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-6);
+    }
+    .ds-section {
+      margin-bottom: var(--space-8);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--line);
+    }
+    .ds-title {
+      margin-bottom: var(--space-5);
+    }
+    .color-swatch-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--space-4);
+    }
+    .color-swatch {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .color-swatch-color {
+      height: 80px;
+      width: 100%;
+    }
+    .color-swatch-details {
+      padding: var(--space-2);
+      background-color: var(--surface);
+    }
+    .ds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--space-5);
+    }
+    .ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      margin-bottom: var(--space-5);
+    }
+    .ds-table th, .ds-table td {
+      padding: var(--space-2);
+      border-bottom: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+
+<div class="ds-container">
+  <div class="ds-title">
+    <h1 class="text-display">Design System</h1>
+    <p class="text-body color-ink-secondary">Single source of truth for the Touchless Valuation Engine frontend.</p>
+  </div>
+
+  <div class="ds-section">
+    <h2 class="text-h2 mb-4">1. Colors</h2>
+    
+    <h3 class="text-h3 mb-3">Surfaces & Ink</h3>
+    <div class="color-swatch-container mb-5">
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--paper)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--paper</div><div class="text-mono">#FBFAF8</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--surface)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--surface</div><div class="text-mono">#FFFFFF</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--surface-sunk)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--surface-sunk</div><div class="text-mono">#F4F2EE</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--ink)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--ink</div><div class="text-mono">#14181C</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--ink-secondary)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--ink-secondary</div><div class="text-mono">#4A5158</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--ink-muted)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--ink-muted</div><div class="text-mono">#7B838C</div></div>
+      </div>
+    </div>
+
+    <h3 class="text-h3 mb-3">Accent & Lines</h3>
+    <div class="color-swatch-container mb-5">
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--accent)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--accent</div><div class="text-mono">#1D3A5F</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--accent-hover)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--accent-hover</div><div class="text-mono">#16304F</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--accent-weak)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--accent-weak</div><div class="text-mono">#EDF1F6</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--line)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--line</div><div class="text-mono">#E3E0DA</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--line-strong)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--line-strong</div><div class="text-mono">#C9C5BD</div></div>
+      </div>
+    </div>
+
+    <h3 class="text-h3 mb-3">Semantic</h3>
+    <div class="color-swatch-container">
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--positive)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--positive</div><div class="text-mono">#1B6B4A</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--positive-weak)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--positive-weak</div><div class="text-mono">#EBF3EF</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--negative)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--negative</div><div class="text-mono">#9B2C2C</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--negative-weak)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--negative-weak</div><div class="text-mono">#F7EDED</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--warning)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--warning</div><div class="text-mono">#8A6D1F</div></div>
+      </div>
+      <div class="color-swatch">
+        <div class="color-swatch-color" style="background-color: var(--warning-weak)"></div>
+        <div class="color-swatch-details"><div class="text-caption">--warning-weak</div><div class="text-mono">#F7F2E4</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-section">
+    <h2 class="text-h2 mb-4">2. Typography</h2>
+    <table class="ds-table">
+      <thead>
+        <tr>
+          <th class="text-caption">Class</th>
+          <th class="text-caption">Properties</th>
+          <th class="text-caption">Preview</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="text-mono">.text-display</td>
+          <td class="text-small color-ink-secondary">Instrument Serif, 40px / 1.1 / -0.02em / 400</td>
+          <td class="text-display">Value any Indian MSME</td>
+        </tr>
+        <tr>
+          <td class="text-mono">.text-h1</td>
+          <td class="text-small color-ink-secondary">Geist, 28px / 1.2 / -0.01em / 500</td>
+          <td class="text-h1">Comparable Company Analysis</td>
+        </tr>
+        <tr>
+          <td class="text-mono">.text-h2</td>
+          <td class="text-small color-ink-secondary">Geist, 20px / 1.3 / -0.01em / 500</td>
+          <td class="text-h2">Valuation summary</td>
+        </tr>
+        <tr>
+          <td class="text-mono">.text-h3</td>
+          <td class="text-small color-ink-secondary">Geist, 16px / 1.4 / 0 / 600</td>
+          <td class="text-h3">Company profile</td>
+        </tr>
+        <tr>
+          <td class="text-mono">.text-body</td>
+          <td class="text-small color-ink-secondary">Geist, 14px / 1.55 / 0 / 400</td>
+          <td class="text-body">The estimated equity value range from the primary method.</td>
+        </tr>
+        <tr>
+          <td class="text-mono">.text-small</td>
+          <td class="text-small color-ink-secondary">Geist, 13px / 1.5 / 0 / 400</td>
+          <td class="text-small">This is the honest answer; supply missing figures.</td>
+        </tr>
+        <tr>
+          <td class="text-mono">.text-caption</td>
+          <td class="text-small color-ink-secondary">Geist, 12px / 1.4 / 0.01em / 500 (Uppercase)</td>
+          <td class="text-caption">Enterprise value</td>
+        </tr>
+        <tr>
+          <td class="text-mono">.text-mono</td>
+          <td class="text-small color-ink-secondary">Geist Mono, 13px / 1.5 / 0 / tabular-nums</td>
+          <td class="text-mono">₹45,210.00 Cr</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ds-section">
+    <h2 class="text-h2 mb-4">3. Primitives (Phase 2 Preview)</h2>
+    
+    <h3 class="text-h3 mb-3">Buttons</h3>
+    <div class="ds-grid mb-5">
+      <div class="flex gap-3 align-center">
+        <button class="btn btn-primary btn-md">Primary</button>
+        <button class="btn btn-secondary btn-md">Secondary</button>
+        <button class="btn btn-ghost btn-md">Ghost</button>
+        <button class="btn btn-destructive btn-md">Destructive</button>
+      </div>
+      <div class="flex gap-3 align-center">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary btn-md">Medium</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+        <button class="btn btn-primary btn-md" disabled>Disabled</button>
+      </div>
+    </div>
+
+    <h3 class="text-h3 mb-3">Form Fields</h3>
+    <div class="ds-grid mb-5">
+      <div class="flex-col gap-2">
+        <label class="label">Company Name</label>
+        <input type="text" class="input" placeholder="e.g. Woodward">
+      </div>
+      <div class="flex-col gap-2">
+        <label class="label">Industry</label>
+        <select class="select">
+          <option>Manufacturing</option>
+          <option>Services</option>
+        </select>
+      </div>
+      <div class="flex-col gap-2">
+        <label class="label">Disabled</label>
+        <input type="text" class="input" placeholder="Not allowed" disabled>
+      </div>
+      <div class="flex-col gap-2">
+        <label class="label">Error State</label>
+        <input type="text" class="input input-error" value="Invalid input">
+      </div>
+    </div>
+
+    <div class="flex gap-5 mb-5">
+      <label class="checkbox-wrap">
+        <input type="checkbox" class="checkbox" checked> Exporter
+      </label>
+      <label class="radio-wrap">
+        <input type="radio" class="radio" name="model" checked> B2B
+      </label>
+      <label class="radio-wrap">
+        <input type="radio" class="radio" name="model"> B2C
+      </label>
+      <label class="toggle-wrap">
+        <input type="checkbox" class="toggle" checked> Auto-refresh
+      </label>
+    </div>
+
+    <h3 class="text-h3 mb-3">Card & Panel</h3>
+    <div class="ds-grid mb-5">
+      <div class="card">
+        <h4 class="text-h3 mb-1">Company Profile</h4>
+        <p class="text-small color-ink-secondary mb-3">Who is being valued (from D&B)</p>
+        <p class="text-body">The subject company's identity, industry code, and latest financials.</p>
+      </div>
+      <div class="panel">
+        <h4 class="text-h3 mb-1">Sunk Panel</h4>
+        <p class="text-small color-ink-secondary mb-3">For grouping secondary information</p>
+        <p class="text-body">Often used for code blocks or embedded widgets.</p>
+      </div>
+    </div>
+
+    <h3 class="text-h3 mb-3">Badges</h3>
+    <div class="flex gap-3 mb-5">
+      <span class="badge badge-neutral">Draft</span>
+      <span class="badge badge-accent">Listed</span>
+      <span class="badge badge-positive">✓ High Confidence</span>
+      <span class="badge badge-warning">◐ Medium</span>
+      <span class="badge badge-negative">! Low</span>
+    </div>
+
+    <h3 class="text-h3 mb-3">Tabs & Breadcrumb</h3>
+    <div class="mb-5">
+      <div class="breadcrumb mb-4">
+        <a href="#">Valuations</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="#">Manufacturing</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="text-small" style="color:var(--ink)">Woodward</span>
+      </div>
+      <div class="tabs-nav">
+        <button class="tab-btn active">Overview</button>
+        <button class="tab-btn">Filters</button>
+        <button class="tab-btn">Peer Analysis</button>
+      </div>
+    </div>
+
+    <h3 class="text-h3 mb-3">Metric Blocks</h3>
+    <div class="ds-grid mb-5">
+      <div class="metric-block">
+        <div class="metric-label">Equity value (mid)</div>
+        <div class="metric-val mono">₹452.1 Cr</div>
+        <div class="metric-delta positive">↑ 12.5% vs peer avg</div>
+      </div>
+      <div class="metric-block">
+        <div class="metric-label">Peers Used</div>
+        <div class="metric-val">15</div>
+        <div class="metric-delta">Effective 12.4</div>
+      </div>
+    </div>
+
+    <h3 class="text-h3 mb-3">Data Table</h3>
+    <div class="data-table-wrapper mb-5">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="sortable">Method <span class="sort-indicator">↓</span></th>
+            <th>Basis</th>
+            <th class="num-col">Multiple</th>
+            <th class="num-col">Driver (Cr)</th>
+            <th class="num-col">EV Mid (Cr)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>EV/EBITDA</strong></td>
+            <td>Market</td>
+            <td class="num-col">14.2x</td>
+            <td class="num-col">₹25.0</td>
+            <td class="num-col">₹355.0</td>
+          </tr>
+          <tr>
+            <td>EV/Revenue</td>
+            <td>Market</td>
+            <td class="num-col">2.1x</td>
+            <td class="num-col">₹180.0</td>
+            <td class="num-col">₹378.0</td>
+          </tr>
+          <tr>
+            <td>EV/EBIT</td>
+            <td>Market</td>
+            <td class="num-col">18.5x</td>
+            <td class="num-col">₹18.0</td>
+            <td class="num-col">₹333.0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="data-table-wrapper mb-5">
+      <table class="data-table compact">
+        <thead>
+          <tr>
+            <th class="sortable">Compact Method <span class="sort-indicator">↓</span></th>
+            <th>Basis</th>
+            <th class="num-col">Multiple</th>
+            <th class="num-col">Driver (Cr)</th>
+            <th class="num-col">EV Mid (Cr)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>EV/EBITDA</strong></td>
+            <td>Market</td>
+            <td class="num-col">14.2x</td>
+            <td class="num-col">₹25.0</td>
+            <td class="num-col">₹355.0</td>
+          </tr>
+          <tr>
+            <td>EV/Revenue</td>
+            <td>Market</td>
+            <td class="num-col">2.1x</td>
+            <td class="num-col">₹180.0</td>
+            <td class="num-col">₹378.0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="text-h3 mb-3">States</h3>
+    <div class="ds-grid mb-5">
+      <div class="empty-state">
+        <div class="empty-state-icon">∅</div>
+        <div class="empty-state-title">No peers found</div>
+        <div class="empty-state-desc">We couldn't find any exact matches. Adjust your filters or loosen the criteria.</div>
+        <button class="btn btn-secondary btn-sm mt-3">Reset filters</button>
+      </div>
+      <div class="loading-state card">
+        <div class="spinner mb-3"></div>
+        <div class="text-small color-ink-secondary">Running valuation engine...</div>
+      </div>
+      <div class="error-state">
+        <div class="text-h3">API Error</div>
+        <div>Failed to connect to the database. Please try again in a few minutes.</div>
+      </div>
+    </div>
+
+    <h3 class="text-h3 mb-3">Pagination & Tooltip</h3>
+    <div class="flex align-center gap-5 mb-5">
+      <div class="pagination">
+        <button class="page-btn" disabled>←</button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">→</button>
+      </div>
+      <div class="tooltip-wrap">
+        <span class="text-small color-ink-secondary" style="border-bottom: 1px dotted var(--ink-secondary)">Hover me</span>
+        <div class="tooltip">This is a helpful tip!</div>
+      </div>
+    </div>
+    
+    <h3 class="text-h3 mb-3">Overlays (Modals & Toasts)</h3>
+    <div class="flex gap-3 mb-5">
+      <button class="btn btn-secondary btn-md" onclick="document.getElementById('demoModal').classList.add('open')">Open Modal</button>
+      <button class="btn btn-secondary btn-md" onclick="document.getElementById('demoDrawer').classList.add('open')">Open Drawer</button>
+      <button class="btn btn-secondary btn-md" onclick="showToast()">Show Toast</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal Demo -->
+<div class="modal-overlay" id="demoModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="text-h3">Confirmation</h3>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('demoModal').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="text-body">Are you sure you want to recalculate this valuation? This will discard your manual adjustments.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('demoModal').classList.remove('open')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="document.getElementById('demoModal').classList.remove('open')">Recalculate</button>
+    </div>
+  </div>
+</div>
+
+<!-- Drawer Demo -->
+<div class="drawer-overlay" id="demoDrawer">
+  <div class="drawer">
+    <div class="modal-header">
+      <h3 class="text-h3">Filters</h3>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('demoDrawer').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="flex-col gap-4">
+        <div class="flex-col gap-2">
+          <label class="label">Industry</label>
+          <select class="select"><option>All</option></select>
+        </div>
+        <label class="checkbox-wrap">
+          <input type="checkbox" class="checkbox" checked> Show borderline peers
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  function showToast() {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = '✓ Valuation completed successfully';
+    container.appendChild(toast);
+    
+    // Trigger reflow for animation
+    void toast.offsetWidth;
+    toast.classList.add('show');
+    
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 200);
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>

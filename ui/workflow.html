@@ -3,293 +3,108 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Touchless Valuation - Vertical Interactive Agentic Flow</title>
+  <title>Touchless Valuation - Agentic Flow</title>
+  <link rel="stylesheet" href="/design-system.css?v=2" />
   <style>
-    :root {
-      --bg: #f7f2e9;
-      --ink: #112742;
-      --muted: #4d627c;
-      --card: #ffffff;
-      --line: #cfddec;
-      --primary: #154b82;
-      --agent: #2e7d4f;
-      --api: #b16e2d;
-      --decision: #8f5d1e;
-      --fallback: #b6523f;
-      --engine: #1f7082;
-      --active: #2a68cc;
-      --shadow: 0 12px 28px rgba(18, 40, 69, 0.12);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: "Aptos", "Segoe UI", Calibri, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 12% 8%, #ffe6c8 0%, transparent 26%),
-        radial-gradient(circle at 86% 11%, #dae8ff 0%, transparent 29%),
-        linear-gradient(180deg, #fbf8f3 0%, var(--bg) 100%);
-    }
-
-    .page {
-      width: min(1320px, 96vw);
-      margin: 16px auto 28px;
+    /* Specific interactive flow styles layered on design system */
+    .flow-layout {
       display: grid;
-      gap: 14px;
-    }
-
-    .hero {
-      background: linear-gradient(125deg, #143861 0%, #1b5a97 60%, #2675b7 100%);
-      color: #fff;
-      border-radius: 16px;
-      padding: 20px 22px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -90px;
-      top: -110px;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,.22), rgba(255,255,255,0));
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(22px, 2.8vw, 34px);
-      line-height: 1.12;
-    }
-
-    .hero p {
-      margin: 8px 0 0;
-      font-size: 14px;
-      color: #eaf3ff;
-      max-width: 940px;
-    }
-
-    .chips {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      border: 1px solid rgba(255,255,255,.35);
-      background: rgba(255,255,255,.12);
-      color: #f3f8ff;
-      border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 11px;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr 320px;
-      gap: 14px;
+      grid-template-columns: 1fr 340px;
+      gap: var(--space-6);
       align-items: start;
     }
-
-    .left-pane {
-      display: grid;
-      gap: 10px;
-      min-height: 0;
+    
+    @media (max-width: 1080px) {
+      .flow-layout { grid-template-columns: 1fr; }
     }
 
     .view-tabs {
       display: inline-flex;
-      gap: 8px;
-      background: #ffffff;
-      border: 1px solid #d6e3f1;
-      border-radius: 12px;
-      padding: 6px;
-      box-shadow: var(--shadow);
-      width: fit-content;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
     }
-
-    .tab-btn {
-      border: 1px solid #c8d8ea;
-      background: #f4f8fd;
-      color: #2d5078;
-      border-radius: 8px;
-      padding: 7px 11px;
-      font-size: 12px;
-      font-weight: 700;
+    
+    .view-tabs button {
+      padding: var(--space-2) var(--space-4);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      color: var(--ink-secondary);
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 13px;
       cursor: pointer;
     }
-
-    .tab-btn.active {
-      border-color: #1d5793;
-      background: linear-gradient(180deg, #2367ad, #1b548d);
-      color: #fff;
+    
+    .view-tabs button.active {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
     }
-
-    .timeline-shell,
-    .side {
-      background: var(--card);
-      border: 1px solid #d6e3f1;
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .view-panel.hidden {
-      display: none;
-    }
-
-    .timeline-shell {
-      padding: 16px;
-      min-height: 0;
-    }
-
-    .flowchart-shell {
-      padding: 16px;
-      background: var(--card);
-      border: 1px solid #d6e3f1;
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      overflow: auto;
-    }
-
-    .flowchart-shell h2 {
-      margin: 0 0 10px;
-      font-size: 17px;
-      color: #1a4a7a;
-    }
-
-    .flowchart-canvas {
-      min-height: 520px;
-      border: 1px solid #dce7f3;
-      border-radius: 12px;
-      background:
-        linear-gradient(#f8fbff 1px, transparent 1px),
-        linear-gradient(90deg, #f8fbff 1px, transparent 1px),
-        #ffffff;
-      background-size: 22px 22px;
-      padding: 10px;
-      overflow: auto;
-    }
-
-    #flowchartSvg {
-      width: 100%;
-      min-width: 760px;
-      display: block;
-    }
-
-    .flow-note {
-      margin: 0 0 8px;
-      font-size: 12px;
-      color: #4c6280;
-    }
-
-    .timeline-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .timeline-head h2 {
-      margin: 0;
-      font-size: 17px;
-      color: #1a4a7a;
-    }
-
-    .legend {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .legend span {
-      border: 1px solid #d4e2f0;
-      border-radius: 999px;
-      padding: 4px 8px;
-      font-size: 11px;
-      color: #355273;
-      background: #fff;
-    }
-
+    
     .timeline {
       list-style: none;
       margin: 0;
       padding: 0;
       max-height: 72vh;
       overflow-y: auto;
-      padding-right: 6px;
+      padding-right: var(--space-2);
       display: grid;
-      gap: 10px;
+      gap: var(--space-3);
     }
 
     .stage-group {
-      border: 1px solid #d6e3f1;
-      border-radius: 12px;
-      background: #fbfdff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
       overflow: hidden;
     }
-
+    
     .stage-group.active {
-      border-color: #9fbfe5;
-      box-shadow: 0 8px 16px rgba(34, 86, 147, 0.1);
-      background: #f7fbff;
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
     }
-
+    
     .stage-toggle {
       width: 100%;
       border: 0;
-      border-bottom: 1px solid #dbe7f4;
-      background: linear-gradient(180deg, #f7fbff, #eef5fd);
-      color: #1a4a7a;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-sunk);
+      color: var(--ink);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
+      gap: var(--space-3);
+      padding: var(--space-3);
+      font-family: var(--font-body);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
     }
-
+    
     .stage-toggle .left {
       display: grid;
       gap: 2px;
       text-align: left;
     }
-
+    
     .stage-toggle .left small {
-      font-size: 11px;
-      color: #4b6584;
-      font-weight: 600;
-    }
-
-    .stage-toggle .chev {
-      font-size: 14px;
-      color: #4f6b88;
-      transition: transform 120ms ease;
-    }
-
-    .stage-group.active .stage-toggle .chev {
-      transform: rotate(90deg);
-      color: #1e5ec0;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-weight: 400;
     }
 
     .stage-steps {
       list-style: none;
       margin: 0;
-      padding: 10px 10px 10px 28px;
+      padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
       position: relative;
       display: grid;
-      gap: 10px;
+      gap: var(--space-3);
     }
-
+    
+    .stage-steps.collapsed { display: none; }
+    
     .stage-steps::before {
       content: "";
       position: absolute;
@@ -297,23 +112,16 @@
       top: 8px;
       bottom: 8px;
       width: 2px;
-      background: linear-gradient(180deg, #9eb5d1, #d4e1ef);
+      background: var(--line);
     }
-
-    .stage-steps.collapsed {
-      display: none;
-    }
-
+    
     .step {
       position: relative;
-      padding: 0 0 12px 20px;
-      opacity: .56;
-      transform: translateX(0);
-      transition: opacity .22s ease, transform .22s ease;
+      padding: 0 0 var(--space-3) var(--space-4);
+      opacity: 0.6;
+      transition: opacity 0.2s;
     }
-
-    .step:last-child { padding-bottom: 0; }
-
+    
     .step::before {
       content: "";
       position: absolute;
@@ -322,345 +130,196 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      border: 2px solid #9eb8d4;
-      background: #fff;
+      border: 2px solid var(--line);
+      background: var(--paper);
       z-index: 1;
     }
-
-    .step-card {
-      border: 1px solid #d9e6f3;
-      border-left: 5px solid #8aa8ca;
-      background: #fcfdff;
-      border-radius: 12px;
-      padding: 10px 12px;
-      cursor: pointer;
-    }
-
-    .step-card .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 5px;
-    }
-
-    .step-card .badge {
-      border: 1px solid #c9d9ea;
-      border-radius: 999px;
-      padding: 3px 7px;
-      font-size: 10px;
-      font-weight: 700;
-      color: #2f4f71;
-      text-transform: uppercase;
-      background: #f4f8fd;
-    }
-
-    .step-card h3 {
-      margin: 0;
-      font-size: 14px;
-      color: #163f6b;
-      line-height: 1.25;
-    }
-
-    .step-card p {
-      margin: 0;
-      font-size: 12px;
-      color: #3f5878;
-      line-height: 1.45;
-    }
-
-    .step-body {
-      display: block;
-      margin-top: 6px;
-    }
-
-    .meta {
-      margin-top: 7px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      font-size: 11px;
-      color: #4b6280;
-    }
-
-    .meta div {
-      border: 1px dashed #cfdeec;
-      border-radius: 8px;
-      padding: 6px;
-      background: #f9fcff;
-    }
-
+    
     .step.active {
       opacity: 1;
-      transform: translateX(4px);
     }
-
+    
     .step.active::before {
-      border-color: var(--active);
-      background: #dbe8fb;
-      box-shadow: 0 0 0 5px rgba(42,104,204,.16);
+      border-color: var(--accent);
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(28, 92, 171, 0.15);
     }
-
-    .step.past { opacity: .86; }
-
+    
+    .step.past { opacity: 0.85; }
+    
+    .step-card {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: var(--radius-sm);
+      padding: var(--space-3);
+      cursor: pointer;
+    }
+    
     .step.active .step-card {
-      border-color: #a9c5eb;
-      border-left-color: var(--active);
-      box-shadow: 0 8px 18px rgba(34, 86, 147, 0.14);
-      background: #f7fbff;
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
     }
-
-    .step.type-agent .step-card { border-left-color: var(--agent); }
-    .step.type-api .step-card { border-left-color: var(--api); }
-    .step.type-decision .step-card { border-left-color: var(--decision); }
-    .step.type-fallback .step-card { border-left-color: var(--fallback); }
-    .step.type-engine .step-card { border-left-color: var(--engine); }
+    
+    /* Flowchart */
+    .flowchart-canvas {
+      min-height: 520px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface-sunk);
+      padding: var(--space-3);
+      overflow: auto;
+    }
+    
+    /* Type colors (mapped to DS variables) */
+    .step.type-agent .step-card { border-left: 4px solid var(--positive); }
+    .step.type-api .step-card { border-left: 4px solid var(--warning); }
+    .step.type-decision .step-card { border-left: 4px solid var(--accent); }
+    .step.type-fallback .step-card { border-left: 4px solid var(--negative); }
+    .step.type-engine .step-card { border-left: 4px solid var(--line); }
 
     .side {
       position: sticky;
-      top: 12px;
-      padding: 12px;
+      top: var(--space-4);
       display: grid;
-      gap: 12px;
+      gap: var(--space-4);
       align-content: start;
-      max-height: calc(100vh - 24px);
-      overflow-y: auto;
     }
-
-    .side h3 {
-      margin: 0;
-      font-size: 15px;
-      color: #17466f;
-    }
-
-    .muted {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .scenario {
-      display: grid;
-      gap: 8px;
-    }
-
-    .scenario label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid #d3e0ef;
-      border-radius: 10px;
-      padding: 8px;
-      font-size: 12px;
-      color: #2e4d6f;
-      background: #f8fbff;
-      cursor: pointer;
-    }
-
-    .scenario input { margin: 0; }
-
+    
     .btns {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
+      gap: var(--space-2);
     }
-
-    button {
-      border: 1px solid #b8cde5;
-      border-radius: 10px;
-      padding: 8px 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #214a76;
-      background: linear-gradient(180deg, #fff, #f1f6fd);
-      cursor: pointer;
-    }
-
-    button:hover { transform: translateY(-1px); }
-
-    button.primary {
-      color: #fff;
-      border-color: #1d5793;
-      background: linear-gradient(180deg, #2367ad, #1b548d);
-    }
-
+    
     .kpis {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: var(--space-2);
     }
-
+    
     .kpi {
-      border: 1px solid #d2e0ef;
-      border-radius: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
       text-align: center;
-      padding: 8px;
-      background: #f8fbff;
+      padding: var(--space-3);
+      background: var(--surface);
     }
-
-    .kpi strong {
-      display: block;
-      color: #163f6a;
-      font-size: 17px;
-      line-height: 1;
-      margin-bottom: 3px;
-    }
-
-    .kpi span {
-      font-size: 11px;
-      color: #4e6785;
-    }
-
-    .detail {
-      border: 1px solid #d5e2f1;
-      border-radius: 10px;
-      background: #f9fcff;
-      padding: 10px;
-      font-size: 12px;
-      color: #2f4f73;
-      line-height: 1.45;
-      min-height: 160px;
-    }
-
-    .detail .title {
-      color: #19456f;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-      .detail-grid {
-        margin-top: 8px;
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 7px;
-      }
-
-      .detail-item {
-        border: 1px dashed #cfdeec;
-        border-radius: 8px;
-        padding: 7px;
-        background: #ffffff;
-        font-size: 11.5px;
-        color: #32506f;
-        line-height: 1.35;
-      }
-
-      .detail-item strong {
-        display: block;
-        color: #1b466f;
-        font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: 0.2px;
-        margin-bottom: 2px;
-      }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .card {
-      background: #fff;
-      border: 1px solid #d5e2f1;
-      border-radius: 12px;
-      padding: 12px;
-      box-shadow: 0 6px 14px rgba(20, 43, 72, 0.06);
-    }
-
-    .card h4 {
-      margin: 0 0 7px;
-      color: #1a476f;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.2px;
-    }
-
-    .card ul {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 12px;
-      color: #3a5678;
-      line-height: 1.45;
-    }
-
-    @media (max-width: 1080px) {
-      .layout { grid-template-columns: 1fr; }
-      .side { position: static; }
-    }
-
-    @media (max-width: 620px) {
-      .btns { grid-template-columns: 1fr; }
-      .kpis { grid-template-columns: 1fr; }
-      .meta { grid-template-columns: 1fr; }
-    }
+    
+    .hidden { display: none !important; }
   </style>
 </head>
-<body>
-  <main class="page">
-    <header class="hero">
-      <h1>Touchless Valuation - Vertical Interactive Agentic Flow</h1>
-      <p>A cleaner step-by-step experience showing agent orchestration, broad extraction (financial + company + governance), listed/unlisted automation, and deterministic valuation output.</p>
-      <div class="chips">
-        <span class="chip">Source: TV_New verison.xlsx</span>
-        <span class="chip">Peer Priority: Industry -> Sector -> Size/Scale -> Geography</span>
-        <span class="chip">Valuation: EV/EBITDA Primary | EV/Revenue Fallback</span>
-      </div>
-    </header>
+</head>
+<body class="bg-subtle">
+<!-- Global Nav -->
+<nav class="global-nav">
+    <a href="/" class="global-nav-brand">
+        <div class="global-nav-brand-icon">T</div>
+        Touchless Valuation Engine
+    </a>
+    <div class="global-nav-links">
+        <a href="workflow.html" class="global-nav-link">Workflow & Vision</a>
+        <button class="btn btn-ghost btn-sm" onclick="alert('Login coming soon!')">Login</button>
+    </div>
+</nav>
 
-    <section class="layout">
-      <section class="left-pane">
-        <div class="view-tabs">
-          <button id="tabTimeline" class="tab-btn active" type="button">Vertical Timeline</button>
-          <button id="tabFlowchart" class="tab-btn" type="button">Flowchart View</button>
+<div class="page-container">
+    <!-- Breadcrumb / context line -->
+    <div class="breadcrumb mb-5">
+        <a href="/">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="text-small" style="color:var(--ink)">Interactive Agentic Flow</span>
+    </div>
+
+    <!-- Page Header (Universal Template) -->
+    <div class="page-header">
+        <div class="page-title-area">
+            <h1 class="text-display">Touchless Valuation Flow</h1>
+            <p class="text-body color-ink-secondary" style="max-width: 800px;">
+                A step-by-step simulation demonstrating agent orchestration, extraction routing, and deterministic output.
+            </p>
+        </div>
+        <div>
+            <button class="btn btn-primary btn-lg" id="playBtnHeader">Play Simulation</button>
+        </div>
+    </div>
+    
+    <div class="page-section">
+        <div class="flex gap-2 mb-5" style="flex-wrap: wrap;">
+            <span class="badge badge-neutral">Source: TV_New version.xlsx</span>
+            <span class="badge badge-accent">Peer Priority: Industry -&gt; Sector -&gt; Size/Scale -&gt; Geography</span>
+            <span class="badge badge-positive">Valuation: EV/EBITDA Primary | EV/Revenue Fallback</span>
         </div>
 
-        <section id="timelinePanel" class="timeline-shell view-panel">
-          <div class="timeline-head">
-            <h2>End-to-End Agentic Timeline</h2>
-            <div class="legend">
-              <span>Agent</span>
-              <span>API</span>
-              <span>Decision</span>
-              <span>Fallback</span>
-              <span>Engine</span>
+        <section class="flow-layout">
+          <section class="left-pane">
+            <div class="tabs-nav view-tabs" style="margin-bottom: var(--space-4);">
+              <button id="tabTimeline" class="tab-btn active" type="button">Vertical Timeline</button>
+              <button id="tabFlowchart" class="tab-btn" type="button">Flowchart View</button>
             </div>
-          </div>
-          <ol class="timeline" id="timeline"></ol>
+
+            <section id="timelinePanel" class="view-panel">
+              <div><div class="timeline-head mb-3">
+                <h2 class="text-h3 mb-2">End-to-End Agentic Timeline</h2>
+                <div class="legend flex gap-3 text-small color-ink-secondary">
+                  <span><span style="color:var(--positive)">●</span> Agent</span>
+                  <span><span style="color:var(--warning)">●</span> API</span>
+                  <span><span style="color:var(--accent)">●</span> Decision</span>
+                  <span><span style="color:var(--negative)">●</span> Fallback</span>
+                  <span><span style="color:var(--line)">●</span> Engine</span>
+                </div>
+              </div>
+              <ol class="timeline" id="timeline"></ol></div>
+            </section>
+
+            <section id="flowchartPanel" class="view-panel hidden">
+              <div><h2 class="text-h3 mb-2">Agentic Flowchart</h2>
+              <p class="text-small color-ink-secondary mb-3">Flowchart notation: rounded process blocks, diamond decisions, I/O slanted blocks, fallback hexagons, and explicit PDF input/output documents.</p>
+              <div class="flowchart-canvas">
+                <svg id="flowchartSvg" viewBox="0 0 820 560" aria-label="Agentic flowchart"></svg>
+              </div></div>
+            </section>
+          </section>
+
+          <aside class="side">
+            <h3 class="text-h3">Simulation Controls</h3>
+            <p class="text-small color-ink-secondary mb-2">Play through the adaptive flow. If listed API does not return peers, fallback derives nearest listed peer from report context and continues.</p>
+
+            <div class="flex gap-2 mb-4">
+              <button id="prevBtn" class="btn btn-secondary btn-md" style="flex: 1">Previous</button>
+              <button id="nextBtn" class="btn btn-secondary btn-md" style="flex: 1">Next</button>
+              <button id="playBtn" class="btn btn-primary btn-md" style="flex: 1">Play</button>
+            </div>
+
+            <div class="ds-grid" style="gap: var(--space-2); grid-template-columns: 1fr 1fr; margin-bottom: var(--space-4);">
+              <div class="card" style="padding: var(--space-3); text-align: center;">
+                <strong id="kStep" class="text-h3">1/14</strong>
+                <div class="text-caption color-ink-secondary">Current Step</div>
+              </div>
+              <div class="card" style="padding: var(--space-3); text-align: center;">
+                <strong id="kProgress" class="text-h3">7%</strong>
+                <div class="text-caption color-ink-secondary">Progress</div>
+              </div>
+              <div class="card" style="padding: var(--space-3); text-align: center;">
+                <strong id="kMode" class="text-h3">Adaptive</strong>
+                <div class="text-caption color-ink-secondary">Route</div>
+              </div>
+              <div class="card" style="padding: var(--space-3); text-align: center;">
+                <strong id="kHuman" class="text-h3">Yes</strong>
+                <div class="text-caption color-ink-secondary">HITL Required</div>
+              </div>
+            </div>
+
+            <div id="detailBox" class="panel"></div>
+          </aside>
         </section>
+    </div>
+</div>
 
-        <section id="flowchartPanel" class="flowchart-shell view-panel hidden">
-          <h2>Agentic Flowchart</h2>
-          <p class="flow-note">Flowchart notation: rounded process blocks, diamond decisions, I/O slanted blocks, fallback hexagons, and explicit PDF input/output documents.</p>
-          <div class="flowchart-canvas">
-            <svg id="flowchartSvg" viewBox="0 0 820 560" aria-label="Agentic flowchart"></svg>
-          </div>
-        </section>
-      </section>
-
-      <aside class="side">
-        <h3>Simulation Controls</h3>
-        <p class="muted">Play through the adaptive flow. If listed API does not return peers, fallback derives nearest listed peer from report context and continues.</p>
-
-        <div class="btns">
-          <button id="prevBtn">Previous</button>
-          <button id="nextBtn">Next</button>
-          <button id="playBtn" class="primary">Play</button>
-        </div>
-
-        <div class="kpis">
-          <div class="kpi"><strong id="kStep">1/14</strong><span>Current Step</span></div>
-          <div class="kpi"><strong id="kProgress">7%</strong><span>Progress</span></div>
-          <div class="kpi"><strong id="kMode">Adaptive</strong><span>Route</span></div>
-          <div class="kpi"><strong id="kHuman">Yes</strong><span>HITL Required</span></div>
-        </div>
-
-        <div id="detailBox" class="detail"></div>
-      </aside>
-    </section>
-
-  </main>
+<!-- Global Footer -->
+<footer class="global-footer">
+    <div class="text-small">© 2026 Touchless Valuation Engine. All rights reserved.</div>
+    <div class="text-small">Confidential & Proprietary</div>
+</footer>
 
   <script>
     const baseSteps = [
@@ -906,12 +565,12 @@
           li.dataset.index = i;
 
           li.innerHTML =
-            '<article class="step-card">' +
+            '<article class="panel">' +
               '<div class="top">' +
-                '<span class="badge">' + s.stage + '</span>' +
-                '<span class="badge">' + stepTypeLabel(s.type) + '</span>' +
+                '<span class="badge badge-neutral">' + s.stage + '</span>' +
+                '<span class="badge badge-neutral">' + stepTypeLabel(s.type) + '</span>' +
               '</div>' +
-              '<h3>' + (i + 1) + '. ' + s.title + '</h3>' +
+              '<h3 class="text-h3">' + (i + 1) + '. ' + s.title + '</h3>' +
               '<div class="step-body">' +
                 '<p>' + s.detail + '</p>' +
                 '<div class="meta">' +
@@ -943,11 +602,11 @@
     }
 
     function typeColor(type) {
-      if (type === 'agent') return '#2e7d4f';
-      if (type === 'api') return '#b16e2d';
-      if (type === 'decision') return '#8f5d1e';
-      if (type === 'fallback') return '#b6523f';
-      return '#1f7082';
+      if (type === 'agent') return '#1B6B4A';
+      if (type === 'api') return '#8A6D1F';
+      if (type === 'decision') return '#1D3A5F';
+      if (type === 'fallback') return '#9B2C2C';
+      return '#7B838C';
     }
 
     function renderFlowchart() {
@@ -964,7 +623,7 @@
       marker.setAttribute('orient', 'auto');
       const poly = document.createElementNS(ns, 'polygon');
       poly.setAttribute('points', '0 0, 10 3.5, 0 7');
-      poly.setAttribute('fill', '#6a84a6');
+      poly.setAttribute('fill', 'var(--line-strong)');
       marker.appendChild(poly);
       defs.appendChild(marker);
       flowchartSvg.appendChild(defs);
@@ -979,10 +638,10 @@
       flowchartSvg.setAttribute('viewBox', `0 0 900 ${totalH}`);
 
       const stageBands = [
-        { name: 'Stage 1 - Interview & Enrichment', start: 0, end: 4, color: '#edf4ff' },
-        { name: 'Stage 2 - Peer Discovery & Fallback', start: 5, end: 8, color: '#eefaf2' },
-        { name: 'Stage 3 - Peer Data', start: 9, end: 9, color: '#fff7ec' },
-        { name: 'Stage 4 - Valuation & Output', start: 10, end: flow.length - 1, color: '#ecf9fc' }
+        { name: 'Stage 1 - Interview & Enrichment', start: 0, end: 4, color: '#F4F2EE' },
+        { name: 'Stage 2 - Peer Discovery & Fallback', start: 5, end: 8, color: '#FFFFFF' },
+        { name: 'Stage 3 - Peer Data', start: 9, end: 9, color: '#F4F2EE' },
+        { name: 'Stage 4 - Valuation & Output', start: 10, end: flow.length - 1, color: '#FBFAF8' }
       ];
 
       function makeText(x, y, text, size, weight, color, anchor = 'start') {
@@ -1008,7 +667,7 @@
         feDrop.setAttribute('dx', '0');
         feDrop.setAttribute('dy', '2');
         feDrop.setAttribute('stdDeviation', '2.5');
-        feDrop.setAttribute('flood-color', '#2f4f77');
+        feDrop.setAttribute('flood-color', 'var(--ink)');
         feDrop.setAttribute('flood-opacity', '0.15');
         filter.appendChild(feDrop);
         return filter;
@@ -1073,21 +732,21 @@
         const g = document.createElementNS(ns, 'g');
         const path = document.createElementNS(ns, 'path');
         path.setAttribute('d', `M ${x} ${y} L ${x + w - 24} ${y} L ${x + w} ${y + 24} L ${x + w} ${y + h} L ${x} ${y + h} Z`);
-        path.setAttribute('fill', '#ffffff');
-        path.setAttribute('stroke', active ? '#2a68cc' : '#7393b6');
+        path.setAttribute('fill', '#FFFFFF');
+        path.setAttribute('stroke', active ? '#1D3A5F' : 'var(--line-strong)');
         path.setAttribute('stroke-width', active ? '2.4' : '1.6');
         path.setAttribute('filter', 'url(#nodeShadow)');
         g.appendChild(path);
 
         const fold = document.createElementNS(ns, 'polygon');
         fold.setAttribute('points', `${x + w - 24},${y} ${x + w - 24},${y + 24} ${x + w},${y + 24}`);
-        fold.setAttribute('fill', '#e8f2ff');
-        fold.setAttribute('stroke', active ? '#2a68cc' : '#7393b6');
+        fold.setAttribute('fill', 'var(--accent-weak)');
+        fold.setAttribute('stroke', active ? '#1D3A5F' : 'var(--line-strong)');
         fold.setAttribute('stroke-width', active ? '2.0' : '1.2');
         g.appendChild(fold);
 
-        g.appendChild(makeText(x + 12, y + 24, labelTop, 11, 700, '#1d436d'));
-        g.appendChild(makeText(x + 12, y + 44, labelBottom, 10, 500, '#466285'));
+        g.appendChild(makeText(x + 12, y + 24, labelTop, 11, 700, 'var(--ink)'));
+        g.appendChild(makeText(x + 12, y + 44, labelBottom, 10, 500, 'var(--ink-secondary)'));
         return g;
       }
 
@@ -1097,8 +756,8 @@
         c.setAttribute('cx', String(x));
         c.setAttribute('cy', String(y));
         c.setAttribute('r', '22');
-        c.setAttribute('fill', '#f2f8ff');
-        c.setAttribute('stroke', '#6e8fb3');
+        c.setAttribute('fill', 'var(--accent-weak)');
+        c.setAttribute('stroke', '#E3E0DA');
         c.setAttribute('stroke-width', '1.6');
         g.appendChild(c);
 
@@ -1107,7 +766,7 @@
         h1.setAttribute('y1', String(y));
         h1.setAttribute('x2', String(x));
         h1.setAttribute('y2', String(y - 10));
-        h1.setAttribute('stroke', '#48678a');
+        h1.setAttribute('stroke', 'var(--line-strong)');
         h1.setAttribute('stroke-width', '2');
         g.appendChild(h1);
 
@@ -1116,11 +775,11 @@
         h2.setAttribute('y1', String(y));
         h2.setAttribute('x2', String(x + 8));
         h2.setAttribute('y2', String(y + 4));
-        h2.setAttribute('stroke', '#48678a');
+        h2.setAttribute('stroke', 'var(--line-strong)');
         h2.setAttribute('stroke-width', '2');
         g.appendChild(h2);
 
-        g.appendChild(makeText(x - 34, y + 38, 'Play Clock', 10, 700, '#4a6280'));
+        g.appendChild(makeText(x - 34, y + 38, 'Play Clock', 10, 700, 'var(--ink-secondary)'));
         return g;
       }
 
@@ -1144,11 +803,11 @@
         r.setAttribute('height', String(h));
         r.setAttribute('rx', '10');
         r.setAttribute('fill', b.color);
-        r.setAttribute('stroke', '#d6e2f0');
+        r.setAttribute('stroke', '#E3E0DA');
         r.setAttribute('stroke-width', '1');
         flowchartSvg.appendChild(r);
 
-        flowchartSvg.appendChild(makeText(34, y1 + 18, b.name, 11, 700, '#315270'));
+        flowchartSvg.appendChild(makeText(34, y1 + 18, b.name, 11, 700, '#14181C'));
       });
 
       flow.forEach((s, i) => {
@@ -1158,8 +817,8 @@
 
         const g = document.createElementNS(ns, 'g');
         const active = i === idx;
-        const stroke = active ? '#2a68cc' : typeColor(s.type);
-        const fill = active ? '#f3f8ff' : '#ffffff';
+        const stroke = active ? '#1D3A5F' : typeColor(s.type);
+        const fill = active ? 'var(--accent-weak)' : '#FFFFFF';
 
         const shape = nodeShape(s.type);
         if (shape === 'decision') drawDecision(g, x, y, boxW, boxH, stroke, fill, active);
@@ -1171,8 +830,8 @@
         const ty1 = y + 24;
         const ty2 = y + 44;
 
-        g.appendChild(makeText(tx, ty1, `${i + 1}. ${s.title}`, 13, 700, '#163f6b'));
-        g.appendChild(makeText(tx, ty2, `${s.stage} | ${stepTypeLabel(s.type)} | HITL: ${isHitlRequired(s) ? 'Yes' : 'No'} | ${s.api}`, 10.5, 500, '#446084'));
+        g.appendChild(makeText(tx, ty1, `${i + 1}. ${s.title}`, 13, 700, '#14181C'));
+        g.appendChild(makeText(tx, ty2, `${s.stage} | ${stepTypeLabel(s.type)} | HITL: ${isHitlRequired(s) ? 'Yes' : 'No'} | ${s.api}`, 10.5, 500, '#7B838C'));
 
         g.style.cursor = 'pointer';
         g.addEventListener('click', () => {
@@ -1204,11 +863,11 @@
         listedBadge.setAttribute('width', '138');
         listedBadge.setAttribute('height', '24');
         listedBadge.setAttribute('rx', '12');
-        listedBadge.setAttribute('fill', '#dff3e7');
-        listedBadge.setAttribute('stroke', '#2e7d4f');
+        listedBadge.setAttribute('fill', '#FFFFFF');
+        listedBadge.setAttribute('stroke', '#1B6B4A');
         listedBadge.setAttribute('stroke-width', '1.8');
         flowchartSvg.appendChild(listedBadge);
-        flowchartSvg.appendChild(makeText(679, yD + 23, 'Peers Found -> Continue', 10, 700, '#335572', 'middle'));
+        flowchartSvg.appendChild(makeText(679, yD + 23, 'Peers Found -> Continue', 10, 700, 'var(--ink)', 'middle'));
 
         const unlistedBadge = document.createElementNS(ns, 'rect');
         unlistedBadge.setAttribute('x', '610');
@@ -1216,14 +875,14 @@
         unlistedBadge.setAttribute('width', '170');
         unlistedBadge.setAttribute('height', '24');
         unlistedBadge.setAttribute('rx', '12');
-        unlistedBadge.setAttribute('fill', '#feece8');
-        unlistedBadge.setAttribute('stroke', '#b6523f');
+        unlistedBadge.setAttribute('fill', '#FFFFFF');
+        unlistedBadge.setAttribute('stroke', '#9B2C2C');
         unlistedBadge.setAttribute('stroke-width', '1.8');
         flowchartSvg.appendChild(unlistedBadge);
-        flowchartSvg.appendChild(makeText(695, yD + 53, 'Not Found -> Nearest Listed Fallback', 10, 700, '#335572', 'middle'));
+        flowchartSvg.appendChild(makeText(695, yD + 53, 'Not Found -> Nearest Listed Fallback', 10, 700, 'var(--ink)', 'middle'));
       }
 
-      const addLink = (x1, y1, x2, y2, dashed = false, color = '#89a1be') => {
+      const addLink = (x1, y1, x2, y2, dashed = false, color = '#E3E0DA') => {
         const l = document.createElementNS(ns, 'path');
         const cx = (x1 + x2) / 2;
         l.setAttribute('d', `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
@@ -1235,9 +894,9 @@
         flowchartSvg.insertBefore(l, flowchartSvg.children[1]);
       };
 
-      addLink(184, topPad + 42, laneX, topPad + 42, false, '#87a1bf');
-      addLink(laneX + boxW, outputDocY + 36, 716, outputDocY + 36, false, '#87a1bf');
-      addLink(136, topPad + 170, laneX, topPad + 190, true, '#6e8fb3');
+      addLink(184, topPad + 42, laneX, topPad + 42, false, '#E3E0DA');
+      addLink(laneX + boxW, outputDocY + 36, 716, outputDocY + 36, false, '#E3E0DA');
+      addLink(136, topPad + 170, laneX, topPad + 190, true, '#E3E0DA');
 
       for (let i = 0; i < nodes.length - 1; i++) {
         const from = nodes[i];
@@ -1251,7 +910,7 @@
         const cY = (fromY + toY) / 2;
         p.setAttribute('d', `M ${fromX} ${fromY} C ${fromX} ${cY}, ${toX} ${cY}, ${toX} ${toY - 6}`);
         p.setAttribute('fill', 'none');
-        p.setAttribute('stroke', i < idx ? '#2a68cc' : '#9bb0c8');
+        p.setAttribute('stroke', i < idx ? '#1D3A5F' : 'var(--line-strong)');
         p.setAttribute('stroke-width', i < idx ? '2.3' : '1.5');
         p.setAttribute('marker-end', 'url(#arrowHeadFlow)');
         flowchartSvg.insertBefore(p, flowchartSvg.children[1]);
@@ -1445,10 +1104,14 @@
       prev();
     });
 
-    document.getElementById('playBtn').addEventListener('click', () => {
+    const togglePlay = () => {
       if (timer) stopPlay();
       else startPlay();
-    });
+    };
+    
+    document.getElementById('playBtn').addEventListener('click', togglePlay);
+    document.getElementById('playBtnHeader').addEventListener('click', togglePlay);
+
 
     function setView(view) {
       activeView = view;

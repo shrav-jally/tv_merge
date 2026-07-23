@@ -20,7 +20,7 @@ if _root not in sys.path:
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, FileResponse
 
 # Import routers
 from api.routers.valuation import router as valuation_router
@@ -55,6 +55,13 @@ try:
     app.mount("/extract", extraction_app)
 except Exception as e:
     print(f"Extraction app mount failed, check refactoring: {e}")
+
+from fastapi.staticfiles import StaticFiles
+app.mount("/ui", StaticFiles(directory=os.path.join(_root, "ui")), name="ui")
+
+@app.get("/design-system.css", include_in_schema=False)
+def design_system_css():
+    return FileResponse(os.path.join(_root, "ui", "design-system.css"), media_type="text/css")
 
 @app.get("/health", tags=["System"])
 def health_check():

@@ -1,0 +1,2722 @@
+{
+  "meta": {
+    "engine": "dnb-msme-comparable-valuation",
+    "methodology_version": "2.0.0",
+    "dnb_schema_version": "dnbhoovers-2024",
+    "run_timestamp": "2026-07-20T03:20:54+00:00",
+    "data_source": "Accord real extract (via realdata.db)",
+    "currency": "INR",
+    "reporting_units": "Crore",
+    "source_units": "Thousand",
+    "human_in_the_loop": false,
+    "query": "20 Microns Ltd.",
+    "status": "ok"
+  },
+  "query": "20 Microns Ltd.",
+  "target": {
+    "duns": "207635",
+    "name": "20 Microns Ltd.",
+    "cin": "L99999GJ1987PLC009768",
+    "naics": "1900",
+    "naics_desc": "Mining & Minerals",
+    "hoovers": "GRP_MINING",
+    "major_industry": "D",
+    "major_industry_desc": "Manufacturing",
+    "activities": "20 Microns Limited is the pioneers in the field of Industrial Minerals in India and bringing the organized concept of Micronization and tapping various different Industrial Micronized and Sub-Micronized Minerals under its portfolio. Since few years back, the company also delved into the world of Specialty Minerals, Chemicals and Performance Additives catering to the niche segments and formulations made through advanced and superior technology to serve its existing and new customer base for diverse applications. The company has a strong presence across the country with dedicated regional divisions for commercial distribution and technical assistance along with a vast network and infrastructure. With a devoted R&D and Product Application Centre, the company is committed to continuously innovate and offer a variety of products catering to numerous applications and formulations enhancing the product performances and delivering high value added functional solutions to various industries. 20 Microns, through its innovative & continuous R&D thrives to add further more products into its basket of products with continuous interaction with its domestic and international customers which has always proven to be its key to success.",
+    "is_exporter": true,
+    "employees": null,
+    "incorporated": null,
+    "city": "IN-19",
+    "listed": true,
+    "revenue_cr": 794.9198,
+    "revenue_prior_cr": 672.45,
+    "revenue_growth": 0.1821,
+    "ebitda_cr": 97.3552,
+    "ebitda_margin": 0.1225,
+    "depreciation_cr": 15.0677,
+    "ebit_cr": 82.2875,
+    "gross_profit_cr": null,
+    "operating_profit_cr": null,
+    "pat_cr": null,
+    "net_income_cr": 56.3598,
+    "cash_cr": 0.0,
+    "debt_cr": 0.0,
+    "capital_employed_cr": 381.1303,
+    "net_worth_cr": 381.1303,
+    "total_assets_cr": 657.4897,
+    "working_capital_cr": null,
+    "market_cap_cr": null,
+    "market_ev_cr": null,
+    "listing_status": "listed",
+    "debt_known": false,
+    "cash_known": false,
+    "directors": []
+  },
+  "target_profile": {
+    "operating_model": "manufacturer",
+    "value_chain": "finished_goods",
+    "customer_type": "B2B",
+    "naics_subsector": "190",
+    "major_industry": "D",
+    "confidence": 0.8
+  },
+  "target_lineage": {
+    "identity/industry/description": {
+      "file": "Basic Data.xlsx",
+      "row": 4,
+      "fy": null
+    },
+    "revenue/EBITDA/interest/depreciation/PBT/PAT": {
+      "file": "PL data.xlsx",
+      "row": 3,
+      "fy": 202503
+    },
+    "net worth": {
+      "file": "Net worth.xlsx",
+      "row": 3,
+      "fy": 202503
+    },
+    "total assets/net block/inventories": {
+      "file": "BS data.xlsx",
+      "row": 2,
+      "fy": 202503
+    },
+    "forex inflow (export flag)": {
+      "file": "Forex.xlsx",
+      "row": 2,
+      "fy": 202503
+    },
+    "prior-year revenue": {
+      "file": "PL data.xlsx",
+      "row": 4,
+      "fy": 202403
+    },
+    "P&L reconciliation": {
+      "file": "(computed in ETL)",
+      "row": null,
+      "fy": 202503,
+      "status": "ok"
+    }
+  },
+  "source_caveats": [
+    "Borrowings, cash and current liabilities are not in the source extract: net debt is treated as 0 with a warning, and capital employed is approximated by segment capital-employed where reported, else Net Worth.",
+    "Market prices are not in the source extract: no trading multiples — the valuation runs on the disclosed book basis until a market-price feed is added."
+  ],
+  "data_quality": {
+    "score": 0.93,
+    "grade": "A",
+    "checks": [
+      {
+        "field": "revenue",
+        "status": "pass",
+        "level": "CRITICAL",
+        "detail": "sales revenue present and > 0"
+      },
+      {
+        "field": "ebitda",
+        "status": "pass",
+        "level": "HIGH",
+        "detail": "EBITDA present and > 0"
+      },
+      {
+        "field": "ebit",
+        "status": "pass",
+        "level": "MEDIUM",
+        "detail": "EBIT computable"
+      },
+      {
+        "field": "capital_employed",
+        "status": "pass",
+        "level": "HIGH",
+        "detail": "capital employed present (book EV proxy available)"
+      },
+      {
+        "field": "prior_revenue",
+        "status": "pass",
+        "level": "LOW",
+        "detail": "prior-year revenue present (growth computable)"
+      },
+      {
+        "field": "ebitda_margin",
+        "status": "pass",
+        "level": "MEDIUM",
+        "detail": "EBITDA margin within plausible band"
+      },
+      {
+        "field": "naics",
+        "status": "pass",
+        "level": "MEDIUM",
+        "detail": "NAICS industry code present"
+      },
+      {
+        "field": "cin",
+        "status": "pass",
+        "level": "LOW",
+        "detail": "CIN present"
+      },
+      {
+        "field": "debt",
+        "status": "fail",
+        "level": "MEDIUM",
+        "detail": "borrowings absent from source (net debt assumes 0)"
+      },
+      {
+        "field": "cash",
+        "status": "fail",
+        "level": "LOW",
+        "detail": "cash absent from source (net debt assumes 0)"
+      }
+    ],
+    "missing_fields": [
+      "debt",
+      "cash"
+    ],
+    "valuable": true
+  },
+  "parameter_checklist": [
+    {
+      "key": "name",
+      "label": "Company name",
+      "status": "available",
+      "value": "20 Microns Ltd.",
+      "needed_for": "identity"
+    },
+    {
+      "key": "industry",
+      "label": "Industry / sector",
+      "status": "available",
+      "value": "Mining & Minerals",
+      "needed_for": "peer filters #5-6, sector anchors"
+    },
+    {
+      "key": "description",
+      "label": "Business description",
+      "status": "available",
+      "value": "20 Microns Limited is the pioneers in the field of Industrial Minerals in India and bringing the organized concept of Micronization and tapping various different Industrial Micronized and Sub-Micronized Minerals under its portfolio. Since few years back, the company also delved into the world of Specialty Minerals, Chemicals and Performance Additives catering to the niche segments and formulations made through advanced and superior technology to serve its existing and new customer base for diverse applications. The company has a strong presence across the country with dedicated regional divisions for commercial distribution and technical assistance along with a vast network and infrastructure. With a devoted R&D and Product Application Centre, the company is committed to continuously innovate and offer a variety of products catering to numerous applications and formulations enhancing the product performances and delivering high value added functional solutions to various industries. 20 Microns, through its innovative & continuous R&D thrives to add further more products into its basket of products with continuous interaction with its domestic and international customers which has always proven to be its key to success.",
+      "needed_for": "economic classifier (filters #3-4, #9)"
+    },
+    {
+      "key": "listed",
+      "label": "Listing status",
+      "status": "available",
+      "value": true,
+      "needed_for": "DLOM decision"
+    },
+    {
+      "key": "revenue_cr",
+      "label": "Revenue (₹ Cr)",
+      "status": "available",
+      "value": 794.9198,
+      "needed_for": "EV/Revenue driver · scale similarity · DLOM band"
+    },
+    {
+      "key": "revenue_prior_cr",
+      "label": "Prior-year revenue",
+      "status": "available",
+      "value": 672.45,
+      "needed_for": "revenue growth context"
+    },
+    {
+      "key": "ebitda_cr",
+      "label": "EBITDA",
+      "status": "available",
+      "value": 97.3552,
+      "needed_for": "EV/EBITDA driver (headline) · margin positioning"
+    },
+    {
+      "key": "depreciation_cr",
+      "label": "Depreciation",
+      "status": "available",
+      "value": 15.0677,
+      "needed_for": "EBIT → EV/EBIT method"
+    },
+    {
+      "key": "net_worth_cr",
+      "label": "Net worth / capital employed",
+      "status": "available",
+      "value": 381.1303,
+      "needed_for": "book multiple base"
+    },
+    {
+      "key": "debt_cr",
+      "label": "Borrowings / debt",
+      "status": "missing",
+      "value": null,
+      "needed_for": "EV → equity bridge (equity withheld until known)"
+    },
+    {
+      "key": "cash_cr",
+      "label": "Cash & equivalents",
+      "status": "missing",
+      "value": null,
+      "needed_for": "EV → equity bridge (equity withheld until known)"
+    }
+  ],
+  "peers": [
+    {
+      "duns": "293984",
+      "name": "Jindal Coke Ltd.",
+      "score": 0.8962,
+      "weight": 1.0,
+      "borderline": false,
+      "listed": false,
+      "city": "IN-20",
+      "revenue_cr": 1871.3256,
+      "ebitda_margin": 0.1071,
+      "revenue_growth": 0.1897,
+      "ev_basis": "book",
+      "market_ev_cr": null,
+      "market_cap_cr": null,
+      "book_ev_cr": 643.3136,
+      "multiples": {
+        "EV/EBITDA": 3.2096,
+        "EV/Revenue": 0.3438,
+        "EV/EBIT": 3.7966
+      },
+      "components": {
+        "industry": 0.4,
+        "scale": 0.1078,
+        "margin": 0.1384,
+        "customer": 0.15,
+        "export": 0.1
+      },
+      "selected_because": [
+        "same NAICS subsector 190",
+        "similar EBITDA margin",
+        "same customer type (B2B)",
+        "same export profile"
+      ],
+      "differences": [
+        "revenue ₹1871 Cr vs ₹795 Cr"
+      ]
+    },
+    {
+      "duns": "208645",
+      "name": "MSPL Ltd.",
+      "score": 0.8935,
+      "weight": 1.0,
+      "borderline": false,
+      "listed": false,
+      "city": "IN-19",
+      "revenue_cr": 1339.9901,
+      "ebitda_margin": 0.0719,
+      "revenue_growth": -0.0875,
+      "ev_basis": "book",
+      "market_ev_cr": null,
+      "market_cap_cr": null,
+      "book_ev_cr": 5507.0276,
+      "multiples": {
+        "EV/EBITDA": 57.1378,
+        "EV/Revenue": 4.1098,
+        "EV/EBIT": 364.0264
+      },
+      "components": {
+        "industry": 0.4,
+        "scale": 0.1314,
+        "margin": 0.1121,
+        "customer": 0.15,
+        "export": 0.1
+      },
+      "selected_because": [
+        "same NAICS subsector 190",
+        "similar EBITDA margin",
+        "same customer type (B2B)",
+        "same export profile"
+      ],
+      "differences": [
+        "revenue ₹1340 Cr vs ₹795 Cr"
+      ]
+    },
+    {
+      "duns": "288306",
+      "name": "VPR Mining Infrastructure Pvt Ltd.",
+      "score": 0.8842,
+      "weight": 1.0,
+      "borderline": false,
+      "listed": false,
+      "city": "IN-20",
+      "revenue_cr": 1864.1273,
+      "ebitda_margin": 0.1542,
+      "revenue_growth": 0.0345,
+      "ev_basis": "book",
+      "market_ev_cr": null,
+      "market_cap_cr": null,
+      "book_ev_cr": 967.6309,
+      "multiples": {
+        "EV/EBITDA": 3.3653,
+        "EV/Revenue": 0.5191,
+        "EV/EBIT": 5.0091
+      },
+      "components": {
+        "industry": 0.4,
+        "scale": 0.108,
+        "margin": 0.1262,
+        "customer": 0.15,
+        "export": 0.1
+      },
+      "selected_because": [
+        "same NAICS subsector 190",
+        "similar EBITDA margin",
+        "same customer type (B2B)",
+        "same export profile"
+      ],
+      "differences": [
+        "revenue ₹1864 Cr vs ₹795 Cr"
+      ]
+    },
+    {
+      "duns": "221569",
+      "name": "Universal MEP Projects & Engineering Services Ltd.",
+      "score": 0.8694,
+      "weight": 1.0,
+      "borderline": false,
+      "listed": false,
+      "city": "IN-19",
+      "revenue_cr": 2839.9222,
+      "ebitda_margin": 0.0977,
+      "revenue_growth": -0.0099,
+      "ev_basis": "book",
+      "market_ev_cr": null,
+      "market_cap_cr": null,
+      "book_ev_cr": 752.1716,
+      "multiples": {
+        "EV/EBITDA": 2.7116,
+        "EV/Revenue": 0.2649,
+        "EV/EBIT": 2.7371
+      },
+      "components": {
+        "industry": 0.4,
+        "scale": 0.088,
+        "margin": 0.1314,
+        "customer": 0.15,
+        "export": 0.1
+      },
+      "selected_because": [
+        "same NAICS subsector 190",
+        "similar EBITDA margin",
+        "same customer type (B2B)",
+        "same export profile"
+      ],
+      "differences": [
+        "revenue ₹2840 Cr vs ₹795 Cr"
+      ]
+    },
+    {
+      "duns": "226306",
+      "name": "AMPL Resources Pvt Ltd.",
+      "score": 0.8619,
+      "weight": 1.0,
+      "borderline": false,
+      "listed": false,
+      "city": "IN-20",
+      "revenue_cr": 952.7922,
+      "ebitda_margin": 0.1725,
+      "revenue_growth": null,
+      "ev_basis": "book",
+      "market_ev_cr": null,
+      "market_cap_cr": null,
+      "book_ev_cr": 644.8805,
+      "multiples": {
+        "EV/EBITDA": 3.9247,
+        "EV/Revenue": 0.6768,
+        "EV/EBIT": 5.257
+      },
+      "components": {
+        "industry": 0.4,
+        "scale": 0.1694,
+        "margin": 0.1125,
+        "customer": 0.15,
+        "export": 0.03
+      },
+      "selected_because": [
+        "same NAICS subsector 190",
+        "comparable revenue scale",
+        "similar EBITDA margin",
+        "same customer type (B2B)"
+      ],
+      "differences": []
+    },
+    {
+      "duns": "239175",
+      "name": "Sigma Minerals Ltd.",
+      "score": 0.8569,
+      "weight": 1.0,
+      "borderline": false,
+      "listed": false,
+      "city": "IN-19",
+      "revenue_cr": 357.4767,
+      "ebitda_margin": 0.195,
+      "revenue_growth": 0.0672,
+      "ev_basis": "book",
+      "market_ev_cr": null,
+      "market_cap_cr": null,
+      "book_ev_cr": 219.2606,
+      "multiples": {
+        "EV/EBITDA": 3.146,
+        "EV/Revenue": 0.6134,
+        "EV/EBIT": 3.4477
+      },
+      "components": {
+        "industry": 0.4,
+        "scale": 0.1113,
+        "margin": 0.0956,
+        "customer": 0.15,
+        "export": 0.1
+      },
+      "selected_because": [
+        "same NAICS subsector 190",
+        "same customer type (B2B)",
+        "same export profile"
+      ],
+      "differences": [
+        "revenue ₹357 Cr vs ₹795 Cr"
+      ]
+    },
+    {
+      "duns": "102015",
+      "name": "ASI Industries Ltd.",
+      "score": 0.8499,
+      "weight": 1.0,
+      "borderline": true,
+      "listed": true,
+      "city": "IN-19",
+      "revenue_cr": 154.7656,
+      "ebitda_margin": 0.1573,
+      "revenue_growth": 0.0696,
+      "ev_basis": "book",
+      "market_ev_cr": null,
+      "market_cap_cr": null,
+      "book_ev_cr": 272.8812,
+      "multiples": {
+        "EV/EBITDA": 11.2095,
+        "EV/Revenue": 1.7632,
+        "EV/EBIT": 13.9087
+      },
+      "components": {
+        "industry": 0.4,
+        "scale": 0.076,
+        "margin": 0.1239,
+        "customer": 0.15,
+        "export": 0.1
+      },
+      "selected_because": [
+        "same NAICS subsector 190",
+        "similar EBITDA margin",
+        "same customer type (B2B)",
+        "same export profile"
+      ],
+      "differences": [
+        "revenue ₹155 Cr vs ₹795 Cr"
+      ]
+    },
+    {
+      "duns": "285476",
+      "name": "BGR Mining & Infra Pvt Ltd.",
+      "score": 0.8428,
+      "weight": 0.984,
+      "borderline": true,
+      "listed": false,
+      "city": "IN-20",
+      "revenue_cr": 3865.0813,
+      "ebitda_margin": 0.1687,
+      "revenue_growth": 0.3102,
+      "ev_basis": "book",
+      "market_ev_cr": null,
+      "market_cap_cr": null,
+      "book_ev_cr": 2008.9316,
+      "multiples": {
+        "EV/EBITDA": 3.0809,
+        "EV/Revenue": 0.5198,
+        "EV/EBIT": 3.7271
+      },
+      "components": {
+        "industry": 0.4,
+        "scale": 0.0775,
+        "margin": 0.1153,
+        "customer": 0.15,
+        "export": 0.1
+      },
+      "selected_because": [
+        "same NAICS subsector 190",
+        "similar EBITDA margin",
+        "same customer type (B2B)",
+        "same export profile"
+      ],
+      "differences": [
+        "revenue ₹3865 Cr vs ₹795 Cr"
+      ]
+    },
+    {
+      "duns": "215277",
+      "name": "De Beers India Pvt Ltd.",
+      "score": 0.8373,
+      "weight": 0.972,
+      "borderline": true,
+      "listed": false,
+      "city": "IN-19",
+      "revenue_cr": 111.7373,
+      "ebitda_margin": 0.1631,
+      "revenue_growth": null,
+      "ev_basis": "book",
+      "market_ev_cr": null,
+      "market_cap_cr": null,
+      "book_ev_cr": 47.2469,
+      "multiples": {
+        "EV/EBITDA": 2.5921,
+        "EV/Revenue": 0.4228,
+        "EV/EBIT": 6.6623
+      },
+      "components": {
+        "industry": 0.4,
+        "scale": 0.0677,
+        "margin": 0.1196,
+        "customer": 0.15,
+        "export": 0.1
+      },
+      "selected_because": [
+        "same NAICS subsector 190",
+        "similar EBITDA margin",
+        "same customer type (B2B)",
+        "same export profile"
+      ],
+      "differences": [
+        "revenue ₹112 Cr vs ₹795 Cr"
+      ]
+    },
+    {
+      "duns": "240146",
+      "name": "Peethambra Granites Pvt Ltd.",
+      "score": 0.8319,
+      "weight": 0.96,
+      "borderline": true,
+      "listed": false,
+      "city": "IN-19",
+      "revenue_cr": 49.3395,
+      "ebitda_margin": 0.0941,
+      "revenue_growth": null,
+      "ev_basis": "book",
+      "market_ev_cr": null,
+      "market_cap_cr": null,
+      "book_ev_cr": 89.8454,
+      "multiples": {
+        "EV/EBITDA": 19.3424,
+        "EV/Revenue": 1.821,
+        "EV/EBIT": 38.6881
+      },
+      "components": {
+        "industry": 0.4,
+        "scale": 0.0532,
+        "margin": 0.1287,
+        "customer": 0.15,
+        "export": 0.1
+      },
+      "selected_because": [
+        "same NAICS subsector 190",
+        "similar EBITDA margin",
+        "same customer type (B2B)",
+        "same export profile"
+      ],
+      "differences": [
+        "revenue ₹49 Cr vs ₹795 Cr"
+      ]
+    },
+    {
+      "duns": "212764",
+      "name": "Brahmani River Pellet Ltd.",
+      "score": 0.8309,
+      "weight": 0.958,
+      "borderline": true,
+      "listed": false,
+      "city": "IN-20",
+      "revenue_cr": 2466.26,
+      "ebitda_margin": 0.0387,
+      "revenue_growth": -0.0031,
+      "ev_basis": "book",
+      "market_ev_cr": null,
+      "market_cap_cr": null,
+      "book_ev_cr": 1475.39,
+      "multiples": {
+        "EV/EBITDA": 15.4669,
+        "EV/Revenue": 0.5982,
+        "EV/EBIT": 129.9903
+      },
+      "components": {
+        "industry": 0.4,
+        "scale": 0.0938,
+        "margin": 0.0871,
+        "customer": 0.15,
+        "export": 0.1
+      },
+      "selected_because": [
+        "same NAICS subsector 190",
+        "same customer type (B2B)",
+        "same export profile"
+      ],
+      "differences": [
+        "revenue ₹2466 Cr vs ₹795 Cr"
+      ]
+    },
+    {
+      "duns": "221975",
+      "name": "Chowgule & Co Pvt Ltd",
+      "score": 0.789,
+      "weight": 0.864,
+      "borderline": true,
+      "listed": false,
+      "city": "IN-19",
+      "revenue_cr": 865.0978,
+      "ebitda_margin": 0.0619,
+      "revenue_growth": 0.4968,
+      "ev_basis": "book",
+      "market_ev_cr": null,
+      "market_cap_cr": null,
+      "book_ev_cr": 1018.7186,
+      "multiples": {
+        "EV/EBITDA": 19.0213,
+        "EV/Revenue": 1.1776,
+        "EV/EBIT": 34.7547
+      },
+      "components": {
+        "industry": 0.4,
+        "scale": 0.1844,
+        "margin": 0.1046,
+        "customer": 0.0,
+        "export": 0.1
+      },
+      "selected_because": [
+        "same NAICS subsector 190",
+        "comparable revenue scale",
+        "same export profile"
+      ],
+      "differences": [
+        "customer mixed vs B2B"
+      ]
+    },
+    {
+      "duns": "208358",
+      "name": "Hutti Gold Mines Co. Ltd.",
+      "score": 0.7851,
+      "weight": 0.856,
+      "borderline": true,
+      "listed": false,
+      "city": "IN-19",
+      "revenue_cr": 958.3184,
+      "ebitda_margin": 0.2737,
+      "revenue_growth": null,
+      "ev_basis": "book",
+      "market_ev_cr": null,
+      "market_cap_cr": null,
+      "book_ev_cr": 1962.8223,
+      "multiples": {
+        "EV/EBITDA": 7.4842,
+        "EV/Revenue": 2.0482,
+        "EV/EBIT": 8.8964
+      },
+      "components": {
+        "industry": 0.4,
+        "scale": 0.1685,
+        "margin": 0.0366,
+        "customer": 0.15,
+        "export": 0.03
+      },
+      "selected_because": [
+        "same NAICS subsector 190",
+        "comparable revenue scale",
+        "same customer type (B2B)"
+      ],
+      "differences": []
+    },
+    {
+      "duns": "208413",
+      "name": "IREL (India) Ltd.",
+      "score": 0.7587,
+      "weight": 0.797,
+      "borderline": true,
+      "listed": false,
+      "city": "IN-19",
+      "revenue_cr": 1843.4422,
+      "ebitda_margin": 0.5278,
+      "revenue_growth": -0.1234,
+      "ev_basis": "book",
+      "market_ev_cr": null,
+      "market_cap_cr": null,
+      "book_ev_cr": 3546.8211,
+      "multiples": {
+        "EV/EBITDA": 3.6452,
+        "EV/Revenue": 1.924,
+        "EV/EBIT": 3.8971
+      },
+      "components": {
+        "industry": 0.4,
+        "scale": 0.1087,
+        "margin": 0.0,
+        "customer": 0.15,
+        "export": 0.1
+      },
+      "selected_because": [
+        "same NAICS subsector 190",
+        "same customer type (B2B)",
+        "same export profile"
+      ],
+      "differences": [
+        "revenue ₹1843 Cr vs ₹795 Cr"
+      ]
+    },
+    {
+      "duns": "208741",
+      "name": "Mineral Exploration and Consultancy Ltd.",
+      "score": 0.7555,
+      "weight": 0.79,
+      "borderline": true,
+      "listed": false,
+      "city": "IN-19",
+      "revenue_cr": 370.5617,
+      "ebitda_margin": 0.2398,
+      "revenue_growth": 0.1727,
+      "ev_basis": "book",
+      "market_ev_cr": null,
+      "market_cap_cr": null,
+      "book_ev_cr": 789.8926,
+      "multiples": {
+        "EV/EBITDA": 8.8908,
+        "EV/Revenue": 2.1316,
+        "EV/EBIT": 10.3033
+      },
+      "components": {
+        "industry": 0.4,
+        "scale": 0.1135,
+        "margin": 0.062,
+        "customer": 0.15,
+        "export": 0.03
+      },
+      "selected_because": [
+        "same NAICS subsector 190",
+        "same customer type (B2B)"
+      ],
+      "differences": [
+        "revenue ₹371 Cr vs ₹795 Cr"
+      ]
+    }
+  ],
+  "peers_ranked_count": 6832,
+  "rejected": [
+    {
+      "duns": "100003",
+      "name": "Aegis Logistics Ltd.",
+      "reason": "operating_model mismatch (retailer vs manufacturer)",
+      "operating_model": "retailer",
+      "value_chain": "finished_goods",
+      "major_industry": "F"
+    },
+    {
+      "duns": "100014",
+      "name": "Utique Enterprises Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "F"
+    },
+    {
+      "duns": "100020",
+      "name": "Bombay Dyeing And Manufacturing Company Ltd.",
+      "reason": "operating_model mismatch (retailer vs manufacturer)",
+      "operating_model": "retailer",
+      "value_chain": "finished_goods",
+      "major_industry": "D"
+    },
+    {
+      "duns": "100034",
+      "name": "Bajaj Finance Ltd.",
+      "reason": "operating_model mismatch (retailer vs manufacturer)",
+      "operating_model": "retailer",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100040",
+      "name": "Aditya Birla Real Estate Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "C"
+    },
+    {
+      "duns": "100043",
+      "name": "Bata India Ltd.",
+      "reason": "operating_model mismatch (retailer vs manufacturer)",
+      "operating_model": "retailer",
+      "value_chain": "finished_goods",
+      "major_industry": "I"
+    },
+    {
+      "duns": "100048",
+      "name": "BEML Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "C"
+    },
+    {
+      "duns": "100052",
+      "name": "Bhansali Engineering Polymers Ltd.",
+      "reason": "value_chain mismatch (raw_material vs finished_goods)",
+      "operating_model": "manufacturer",
+      "value_chain": "raw_material",
+      "major_industry": "D"
+    },
+    {
+      "duns": "100069",
+      "name": "Quest Capital Markets Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100084",
+      "name": "CESC Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "U"
+    },
+    {
+      "duns": "100092",
+      "name": "CRISIL Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100096",
+      "name": "Dabur India Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "I"
+    },
+    {
+      "duns": "100101",
+      "name": "Arvind Ltd.",
+      "reason": "operating_model mismatch (retailer vs manufacturer)",
+      "operating_model": "retailer",
+      "value_chain": "finished_goods",
+      "major_industry": "D"
+    },
+    {
+      "duns": "100104",
+      "name": "Hindustan Petroleum Corporation Ltd.",
+      "reason": "operating_model mismatch (distributor vs manufacturer)",
+      "operating_model": "distributor",
+      "value_chain": "finished_goods",
+      "major_industry": "U"
+    },
+    {
+      "duns": "100106",
+      "name": "IFCI Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100109",
+      "name": "Mangalore Refinery And Petrochemicals Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "U"
+    },
+    {
+      "duns": "100110",
+      "name": "Chennai Petroleum Corporation Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "U"
+    },
+    {
+      "duns": "100111",
+      "name": "Reliance Capital Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100112",
+      "name": "State Bank Of India",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100114",
+      "name": "Titan Company Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "I"
+    },
+    {
+      "duns": "100116",
+      "name": "IDBI Bank Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100134",
+      "name": "Nayara Energy Ltd.",
+      "reason": "major_industry mismatch (U vs D)",
+      "operating_model": "manufacturer",
+      "value_chain": "finished_goods",
+      "major_industry": "U"
+    },
+    {
+      "duns": "100139",
+      "name": "Fedders Electric & Engineering Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "I"
+    },
+    {
+      "duns": "100141",
+      "name": "Ferro Alloys Corporation Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "raw_material",
+      "major_industry": "I"
+    },
+    {
+      "duns": "100142",
+      "name": "FGP Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "T"
+    },
+    {
+      "duns": "100143",
+      "name": "PH Capital Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100159",
+      "name": "Metroglobal Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "F"
+    },
+    {
+      "duns": "100173",
+      "name": "GFL Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100180",
+      "name": "HDFC Bank Ltd.",
+      "reason": "operating_model mismatch (retailer vs manufacturer)",
+      "operating_model": "retailer",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100183",
+      "name": "HFCL Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "C"
+    },
+    {
+      "duns": "100184",
+      "name": "Himadri Speciality Chemical Ltd.",
+      "reason": "major_industry mismatch (I vs D)",
+      "operating_model": "manufacturer",
+      "value_chain": "finished_goods",
+      "major_industry": "I"
+    },
+    {
+      "duns": "100186",
+      "name": "Hindustan Oil Exploration Company Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "U"
+    },
+    {
+      "duns": "100187",
+      "name": "AGI Greenpac Ltd.",
+      "reason": "operating_model mismatch (retailer vs manufacturer)",
+      "operating_model": "retailer",
+      "value_chain": "finished_goods",
+      "major_industry": "D"
+    },
+    {
+      "duns": "100193",
+      "name": "HLV Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "I"
+    },
+    {
+      "duns": "100202",
+      "name": "India Lease Development Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100206",
+      "name": "Margo Finance Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100209",
+      "name": "Infosys Ltd.",
+      "reason": "operating_model mismatch (service vs manufacturer)",
+      "operating_model": "service",
+      "value_chain": "finished_goods",
+      "major_industry": "I"
+    },
+    {
+      "duns": "100213",
+      "name": "International Travel House Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "T"
+    },
+    {
+      "duns": "100226",
+      "name": "Consolidated Finvest & Holdings Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100247",
+      "name": "Kotak Mahindra Bank Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100251",
+      "name": "Trent Ltd.",
+      "reason": "operating_model mismatch (retailer vs manufacturer)",
+      "operating_model": "retailer",
+      "value_chain": "finished_goods",
+      "major_industry": "G"
+    },
+    {
+      "duns": "100253",
+      "name": "LIC Housing Finance Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100262",
+      "name": "Hybrid Financial Services Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100266",
+      "name": "Maharashtra Scooters Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100267",
+      "name": "Majestic Auto Ltd.",
+      "reason": "major_industry mismatch (T vs D)",
+      "operating_model": "manufacturer",
+      "value_chain": "finished_goods",
+      "major_industry": "T"
+    },
+    {
+      "duns": "100270",
+      "name": "Baroda Rayon Corporation Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "C"
+    },
+    {
+      "duns": "100271",
+      "name": "Max Financial Services Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    },
+    {
+      "duns": "100285",
+      "name": "SpiceJet Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "T"
+    },
+    {
+      "duns": "100300",
+      "name": "Grasim Industries Ltd.",
+      "reason": "operating_model mismatch (unknown vs manufacturer)",
+      "operating_model": "unknown",
+      "value_chain": "finished_goods",
+      "major_industry": "I"
+    },
+    {
+      "duns": "100302",
+      "name": "Piramal Enterprises Ltd. - (Amalgamated)",
+      "reason": "operating_model mismatch (retailer vs manufacturer)",
+      "operating_model": "retailer",
+      "value_chain": "finished_goods",
+      "major_industry": "N"
+    }
+  ],
+  "rejected_total": 6786,
+  "valuation": {
+    "headline_method": "EV/EBITDA",
+    "methods": [
+      {
+        "method": "EV/EBITDA",
+        "target_driver": 97.3552,
+        "ev_basis": "sector-calibrated",
+        "n_peers": 15,
+        "n_multiples": 14,
+        "effective_n": 13.18,
+        "n_outliers_dropped": 1,
+        "range_basis": "positioned at margin P40 (band P20–P60)",
+        "multiple_p25": 6.7364,
+        "multiple_median": 8.1621,
+        "multiple_p75": 25.9607,
+        "ev_low_cr": 655.8216,
+        "ev_mid_cr": 794.6242,
+        "ev_high_cr": 2527.408,
+        "equity_low_cr": null,
+        "equity_mid_cr": null,
+        "equity_high_cr": null
+      },
+      {
+        "method": "EV/Revenue",
+        "target_driver": 794.9198,
+        "ev_basis": "sector-calibrated",
+        "n_peers": 15,
+        "n_multiples": 14,
+        "effective_n": 13.18,
+        "n_outliers_dropped": 1,
+        "range_basis": "positioned at margin P40 (band P20–P60)",
+        "multiple_p25": 1.106,
+        "multiple_median": 1.7541,
+        "multiple_p75": 5.208,
+        "ev_low_cr": 879.1491,
+        "ev_mid_cr": 1394.3373,
+        "ev_high_cr": 4139.98,
+        "equity_low_cr": null,
+        "equity_mid_cr": null,
+        "equity_high_cr": null
+      },
+      {
+        "method": "EV/EBIT",
+        "target_driver": 82.2875,
+        "ev_basis": "sector-calibrated",
+        "n_peers": 15,
+        "n_multiples": 13,
+        "effective_n": 12.22,
+        "n_outliers_dropped": 2,
+        "range_basis": "positioned at margin P40 (band P20–P60)",
+        "multiple_p25": 6.2156,
+        "multiple_median": 8.8865,
+        "multiple_p75": 19.2375,
+        "ev_low_cr": 511.4648,
+        "ev_mid_cr": 731.2467,
+        "ev_high_cr": 1583.0043,
+        "equity_low_cr": null,
+        "equity_mid_cr": null,
+        "equity_high_cr": null
+      }
+    ],
+    "net_debt_cr": null,
+    "discount": 0.0,
+    "discount_reason": "no DLOM — target is listed/public (liquid equity)",
+    "equity_low_cr": null,
+    "equity_mid_cr": null,
+    "equity_high_cr": null,
+    "peers_used": [
+      {
+        "duns": "293984",
+        "name": "Jindal Coke Ltd.",
+        "score": 0.8962,
+        "weight": 1.0,
+        "borderline": false,
+        "listed": false,
+        "city": "IN-20",
+        "revenue_cr": 1871.3256,
+        "ebitda_margin": 0.1071,
+        "revenue_growth": 0.1897,
+        "ev_basis": "book",
+        "market_ev_cr": null,
+        "market_cap_cr": null,
+        "book_ev_cr": 643.3136,
+        "multiples": {
+          "EV/EBITDA": 3.2096,
+          "EV/Revenue": 0.3438,
+          "EV/EBIT": 3.7966
+        },
+        "components": {
+          "industry": 0.4,
+          "scale": 0.1078,
+          "margin": 0.1384,
+          "customer": 0.15,
+          "export": 0.1
+        },
+        "selected_because": [
+          "same NAICS subsector 190",
+          "similar EBITDA margin",
+          "same customer type (B2B)",
+          "same export profile"
+        ],
+        "differences": [
+          "revenue ₹1871 Cr vs ₹795 Cr"
+        ]
+      },
+      {
+        "duns": "208645",
+        "name": "MSPL Ltd.",
+        "score": 0.8935,
+        "weight": 1.0,
+        "borderline": false,
+        "listed": false,
+        "city": "IN-19",
+        "revenue_cr": 1339.9901,
+        "ebitda_margin": 0.0719,
+        "revenue_growth": -0.0875,
+        "ev_basis": "book",
+        "market_ev_cr": null,
+        "market_cap_cr": null,
+        "book_ev_cr": 5507.0276,
+        "multiples": {
+          "EV/EBITDA": 57.1378,
+          "EV/Revenue": 4.1098,
+          "EV/EBIT": 364.0264
+        },
+        "components": {
+          "industry": 0.4,
+          "scale": 0.1314,
+          "margin": 0.1121,
+          "customer": 0.15,
+          "export": 0.1
+        },
+        "selected_because": [
+          "same NAICS subsector 190",
+          "similar EBITDA margin",
+          "same customer type (B2B)",
+          "same export profile"
+        ],
+        "differences": [
+          "revenue ₹1340 Cr vs ₹795 Cr"
+        ]
+      },
+      {
+        "duns": "288306",
+        "name": "VPR Mining Infrastructure Pvt Ltd.",
+        "score": 0.8842,
+        "weight": 1.0,
+        "borderline": false,
+        "listed": false,
+        "city": "IN-20",
+        "revenue_cr": 1864.1273,
+        "ebitda_margin": 0.1542,
+        "revenue_growth": 0.0345,
+        "ev_basis": "book",
+        "market_ev_cr": null,
+        "market_cap_cr": null,
+        "book_ev_cr": 967.6309,
+        "multiples": {
+          "EV/EBITDA": 3.3653,
+          "EV/Revenue": 0.5191,
+          "EV/EBIT": 5.0091
+        },
+        "components": {
+          "industry": 0.4,
+          "scale": 0.108,
+          "margin": 0.1262,
+          "customer": 0.15,
+          "export": 0.1
+        },
+        "selected_because": [
+          "same NAICS subsector 190",
+          "similar EBITDA margin",
+          "same customer type (B2B)",
+          "same export profile"
+        ],
+        "differences": [
+          "revenue ₹1864 Cr vs ₹795 Cr"
+        ]
+      },
+      {
+        "duns": "221569",
+        "name": "Universal MEP Projects & Engineering Services Ltd.",
+        "score": 0.8694,
+        "weight": 1.0,
+        "borderline": false,
+        "listed": false,
+        "city": "IN-19",
+        "revenue_cr": 2839.9222,
+        "ebitda_margin": 0.0977,
+        "revenue_growth": -0.0099,
+        "ev_basis": "book",
+        "market_ev_cr": null,
+        "market_cap_cr": null,
+        "book_ev_cr": 752.1716,
+        "multiples": {
+          "EV/EBITDA": 2.7116,
+          "EV/Revenue": 0.2649,
+          "EV/EBIT": 2.7371
+        },
+        "components": {
+          "industry": 0.4,
+          "scale": 0.088,
+          "margin": 0.1314,
+          "customer": 0.15,
+          "export": 0.1
+        },
+        "selected_because": [
+          "same NAICS subsector 190",
+          "similar EBITDA margin",
+          "same customer type (B2B)",
+          "same export profile"
+        ],
+        "differences": [
+          "revenue ₹2840 Cr vs ₹795 Cr"
+        ]
+      },
+      {
+        "duns": "226306",
+        "name": "AMPL Resources Pvt Ltd.",
+        "score": 0.8619,
+        "weight": 1.0,
+        "borderline": false,
+        "listed": false,
+        "city": "IN-20",
+        "revenue_cr": 952.7922,
+        "ebitda_margin": 0.1725,
+        "revenue_growth": null,
+        "ev_basis": "book",
+        "market_ev_cr": null,
+        "market_cap_cr": null,
+        "book_ev_cr": 644.8805,
+        "multiples": {
+          "EV/EBITDA": 3.9247,
+          "EV/Revenue": 0.6768,
+          "EV/EBIT": 5.257
+        },
+        "components": {
+          "industry": 0.4,
+          "scale": 0.1694,
+          "margin": 0.1125,
+          "customer": 0.15,
+          "export": 0.03
+        },
+        "selected_because": [
+          "same NAICS subsector 190",
+          "comparable revenue scale",
+          "similar EBITDA margin",
+          "same customer type (B2B)"
+        ],
+        "differences": []
+      },
+      {
+        "duns": "239175",
+        "name": "Sigma Minerals Ltd.",
+        "score": 0.8569,
+        "weight": 1.0,
+        "borderline": false,
+        "listed": false,
+        "city": "IN-19",
+        "revenue_cr": 357.4767,
+        "ebitda_margin": 0.195,
+        "revenue_growth": 0.0672,
+        "ev_basis": "book",
+        "market_ev_cr": null,
+        "market_cap_cr": null,
+        "book_ev_cr": 219.2606,
+        "multiples": {
+          "EV/EBITDA": 3.146,
+          "EV/Revenue": 0.6134,
+          "EV/EBIT": 3.4477
+        },
+        "components": {
+          "industry": 0.4,
+          "scale": 0.1113,
+          "margin": 0.0956,
+          "customer": 0.15,
+          "export": 0.1
+        },
+        "selected_because": [
+          "same NAICS subsector 190",
+          "same customer type (B2B)",
+          "same export profile"
+        ],
+        "differences": [
+          "revenue ₹357 Cr vs ₹795 Cr"
+        ]
+      },
+      {
+        "duns": "102015",
+        "name": "ASI Industries Ltd.",
+        "score": 0.8499,
+        "weight": 1.0,
+        "borderline": true,
+        "listed": true,
+        "city": "IN-19",
+        "revenue_cr": 154.7656,
+        "ebitda_margin": 0.1573,
+        "revenue_growth": 0.0696,
+        "ev_basis": "book",
+        "market_ev_cr": null,
+        "market_cap_cr": null,
+        "book_ev_cr": 272.8812,
+        "multiples": {
+          "EV/EBITDA": 11.2095,
+          "EV/Revenue": 1.7632,
+          "EV/EBIT": 13.9087
+        },
+        "components": {
+          "industry": 0.4,
+          "scale": 0.076,
+          "margin": 0.1239,
+          "customer": 0.15,
+          "export": 0.1
+        },
+        "selected_because": [
+          "same NAICS subsector 190",
+          "similar EBITDA margin",
+          "same customer type (B2B)",
+          "same export profile"
+        ],
+        "differences": [
+          "revenue ₹155 Cr vs ₹795 Cr"
+        ]
+      },
+      {
+        "duns": "285476",
+        "name": "BGR Mining & Infra Pvt Ltd.",
+        "score": 0.8428,
+        "weight": 0.984,
+        "borderline": true,
+        "listed": false,
+        "city": "IN-20",
+        "revenue_cr": 3865.0813,
+        "ebitda_margin": 0.1687,
+        "revenue_growth": 0.3102,
+        "ev_basis": "book",
+        "market_ev_cr": null,
+        "market_cap_cr": null,
+        "book_ev_cr": 2008.9316,
+        "multiples": {
+          "EV/EBITDA": 3.0809,
+          "EV/Revenue": 0.5198,
+          "EV/EBIT": 3.7271
+        },
+        "components": {
+          "industry": 0.4,
+          "scale": 0.0775,
+          "margin": 0.1153,
+          "customer": 0.15,
+          "export": 0.1
+        },
+        "selected_because": [
+          "same NAICS subsector 190",
+          "similar EBITDA margin",
+          "same customer type (B2B)",
+          "same export profile"
+        ],
+        "differences": [
+          "revenue ₹3865 Cr vs ₹795 Cr"
+        ]
+      },
+      {
+        "duns": "215277",
+        "name": "De Beers India Pvt Ltd.",
+        "score": 0.8373,
+        "weight": 0.972,
+        "borderline": true,
+        "listed": false,
+        "city": "IN-19",
+        "revenue_cr": 111.7373,
+        "ebitda_margin": 0.1631,
+        "revenue_growth": null,
+        "ev_basis": "book",
+        "market_ev_cr": null,
+        "market_cap_cr": null,
+        "book_ev_cr": 47.2469,
+        "multiples": {
+          "EV/EBITDA": 2.5921,
+          "EV/Revenue": 0.4228,
+          "EV/EBIT": 6.6623
+        },
+        "components": {
+          "industry": 0.4,
+          "scale": 0.0677,
+          "margin": 0.1196,
+          "customer": 0.15,
+          "export": 0.1
+        },
+        "selected_because": [
+          "same NAICS subsector 190",
+          "similar EBITDA margin",
+          "same customer type (B2B)",
+          "same export profile"
+        ],
+        "differences": [
+          "revenue ₹112 Cr vs ₹795 Cr"
+        ]
+      },
+      {
+        "duns": "240146",
+        "name": "Peethambra Granites Pvt Ltd.",
+        "score": 0.8319,
+        "weight": 0.96,
+        "borderline": true,
+        "listed": false,
+        "city": "IN-19",
+        "revenue_cr": 49.3395,
+        "ebitda_margin": 0.0941,
+        "revenue_growth": null,
+        "ev_basis": "book",
+        "market_ev_cr": null,
+        "market_cap_cr": null,
+        "book_ev_cr": 89.8454,
+        "multiples": {
+          "EV/EBITDA": 19.3424,
+          "EV/Revenue": 1.821,
+          "EV/EBIT": 38.6881
+        },
+        "components": {
+          "industry": 0.4,
+          "scale": 0.0532,
+          "margin": 0.1287,
+          "customer": 0.15,
+          "export": 0.1
+        },
+        "selected_because": [
+          "same NAICS subsector 190",
+          "similar EBITDA margin",
+          "same customer type (B2B)",
+          "same export profile"
+        ],
+        "differences": [
+          "revenue ₹49 Cr vs ₹795 Cr"
+        ]
+      },
+      {
+        "duns": "212764",
+        "name": "Brahmani River Pellet Ltd.",
+        "score": 0.8309,
+        "weight": 0.958,
+        "borderline": true,
+        "listed": false,
+        "city": "IN-20",
+        "revenue_cr": 2466.26,
+        "ebitda_margin": 0.0387,
+        "revenue_growth": -0.0031,
+        "ev_basis": "book",
+        "market_ev_cr": null,
+        "market_cap_cr": null,
+        "book_ev_cr": 1475.39,
+        "multiples": {
+          "EV/EBITDA": 15.4669,
+          "EV/Revenue": 0.5982,
+          "EV/EBIT": 129.9903
+        },
+        "components": {
+          "industry": 0.4,
+          "scale": 0.0938,
+          "margin": 0.0871,
+          "customer": 0.15,
+          "export": 0.1
+        },
+        "selected_because": [
+          "same NAICS subsector 190",
+          "same customer type (B2B)",
+          "same export profile"
+        ],
+        "differences": [
+          "revenue ₹2466 Cr vs ₹795 Cr"
+        ]
+      },
+      {
+        "duns": "221975",
+        "name": "Chowgule & Co Pvt Ltd",
+        "score": 0.789,
+        "weight": 0.864,
+        "borderline": true,
+        "listed": false,
+        "city": "IN-19",
+        "revenue_cr": 865.0978,
+        "ebitda_margin": 0.0619,
+        "revenue_growth": 0.4968,
+        "ev_basis": "book",
+        "market_ev_cr": null,
+        "market_cap_cr": null,
+        "book_ev_cr": 1018.7186,
+        "multiples": {
+          "EV/EBITDA": 19.0213,
+          "EV/Revenue": 1.1776,
+          "EV/EBIT": 34.7547
+        },
+        "components": {
+          "industry": 0.4,
+          "scale": 0.1844,
+          "margin": 0.1046,
+          "customer": 0.0,
+          "export": 0.1
+        },
+        "selected_because": [
+          "same NAICS subsector 190",
+          "comparable revenue scale",
+          "same export profile"
+        ],
+        "differences": [
+          "customer mixed vs B2B"
+        ]
+      },
+      {
+        "duns": "208358",
+        "name": "Hutti Gold Mines Co. Ltd.",
+        "score": 0.7851,
+        "weight": 0.856,
+        "borderline": true,
+        "listed": false,
+        "city": "IN-19",
+        "revenue_cr": 958.3184,
+        "ebitda_margin": 0.2737,
+        "revenue_growth": null,
+        "ev_basis": "book",
+        "market_ev_cr": null,
+        "market_cap_cr": null,
+        "book_ev_cr": 1962.8223,
+        "multiples": {
+          "EV/EBITDA": 7.4842,
+          "EV/Revenue": 2.0482,
+          "EV/EBIT": 8.8964
+        },
+        "components": {
+          "industry": 0.4,
+          "scale": 0.1685,
+          "margin": 0.0366,
+          "customer": 0.15,
+          "export": 0.03
+        },
+        "selected_because": [
+          "same NAICS subsector 190",
+          "comparable revenue scale",
+          "same customer type (B2B)"
+        ],
+        "differences": []
+      },
+      {
+        "duns": "208413",
+        "name": "IREL (India) Ltd.",
+        "score": 0.7587,
+        "weight": 0.797,
+        "borderline": true,
+        "listed": false,
+        "city": "IN-19",
+        "revenue_cr": 1843.4422,
+        "ebitda_margin": 0.5278,
+        "revenue_growth": -0.1234,
+        "ev_basis": "book",
+        "market_ev_cr": null,
+        "market_cap_cr": null,
+        "book_ev_cr": 3546.8211,
+        "multiples": {
+          "EV/EBITDA": 3.6452,
+          "EV/Revenue": 1.924,
+          "EV/EBIT": 3.8971
+        },
+        "components": {
+          "industry": 0.4,
+          "scale": 0.1087,
+          "margin": 0.0,
+          "customer": 0.15,
+          "export": 0.1
+        },
+        "selected_because": [
+          "same NAICS subsector 190",
+          "same customer type (B2B)",
+          "same export profile"
+        ],
+        "differences": [
+          "revenue ₹1843 Cr vs ₹795 Cr"
+        ]
+      },
+      {
+        "duns": "208741",
+        "name": "Mineral Exploration and Consultancy Ltd.",
+        "score": 0.7555,
+        "weight": 0.79,
+        "borderline": true,
+        "listed": false,
+        "city": "IN-19",
+        "revenue_cr": 370.5617,
+        "ebitda_margin": 0.2398,
+        "revenue_growth": 0.1727,
+        "ev_basis": "book",
+        "market_ev_cr": null,
+        "market_cap_cr": null,
+        "book_ev_cr": 789.8926,
+        "multiples": {
+          "EV/EBITDA": 8.8908,
+          "EV/Revenue": 2.1316,
+          "EV/EBIT": 10.3033
+        },
+        "components": {
+          "industry": 0.4,
+          "scale": 0.1135,
+          "margin": 0.062,
+          "customer": 0.15,
+          "export": 0.03
+        },
+        "selected_because": [
+          "same NAICS subsector 190",
+          "same customer type (B2B)"
+        ],
+        "differences": [
+          "revenue ₹371 Cr vs ₹795 Cr"
+        ]
+      }
+    ],
+    "ev_basis": "Primary basis: market enterprise value (market cap + net debt) of 0 LISTED comparables. Book capital-employed proxy (15 unlisted comps) is used only as a per-method fallback when fewer than 3 listed comps exist for a metric. Peer multiples are similarity-weighted (borderline comps count less). Multiples are sector-calibrated — peer book distributions re-levelled to published trading anchors (sector 'mining' trading anchors: ev/ebitda 9.0x · ev/sales 1.9x · ev/ebit 11.2x, size factor ×1.0 (jul-2026 vintage, calibrated to observed nse sector points)); replace the anchor table with a live market feed for exact levels.",
+    "quality_percentile": 0.4,
+    "positioning": "target EBITDA margin 12.2% ranks at the 40th percentile of the peer set → central multiple taken at peer P40 (not the flat median).",
+    "market_cross_check": null,
+    "effective_peer_count": 14.18,
+    "n_borderline": 9,
+    "comparability_adjustment": {
+      "applied": false,
+      "direction": "none",
+      "pct": 0.0,
+      "target_revenue_cr": 794.9198,
+      "peer_revenue_min_cr": 49.34,
+      "peer_revenue_max_cr": 3865.08,
+      "reason": "target size within the peer scale band — no adjustment"
+    },
+    "transaction_analysis": null,
+    "equity_requires": [
+      "borrowings",
+      "cash"
+    ],
+    "notes": [
+      "multiples are SECTOR-CALIBRATED — peer book distributions re-levelled to published trading anchors (sector 'MINING' trading anchors: EV/EBITDA 9.0x · EV/Sales 1.9x · EV/EBIT 11.2x, size factor ×1.0 (Jul-2026 vintage, calibrated to observed NSE sector points)); replace the anchor table with a live market feed for exact levels",
+      "data-source caveat: Borrowings, cash and current liabilities are not in the source extract: net debt is treated as 0 with a warning, and capital employed is approximated by segment capital-employed where reported, else Net Worth.",
+      "data-source caveat: Market prices are not in the source extract: no trading multiples — the valuation runs on the disclosed book basis until a market-price feed is added."
+    ],
+    "warnings": [
+      "equity value withheld — borrowings & cash not in the data source and nothing is assumed. The enterprise-value range is reported; supply the missing figures (chat / enrichment) to bridge EV → equity."
+    ]
+  },
+  "confidence": {
+    "score": 0.594,
+    "label": "MEDIUM",
+    "breakdown": {
+      "profile": 0.16,
+      "peer_coverage": 0.189,
+      "ebitda_positive": 0.1,
+      "methods": 0.1,
+      "triangulation": 0.0,
+      "comp_tightness": 0.045
+    }
+  },
+  "audit_trail": [
+    {
+      "seq": 1,
+      "ts": "2026-07-20T03:20:53.704+00:00",
+      "stage": "run",
+      "level": "INFO",
+      "code": "START",
+      "detail": "pipeline start for query '20 Microns Ltd.'",
+      "data": {
+        "methodology_version": "2.0.0",
+        "data_source": "Accord real extract (via realdata.db)"
+      }
+    },
+    {
+      "seq": 2,
+      "ts": "2026-07-20T03:20:53.704+00:00",
+      "stage": "dnb",
+      "level": "INFO",
+      "code": "DNB_COMPANY_SEARCH",
+      "detail": "search name='20 Microns Ltd.'",
+      "data": null
+    },
+    {
+      "seq": 3,
+      "ts": "2026-07-20T03:20:53.758+00:00",
+      "stage": "resolve",
+      "level": "INFO",
+      "code": "MATCH_CANDIDATES",
+      "detail": "2 candidates; selected highest confidence",
+      "data": {
+        "candidates": 2,
+        "selected_confidence": 10
+      }
+    },
+    {
+      "seq": 4,
+      "ts": "2026-07-20T03:20:53.758+00:00",
+      "stage": "resolve",
+      "level": "DECISION",
+      "code": "TARGET_RESOLVED",
+      "detail": "'20 Microns Ltd.' -> 20 Microns Ltd. (DUNS 207635, confidence 10)",
+      "data": {
+        "query": "20 Microns Ltd.",
+        "duns": "207635",
+        "confidence": 10
+      }
+    },
+    {
+      "seq": 5,
+      "ts": "2026-07-20T03:20:53.758+00:00",
+      "stage": "dnb",
+      "level": "INFO",
+      "code": "DNB_COMPANY_INFORMATION",
+      "detail": "duns=207635 found=True",
+      "data": null
+    },
+    {
+      "seq": 6,
+      "ts": "2026-07-20T03:20:53.758+00:00",
+      "stage": "dnb",
+      "level": "INFO",
+      "code": "DNB_COMPANY_FINANCIALS",
+      "detail": "duns=207635 found=True",
+      "data": null
+    },
+    {
+      "seq": 7,
+      "ts": "2026-07-20T03:20:53.758+00:00",
+      "stage": "dnb",
+      "level": "INFO",
+      "code": "DNB_COMPANY_MANAGEMENT",
+      "detail": "duns=207635 found=True",
+      "data": null
+    },
+    {
+      "seq": 8,
+      "ts": "2026-07-20T03:20:53.758+00:00",
+      "stage": "profile",
+      "level": "DECISION",
+      "code": "TARGET_PROFILED",
+      "detail": "20 Microns Ltd.: manufacturer/finished_goods/B2B (conf 0.8)",
+      "data": {
+        "operating_model": "manufacturer",
+        "value_chain": "finished_goods",
+        "customer_type": "B2B"
+      }
+    },
+    {
+      "seq": 9,
+      "ts": "2026-07-20T03:20:53.758+00:00",
+      "stage": "validate",
+      "level": "WARN",
+      "code": "DATA_QUALITY_FAIL",
+      "detail": "debt: borrowings absent from source (net debt assumes 0)",
+      "data": {
+        "field": "debt",
+        "level": "MEDIUM"
+      }
+    },
+    {
+      "seq": 10,
+      "ts": "2026-07-20T03:20:53.758+00:00",
+      "stage": "validate",
+      "level": "WARN",
+      "code": "DATA_QUALITY_FAIL",
+      "detail": "cash: cash absent from source (net debt assumes 0)",
+      "data": {
+        "field": "cash",
+        "level": "LOW"
+      }
+    },
+    {
+      "seq": 11,
+      "ts": "2026-07-20T03:20:53.758+00:00",
+      "stage": "validate",
+      "level": "INFO",
+      "code": "DATA_QUALITY_GRADE",
+      "detail": "data-quality grade A (score 0.93), valuable=True",
+      "data": {
+        "grade": "A",
+        "score": 0.93,
+        "valuable": true,
+        "missing": [
+          "debt",
+          "cash"
+        ]
+      }
+    },
+    {
+      "seq": 12,
+      "ts": "2026-07-20T03:20:54.756+00:00",
+      "stage": "universe",
+      "level": "INFO",
+      "code": "UNIVERSE_LOADED",
+      "detail": "loaded 13619 candidate companies (audit-muted bulk build; per-company provenance available via lineage)",
+      "data": {
+        "count": 13619,
+        "cache_key": "real:C:\\Users\\Chandana\\OneDrive\\Desktop\\qwertyuiop\\valuation.project.full.pipeline\\realdata.db:2026-07-16T17:09:22+00:00"
+      }
+    },
+    {
+      "seq": 13,
+      "ts": "2026-07-20T03:20:54.763+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject Aegis Logistics Ltd.: operating_model mismatch (retailer vs manufacturer)",
+      "data": {
+        "duns": "100003",
+        "reason": "operating_model mismatch (retailer vs manufacturer)"
+      }
+    },
+    {
+      "seq": 14,
+      "ts": "2026-07-20T03:20:54.763+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject Utique Enterprises Ltd.: operating_model mismatch (unknown vs manufacturer)",
+      "data": {
+        "duns": "100014",
+        "reason": "operating_model mismatch (unknown vs manufacturer)"
+      }
+    },
+    {
+      "seq": 15,
+      "ts": "2026-07-20T03:20:54.763+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject Bombay Dyeing And Manufacturing Company Ltd.: operating_model mismatch (retailer vs manufacturer)",
+      "data": {
+        "duns": "100020",
+        "reason": "operating_model mismatch (retailer vs manufacturer)"
+      }
+    },
+    {
+      "seq": 16,
+      "ts": "2026-07-20T03:20:54.763+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject Bajaj Finance Ltd.: operating_model mismatch (retailer vs manufacturer)",
+      "data": {
+        "duns": "100034",
+        "reason": "operating_model mismatch (retailer vs manufacturer)"
+      }
+    },
+    {
+      "seq": 17,
+      "ts": "2026-07-20T03:20:54.763+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject Aditya Birla Real Estate Ltd.: operating_model mismatch (unknown vs manufacturer)",
+      "data": {
+        "duns": "100040",
+        "reason": "operating_model mismatch (unknown vs manufacturer)"
+      }
+    },
+    {
+      "seq": 18,
+      "ts": "2026-07-20T03:20:54.764+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject Bata India Ltd.: operating_model mismatch (retailer vs manufacturer)",
+      "data": {
+        "duns": "100043",
+        "reason": "operating_model mismatch (retailer vs manufacturer)"
+      }
+    },
+    {
+      "seq": 19,
+      "ts": "2026-07-20T03:20:54.764+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject BEML Ltd.: operating_model mismatch (unknown vs manufacturer)",
+      "data": {
+        "duns": "100048",
+        "reason": "operating_model mismatch (unknown vs manufacturer)"
+      }
+    },
+    {
+      "seq": 20,
+      "ts": "2026-07-20T03:20:54.764+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject Bhansali Engineering Polymers Ltd.: value_chain mismatch (raw_material vs finished_goods)",
+      "data": {
+        "duns": "100052",
+        "reason": "value_chain mismatch (raw_material vs finished_goods)"
+      }
+    },
+    {
+      "seq": 21,
+      "ts": "2026-07-20T03:20:54.764+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject Quest Capital Markets Ltd.: operating_model mismatch (unknown vs manufacturer)",
+      "data": {
+        "duns": "100069",
+        "reason": "operating_model mismatch (unknown vs manufacturer)"
+      }
+    },
+    {
+      "seq": 22,
+      "ts": "2026-07-20T03:20:54.764+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject CESC Ltd.: operating_model mismatch (unknown vs manufacturer)",
+      "data": {
+        "duns": "100084",
+        "reason": "operating_model mismatch (unknown vs manufacturer)"
+      }
+    },
+    {
+      "seq": 23,
+      "ts": "2026-07-20T03:20:54.764+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject CRISIL Ltd.: operating_model mismatch (unknown vs manufacturer)",
+      "data": {
+        "duns": "100092",
+        "reason": "operating_model mismatch (unknown vs manufacturer)"
+      }
+    },
+    {
+      "seq": 24,
+      "ts": "2026-07-20T03:20:54.764+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject Dabur India Ltd.: operating_model mismatch (unknown vs manufacturer)",
+      "data": {
+        "duns": "100096",
+        "reason": "operating_model mismatch (unknown vs manufacturer)"
+      }
+    },
+    {
+      "seq": 25,
+      "ts": "2026-07-20T03:20:54.764+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject Arvind Ltd.: operating_model mismatch (retailer vs manufacturer)",
+      "data": {
+        "duns": "100101",
+        "reason": "operating_model mismatch (retailer vs manufacturer)"
+      }
+    },
+    {
+      "seq": 26,
+      "ts": "2026-07-20T03:20:54.764+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject Hindustan Petroleum Corporation Ltd.: operating_model mismatch (distributor vs manufacturer)",
+      "data": {
+        "duns": "100104",
+        "reason": "operating_model mismatch (distributor vs manufacturer)"
+      }
+    },
+    {
+      "seq": 27,
+      "ts": "2026-07-20T03:20:54.764+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject IFCI Ltd.: operating_model mismatch (unknown vs manufacturer)",
+      "data": {
+        "duns": "100106",
+        "reason": "operating_model mismatch (unknown vs manufacturer)"
+      }
+    },
+    {
+      "seq": 28,
+      "ts": "2026-07-20T03:20:54.764+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject Mangalore Refinery And Petrochemicals Ltd.: operating_model mismatch (unknown vs manufacturer)",
+      "data": {
+        "duns": "100109",
+        "reason": "operating_model mismatch (unknown vs manufacturer)"
+      }
+    },
+    {
+      "seq": 29,
+      "ts": "2026-07-20T03:20:54.764+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject Chennai Petroleum Corporation Ltd.: operating_model mismatch (unknown vs manufacturer)",
+      "data": {
+        "duns": "100110",
+        "reason": "operating_model mismatch (unknown vs manufacturer)"
+      }
+    },
+    {
+      "seq": 30,
+      "ts": "2026-07-20T03:20:54.764+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject Reliance Capital Ltd.: operating_model mismatch (unknown vs manufacturer)",
+      "data": {
+        "duns": "100111",
+        "reason": "operating_model mismatch (unknown vs manufacturer)"
+      }
+    },
+    {
+      "seq": 31,
+      "ts": "2026-07-20T03:20:54.764+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject State Bank Of India: operating_model mismatch (unknown vs manufacturer)",
+      "data": {
+        "duns": "100112",
+        "reason": "operating_model mismatch (unknown vs manufacturer)"
+      }
+    },
+    {
+      "seq": 32,
+      "ts": "2026-07-20T03:20:54.764+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEER_REJECTED",
+      "detail": "reject Titan Company Ltd.: operating_model mismatch (unknown vs manufacturer)",
+      "data": {
+        "duns": "100114",
+        "reason": "operating_model mismatch (unknown vs manufacturer)"
+      }
+    },
+    {
+      "seq": 33,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "discover",
+      "level": "DECISION",
+      "code": "PEERS_REJECTED_SUMMARY",
+      "detail": "6786 candidates rejected in total (first 20 detailed above); by check: major_industry 314, operating_model 6284, value_chain 188",
+      "data": {
+        "total": 6786,
+        "by_check": {
+          "operating_model": 6284,
+          "value_chain": 188,
+          "major_industry": 314
+        }
+      }
+    },
+    {
+      "seq": 34,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "discover",
+      "level": "INFO",
+      "code": "PEERS_RANKED",
+      "detail": "6832 peers passed the mismatch filter and were ranked; 6786 rejected",
+      "data": {
+        "ranked": 6832,
+        "rejected": 6786
+      }
+    },
+    {
+      "seq": 35,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "value",
+      "level": "DECISION",
+      "code": "QUALITY_POSITIONED",
+      "detail": "target EBITDA margin 12.2% ranks at the 40th percentile of the peer set → central multiple taken at peer P40 (not the flat median).",
+      "data": {
+        "q_rank": 0.4,
+        "mid_q": 0.4,
+        "window": 0.2
+      }
+    },
+    {
+      "seq": 36,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "value",
+      "level": "WARN",
+      "code": "NET_DEBT_UNKNOWN",
+      "detail": "borrowings/cash absent from source; equity WITHHELD (no zero-assumption) — EV range reported instead",
+      "data": {
+        "debt_known": false,
+        "cash_known": false,
+        "equity_requires": [
+          "borrowings",
+          "cash"
+        ]
+      }
+    },
+    {
+      "seq": 37,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "value",
+      "level": "DECISION",
+      "code": "DISCOUNT_APPLIED",
+      "detail": "applied no DLOM — target is listed/public (liquid equity)",
+      "data": {
+        "discount": 0.0,
+        "revenue_cr": 794.9198,
+        "listed": true
+      }
+    },
+    {
+      "seq": 38,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "value",
+      "level": "DECISION",
+      "code": "PEERS_WEIGHTED",
+      "detail": "9/15 peers are borderline (similarity < 0.85); multiples similarity-weighted — effective peer count 14.18 of 15",
+      "data": {
+        "n_borderline": 9,
+        "n_used": 15,
+        "effective_peer_count": 14.18
+      }
+    },
+    {
+      "seq": 39,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "value",
+      "level": "DECISION",
+      "code": "FALLBACK_BOOK_EV",
+      "detail": "EV/EBITDA: <3 listed comps; falling back to book capital-employed multiples",
+      "data": {
+        "method": "EV/EBITDA",
+        "n_market": 0
+      }
+    },
+    {
+      "seq": 40,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "value",
+      "level": "DECISION",
+      "code": "SECTOR_CALIBRATED",
+      "detail": "EV/EBITDA: book multiples re-levelled ×2.32 so the peer median meets the sector trading anchor 9.0x (book median was 3.87x)",
+      "data": {
+        "method": "EV/EBITDA",
+        "anchor": 9.0,
+        "book_median": 3.874,
+        "factor": 2.323
+      }
+    },
+    {
+      "seq": 41,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "value",
+      "level": "INFO",
+      "code": "POSITION_SHRUNK",
+      "detail": "EV/EBITDA: non-market basis — margin position P40 shrunk halfway to median → P45",
+      "data": {
+        "method": "EV/EBITDA",
+        "raw_q": 0.4,
+        "shrunk_q": 0.45
+      }
+    },
+    {
+      "seq": 42,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "value",
+      "level": "INFO",
+      "code": "METHOD_COMPUTED",
+      "detail": "EV/EBITDA: positioned 8.16x on 14 sector-calibrated multiples (effective 13.18, 1 outliers dropped)",
+      "data": {
+        "method": "EV/EBITDA",
+        "multiple": 8.1621,
+        "ev_basis": "sector-calibrated",
+        "effective_n": 13.18,
+        "n_multiples": 14,
+        "n_outliers_dropped": 1
+      }
+    },
+    {
+      "seq": 43,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "value",
+      "level": "DECISION",
+      "code": "FALLBACK_BOOK_EV",
+      "detail": "EV/Revenue: <3 listed comps; falling back to book capital-employed multiples",
+      "data": {
+        "method": "EV/Revenue",
+        "n_market": 0
+      }
+    },
+    {
+      "seq": 44,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "value",
+      "level": "DECISION",
+      "code": "SECTOR_CALIBRATED",
+      "detail": "EV/Revenue: book multiples re-levelled ×2.89 so the peer median meets the sector trading anchor 1.9x (book median was 0.66x)",
+      "data": {
+        "method": "EV/Revenue",
+        "anchor": 1.9,
+        "book_median": 0.656,
+        "factor": 2.895
+      }
+    },
+    {
+      "seq": 45,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "value",
+      "level": "INFO",
+      "code": "POSITION_SHRUNK",
+      "detail": "EV/Revenue: non-market basis — margin position P40 shrunk halfway to median → P45",
+      "data": {
+        "method": "EV/Revenue",
+        "raw_q": 0.4,
+        "shrunk_q": 0.45
+      }
+    },
+    {
+      "seq": 46,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "value",
+      "level": "INFO",
+      "code": "METHOD_COMPUTED",
+      "detail": "EV/Revenue: positioned 1.75x on 14 sector-calibrated multiples (effective 13.18, 1 outliers dropped)",
+      "data": {
+        "method": "EV/Revenue",
+        "multiple": 1.7541,
+        "ev_basis": "sector-calibrated",
+        "effective_n": 13.18,
+        "n_multiples": 14,
+        "n_outliers_dropped": 1
+      }
+    },
+    {
+      "seq": 47,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "value",
+      "level": "DECISION",
+      "code": "FALLBACK_BOOK_EV",
+      "detail": "EV/EBIT: <3 listed comps; falling back to book capital-employed multiples",
+      "data": {
+        "method": "EV/EBIT",
+        "n_market": 0
+      }
+    },
+    {
+      "seq": 48,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "value",
+      "level": "DECISION",
+      "code": "SECTOR_CALIBRATED",
+      "detail": "EV/EBIT: book multiples re-levelled ×1.76 so the peer median meets the sector trading anchor 11.25x (book median was 6.41x)",
+      "data": {
+        "method": "EV/EBIT",
+        "anchor": 11.25,
+        "book_median": 6.41,
+        "factor": 1.755
+      }
+    },
+    {
+      "seq": 49,
+      "ts": "2026-07-20T03:20:54.876+00:00",
+      "stage": "value",
+      "level": "INFO",
+      "code": "POSITION_SHRUNK",
+      "detail": "EV/EBIT: non-market basis — margin position P40 shrunk halfway to median → P45",
+      "data": {
+        "method": "EV/EBIT",
+        "raw_q": 0.4,
+        "shrunk_q": 0.45
+      }
+    },
+    {
+      "seq": 50,
+      "ts": "2026-07-20T03:20:54.877+00:00",
+      "stage": "value",
+      "level": "INFO",
+      "code": "METHOD_COMPUTED",
+      "detail": "EV/EBIT: positioned 8.89x on 13 sector-calibrated multiples (effective 12.22, 2 outliers dropped)",
+      "data": {
+        "method": "EV/EBIT",
+        "multiple": 8.8865,
+        "ev_basis": "sector-calibrated",
+        "effective_n": 12.22,
+        "n_multiples": 13,
+        "n_outliers_dropped": 2
+      }
+    },
+    {
+      "seq": 51,
+      "ts": "2026-07-20T03:20:54.877+00:00",
+      "stage": "value",
+      "level": "DECISION",
+      "code": "HEADLINE_SELECTED",
+      "detail": "headline = EV/EBITDA (preferred method available)",
+      "data": {
+        "headline": "EV/EBITDA"
+      }
+    },
+    {
+      "seq": 52,
+      "ts": "2026-07-20T03:20:54.877+00:00",
+      "stage": "value",
+      "level": "INFO",
+      "code": "VALUATION_DONE",
+      "detail": "headline EV/EBITDA; 3 methods computed",
+      "data": {
+        "headline": "EV/EBITDA",
+        "n_methods": 3
+      }
+    },
+    {
+      "seq": 53,
+      "ts": "2026-07-20T03:20:54.877+00:00",
+      "stage": "confidence",
+      "level": "INFO",
+      "code": "CONFIDENCE_SCORED",
+      "detail": "MEDIUM (0.594) — triangulation 0.0, comp-tightness 0.045",
+      "data": {
+        "score": 0.594,
+        "label": "MEDIUM",
+        "breakdown": {
+          "profile": 0.16,
+          "peer_coverage": 0.189,
+          "ebitda_positive": 0.1,
+          "methods": 0.1,
+          "triangulation": 0.0,
+          "comp_tightness": 0.045
+        }
+      }
+    },
+    {
+      "seq": 54,
+      "ts": "2026-07-20T03:20:54.877+00:00",
+      "stage": "run",
+      "level": "WARN",
+      "code": "SOURCE_CAVEAT",
+      "detail": "Borrowings, cash and current liabilities are not in the source extract: net debt is treated as 0 with a warning, and capital employed is approximated by segment capital-employed where reported, else Net Worth.",
+      "data": null
+    },
+    {
+      "seq": 55,
+      "ts": "2026-07-20T03:20:54.877+00:00",
+      "stage": "run",
+      "level": "WARN",
+      "code": "SOURCE_CAVEAT",
+      "detail": "Market prices are not in the source extract: no trading multiples — the valuation runs on the disclosed book basis until a market-price feed is added.",
+      "data": null
+    },
+    {
+      "seq": 56,
+      "ts": "2026-07-20T03:20:54.877+00:00",
+      "stage": "run",
+      "level": "INFO",
+      "code": "SOURCE_LINEAGE",
+      "detail": "per-field source lineage attached to result (file + row for every key figure)",
+      "data": {
+        "fields": [
+          "identity/industry/description",
+          "revenue/EBITDA/interest/depreciation/PBT/PAT",
+          "net worth",
+          "total assets/net block/inventories",
+          "forex inflow (export flag)",
+          "prior-year revenue",
+          "P&L reconciliation"
+        ]
+      }
+    },
+    {
+      "seq": 57,
+      "ts": "2026-07-20T03:20:54.877+00:00",
+      "stage": "run",
+      "level": "INFO",
+      "code": "COMPLETE",
+      "detail": "pipeline complete: status=ok",
+      "data": {
+        "status": "ok"
+      }
+    }
+  ],
+  "validation": {
+    "kind": "observed_market_validation",
+    "as_of": "2026-07-17/20",
+    "basis": "engine EV mid vs the company's own observed NSE market cap; EV~equity proxy disclosed (no borrowings/cash in source)",
+    "n": 13,
+    "rows": [
+      {
+        "company": "20 Microns Ltd.",
+        "engine_ev_low_cr": 655.8,
+        "engine_ev_mid_cr": 794.6,
+        "engine_ev_high_cr": 2527.4,
+        "actual_mcap_cr": 714.0,
+        "delta_pct": 11.3,
+        "in_range": true,
+        "status": "ok"
+      },
+      {
+        "company": "Aarti Industries Ltd.",
+        "engine_ev_low_cr": 11659.9,
+        "engine_ev_mid_cr": 16510.6,
+        "engine_ev_high_cr": 21457.7,
+        "actual_mcap_cr": 17485.0,
+        "delta_pct": -5.6,
+        "in_range": true,
+        "status": "ok"
+      },
+      {
+        "company": "Kirloskar Brothers Ltd.",
+        "engine_ev_low_cr": 2875.5,
+        "engine_ev_mid_cr": 6162.2,
+        "engine_ev_high_cr": 9026.6,
+        "actual_mcap_cr": 13926.0,
+        "delta_pct": -55.8,
+        "in_range": false,
+        "status": "ok"
+      },
+      {
+        "company": "Mahindra EPC Irrigation Ltd.",
+        "engine_ev_low_cr": 136.4,
+        "engine_ev_mid_cr": 326.0,
+        "engine_ev_high_cr": 541.2,
+        "actual_mcap_cr": 336.0,
+        "delta_pct": -3.0,
+        "in_range": true,
+        "status": "ok"
+      },
+      {
+        "company": "Shakti Pumps (India) Ltd.",
+        "engine_ev_low_cr": 7233.4,
+        "engine_ev_mid_cr": 12196.5,
+        "engine_ev_high_cr": 17776.5,
+        "actual_mcap_cr": 6798.0,
+        "delta_pct": 79.4,
+        "in_range": false,
+        "status": "ok"
+      },
+      {
+        "company": "Roto Pumps Ltd.",
+        "engine_ev_low_cr": 861.2,
+        "engine_ev_mid_cr": 1219.0,
+        "engine_ev_high_cr": 2368.7,
+        "actual_mcap_cr": 1226.0,
+        "delta_pct": -0.6,
+        "in_range": true,
+        "status": "ok"
+      },
+      {
+        "company": "Gabriel India Ltd.",
+        "engine_ev_low_cr": 3108.1,
+        "engine_ev_mid_cr": 4360.2,
+        "engine_ev_high_cr": 5752.9,
+        "actual_mcap_cr": 19199.0,
+        "delta_pct": -77.3,
+        "in_range": false,
+        "status": "ok"
+      },
+      {
+        "company": "Fiem Industries Ltd.",
+        "engine_ev_low_cr": 4370.7,
+        "engine_ev_mid_cr": 4691.3,
+        "engine_ev_high_cr": 6382.7,
+        "actual_mcap_cr": 5726.0,
+        "delta_pct": -18.1,
+        "in_range": true,
+        "status": "ok"
+      },
+      {
+        "company": "Aarti Drugs Ltd.",
+        "engine_ev_low_cr": 2046.4,
+        "engine_ev_mid_cr": 3938.1,
+        "engine_ev_high_cr": 6581.5,
+        "actual_mcap_cr": 3854.0,
+        "delta_pct": 2.2,
+        "in_range": true,
+        "status": "ok"
+      },
+      {
+        "company": "Apollo Pipes Ltd.",
+        "engine_ev_low_cr": 552.2,
+        "engine_ev_mid_cr": 906.4,
+        "engine_ev_high_cr": 1312.2,
+        "actual_mcap_cr": 2263.0,
+        "delta_pct": -59.9,
+        "in_range": false,
+        "status": "ok"
+      },
+      {
+        "company": "Vadilal Industries Ltd.",
+        "engine_ev_low_cr": 2416.0,
+        "engine_ev_mid_cr": 3051.0,
+        "engine_ev_high_cr": 5238.0,
+        "actual_mcap_cr": 3949.0,
+        "delta_pct": -22.7,
+        "in_range": true,
+        "status": "ok"
+      },
+      {
+        "company": "The Anup Engineering Ltd.",
+        "engine_ev_low_cr": 2899.8,
+        "engine_ev_mid_cr": 3615.7,
+        "engine_ev_high_cr": 5521.4,
+        "actual_mcap_cr": 4486.0,
+        "delta_pct": -19.4,
+        "in_range": true,
+        "status": "ok"
+      },
+      {
+        "company": "Jash Engineering Ltd.",
+        "engine_ev_low_cr": 1456.8,
+        "engine_ev_mid_cr": 2107.6,
+        "engine_ev_high_cr": 3796.4,
+        "actual_mcap_cr": 3206.0,
+        "delta_pct": -34.3,
+        "in_range": true,
+        "status": "ok"
+      }
+    ],
+    "median_abs_pct": 19.4,
+    "mean_abs_pct": 30.0,
+    "n_in_range": 9,
+    "note": "Two known idiosyncratic outliers are retained deliberately; the ranges disagree with them honestly rather than being widened to swallow them.",
+    "verdict_ok": true
+  }
+}

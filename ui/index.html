@@ -1,281 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Touchless Valuation Engine</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-    --primary: #2563eb;
-    --primary-hover: #1d4ed8;
-    --bg-main: #f8fafc;
-    --surface: #ffffff;
-    --text-dark: #0f172a;
-    --text-muted: #64748b;
-    --border: #e2e8f0;
-}
-body {
-    font-family: 'Inter', sans-serif;
-    margin: 0; padding: 0; background: var(--bg-main); color: var(--text-dark);
-}
-/* Navigation */
-.nav {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 16px 40px; background: var(--surface); border-bottom: 1px solid var(--border);
-    position: sticky; top: 0; z-index: 100;
-}
-.brand { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px;}
-.brand-icon { width: 32px; height: 32px; background: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;}
-.nav-links { display: flex; gap: 24px; align-items: center; }
-.btn-login {
-    background: transparent; color: var(--text-dark); font-weight: 600; font-size: 15px;
-    border: none; cursor: pointer; padding: 8px 16px; border-radius: 8px; transition: 0.2s;
-}
-.btn-login:hover { background: #f1f5f9; }
-.btn-start {
-    background: var(--primary); color: white; border: none; padding: 10px 20px;
-    border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s;
-    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
-}
-.btn-start:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 6px 8px -1px rgba(37, 99, 235, 0.3); }
-
-/* Hero Section */
-.hero {
-    max-width: 1000px; margin: 80px auto 40px auto; text-align: center; padding: 0 20px;
-}
-.hero h1 { font-size: 56px; font-weight: 800; letter-spacing: -1.5px; margin: 0 0 20px 0; line-height: 1.1; }
-.hero h1 span { color: var(--primary); }
-.hero p { font-size: 18px; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px auto; line-height: 1.6; }
-
-/* Stats/KPI Cards */
-.stats {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1000px; margin: 0 auto 80px auto; padding: 0 20px;
-}
-.stat-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 32px 24px; text-align: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-    transition: transform 0.2s;
-}
-.stat-card:hover { transform: translateY(-5px); }
-.stat-value { font-size: 36px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
-.stat-label { font-size: 14px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;}
-.stat-desc { font-size: 13px; color: #94a3b8; margin-top: 8px; line-height: 1.4;}
-
-/* Features Section */
-.features {
-    background: white; padding: 80px 20px; border-top: 1px solid var(--border);
-}
-.features-grid {
-    max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px;
-}
-.feature { display: flex; flex-direction: column; gap: 12px; }
-.f-icon { font-size: 28px; background: #eff6ff; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 12px;}
-.feature h3 { margin: 0; font-size: 20px; font-weight: 600; }
-.feature p { margin: 0; color: var(--text-muted); line-height: 1.6; font-size: 15px; }
-
-/* Chat Modal */
-.modal-overlay {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px);
-    display: none; align-items: center; justify-content: center; z-index: 1000;
-}
-.chat-modal {
-    background: var(--surface); width: 100%; max-width: 500px; border-radius: 24px;
-    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); overflow: hidden; display: flex; flex-direction: column;
-    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-.chat-header {
-    padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;
-}
-.chat-header h3 { margin: 0; font-size: 16px; font-weight: 600; }
-.close-btn { background: none; border: none; font-size: 24px; color: var(--text-muted); cursor: pointer; line-height: 1;}
-.chat-body { padding: 24px; min-height: 300px; max-height: 500px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
-.chat-input-area { padding: 20px 24px; border-top: 1px solid var(--border); display: flex; gap: 10px; background: #fafafa;}
-.chat-input {
-    flex: 1; padding: 12px 16px; border-radius: 12px; border: 1px solid #ccc; font-size: 14px; outline: none; font-family: inherit;
-}
-.chat-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
-.chat-btn {
-    background: var(--primary); color: white; border: none; border-radius: 12px; padding: 0 20px; font-weight: 600; cursor: pointer;
-}
-.bubble { max-width: 85%; padding: 12px 16px; border-radius: 16px; font-size: 14px; line-height: 1.5; }
-.b-agent { background: #f1f5f9; color: var(--text-dark); align-self: flex-start; border-bottom-left-radius: 4px; }
-.b-me { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
-.spin {
-    display: inline-block; width: 14px; height: 14px; border: 2px solid #cbd5e1; border-top-color: var(--primary);
-    border-radius: 50%; animation: sp 0.8s linear infinite; margin-right: 6px; vertical-align: -2px;
-}
-@keyframes sp { to { transform: rotate(360deg); } }
-
-.action-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-.action-btn {
-    background: white; border: 1px solid var(--primary); color: var(--primary);
-    padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; text-align: left;
-}
-.action-btn:hover { background: #eff6ff; }
-.action-btn small { display: block; font-weight: 400; color: #64748b; font-size: 12px; margin-top: 4px; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Touchless Valuation Engine</title>
+    <link rel="stylesheet" href="/design-system.css?v=2">
 </head>
 <body>
 
-<nav class="nav">
-    <div class="brand">
-        <div class="brand-icon">T</div>
+<!-- Global Nav -->
+<nav class="global-nav">
+    <a href="/" class="global-nav-brand">
+        <div class="global-nav-brand-icon">T</div>
         Touchless Valuation Engine
-    </div>
-    <div class="nav-links">
-        <button class="btn-login" onclick="alert('Login functionality coming soon!')">Login</button>
-        <button class="btn-start" onclick="openChat()">Start Valuation</button>
+    </a>
+    <div class="global-nav-links">
+        <a href="workflow.html" class="global-nav-link">Workflow & Vision</a>
+        <button class="btn btn-ghost btn-sm" onclick="alert('Login coming soon!')">Login</button>
     </div>
 </nav>
 
-<section class="hero">
-    <h1>Value any Indian MSME in <span>seconds.</span></h1>
-    <p>The first agentic valuation engine that combines a 42k+ company database, live PDF extraction, and conversational intake to produce audited, confidence-scored reports.</p>
-    <button class="btn-start" style="padding: 16px 32px; font-size: 18px;" onclick="openChat()">Start Touchless Valuation →</button>
-</section>
+<div class="page-container">
+    
+    <!-- Breadcrumb / context line -->
+    <div class="breadcrumb mb-5">
+        <a href="/">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="text-small" style="color:var(--ink)">Valuation Engine</span>
+    </div>
 
-<section class="stats">
-    <div class="stat-card">
-        <div class="stat-value">42,951</div>
-        <div class="stat-label">Listed Companies</div>
-        <div class="stat-desc">Ground-truth financial data spanning 5 years, sourced from verified MCA filings.</div>
+    <!-- Page Header (Universal Template) -->
+    <div class="page-header">
+        <div class="page-title-area">
+            <h1 class="text-display">Value any Indian MSME in seconds.</h1>
+            <p class="text-body color-ink-secondary" style="max-width: 600px;">
+                The first deterministic valuation engine that combines a 42k+ company database, live PDF extraction, and conversational intake to produce audited, confidence-scored reports.
+            </p>
+        </div>
+        <div>
+            <button class="btn btn-primary btn-lg" onclick="openChat()">Start Touchless Valuation</button>
+        </div>
     </div>
-    <div class="stat-card">
-        <div class="stat-value">98.4%</div>
-        <div class="stat-label">Extraction Accuracy</div>
-        <div class="stat-desc">Our 9-layer EWS hybrid pipeline perfectly structures Unlisted PDF annual reports.</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-value">3</div>
-        <div class="stat-label">Valuation Methods</div>
-        <div class="stat-desc">Triangulated EV/EBITDA, EV/Revenue, and P/E multiples with automated peer discovery.</div>
-    </div>
-</section>
 
-<section class="features">
-    <div class="features-grid">
-        <div class="feature">
-            <div class="f-icon">🏢</div>
-            <h3>Listed Company Analysis</h3>
-            <p>Type any listed company name and instantly receive an audited valuation report. Complete with peer comparisons, filters, and full line-by-line lineage trace back to the source data.</p>
-        </div>
-        <div class="feature">
-            <div class="f-icon">📄</div>
-            <h3>PDF Ground Truth Extraction</h3>
-            <p>Have an unlisted company's Annual Report? Upload the PDF and watch our Vision-Language Model pipeline extract and normalize the balance sheet and P&L in real-time.</p>
-        </div>
-        <div class="feature">
-            <div class="f-icon">💬</div>
-            <h3>Agentic Manual Intake</h3>
-            <p>Don't have the PDF? Answer 12 targeted questions about your unlisted MSME in our guided chat. We'll find your closest listed peers and compute an accurate valuation.</p>
-        </div>
-        <div class="feature">
-            <div class="f-icon">📊</div>
-            <h3>Professional Reports</h3>
-            <p>Every valuation outputs into a stunning, presentation-ready dashboard. Export the final results to PDF for your board, investors, or clients.</p>
+    <!-- Metric Row -->
+    <div class="page-section">
+        <div class="flex gap-5">
+            <div class="metric-block" style="flex: 1;">
+                <div class="metric-label">Listed Companies</div>
+                <div class="metric-val mono">42,951</div>
+                <div class="metric-delta color-ink-secondary">Ground-truth financial data spanning 5 years</div>
+            </div>
+            <div class="metric-block" style="flex: 1;">
+                <div class="metric-label">Extraction Accuracy</div>
+                <div class="metric-val mono">98.4%</div>
+                <div class="metric-delta color-ink-secondary">9-layer EWS hybrid pipeline</div>
+            </div>
+            <div class="metric-block" style="flex: 1;">
+                <div class="metric-label">Valuation Methods</div>
+                <div class="metric-val mono">3</div>
+                <div class="metric-delta color-ink-secondary">EV/EBITDA, EV/Revenue, P/E</div>
+            </div>
         </div>
     </div>
-</section>
 
-<!-- Chat Modal Overlay -->
-<div class="modal-overlay" id="modalOverlay">
-    <div class="chat-modal">
-        <div class="chat-header">
-            <h3>Valuation Assistant</h3>
-            <button class="close-btn" onclick="closeChat()">&times;</button>
+    <!-- Main Content -->
+    <div class="page-section">
+        <div class="page-section-inner">
+            <div class="flex gap-5">
+                <div class="card" style="flex: 1;">
+                    <h3 class="text-h3 mb-2">Listed Company Analysis</h3>
+                    <p class="text-body color-ink-secondary">Type any listed company name and instantly receive an audited valuation report. Complete with peer comparisons, filters, and full line-by-line lineage trace back to the source data.</p>
+                </div>
+                <div class="card" style="flex: 1;">
+                    <h3 class="text-h3 mb-2">PDF Ground Truth Extraction</h3>
+                    <p class="text-body color-ink-secondary">Have an unlisted company's Annual Report? Upload the PDF and watch our pipeline extract and normalize the balance sheet and P&L in real-time.</p>
+                </div>
+            </div>
+            <div class="flex gap-5">
+                <div class="card" style="flex: 1;">
+                    <h3 class="text-h3 mb-2">Agentic Manual Intake</h3>
+                    <p class="text-body color-ink-secondary">Don't have the PDF? Answer targeted questions about your unlisted MSME in our guided chat. We'll find your closest listed peers and compute an accurate valuation.</p>
+                </div>
+                <div class="card" style="flex: 1;">
+                    <h3 class="text-h3 mb-2">Professional Reports</h3>
+                    <p class="text-body color-ink-secondary">Every valuation outputs into a presentation-ready dashboard. Export the final results to PDF for your board, investors, or clients.</p>
+                </div>
+            </div>
         </div>
-        <div class="chat-body" id="chatBody">
-            <!-- Chat history goes here -->
+    </div>
+
+</div>
+
+<!-- Global Footer -->
+<footer class="global-footer">
+    <div class="text-small">© 2026 Touchless Valuation Engine. All rights reserved.</div>
+    <div class="text-small">Confidential & Proprietary</div>
+</footer>
+
+<!-- Chat Modal overlay from design system -->
+<div class="modal-overlay" id="chatModalOverlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="text-h3">Valuation Assistant</h3>
+            <button class="btn btn-ghost btn-sm" onclick="closeChat()">✕</button>
         </div>
-        <div class="chat-input-area" id="chatInputArea">
-            <input type="text" id="chatInput" class="chat-input" placeholder="e.g. Woodward or My Startup" autocomplete="off">
-            <button class="chat-btn" onclick="handleChatSubmit()">Send</button>
+        <div class="modal-body">
+            <div class="flex-col gap-3 mb-4" id="chatBody" style="min-height: 200px; max-height: 400px; overflow-y: auto;">
+                <!-- Chat bubbles -->
+            </div>
+            <div class="flex gap-2" id="chatInputArea">
+                <input type="text" id="chatInput" class="input" placeholder="e.g. Woodward or My Startup" autocomplete="off">
+                <button class="btn btn-primary btn-md" onclick="handleChatSubmit()">Send</button>
+            </div>
         </div>
     </div>
 </div>
 
 <script>
-const modalOverlay = document.getElementById('modalOverlay');
-const chatBody = document.getElementById('chatBody');
-const chatInput = document.getElementById('chatInput');
-const chatInputArea = document.getElementById('chatInputArea');
+    const modalOverlay = document.getElementById('chatModalOverlay');
+    const chatBody = document.getElementById('chatBody');
+    const chatInput = document.getElementById('chatInput');
+    const chatInputArea = document.getElementById('chatInputArea');
 
-// Handle enter key
-chatInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') handleChatSubmit();
-});
+    chatInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleChatSubmit();
+    });
 
-function openChat() {
-    modalOverlay.style.display = 'flex';
-    chatBody.innerHTML = ''; // reset
-    chatInputArea.style.display = 'flex';
-    chatInput.value = '';
-    
-    appendBubble('agent', 'Hi! I am your Valuation Assistant. <br><br><b>Which company do you want to evaluate today?</b>');
-    setTimeout(() => chatInput.focus(), 100);
-}
-
-function closeChat() {
-    modalOverlay.style.display = 'none';
-}
-
-function appendBubble(kind, html) {
-    const div = document.createElement('div');
-    div.className = `bubble b-${kind}`;
-    div.innerHTML = html;
-    chatBody.appendChild(div);
-    chatBody.scrollTop = chatBody.scrollHeight;
-    return div;
-}
-
-async function handleChatSubmit() {
-    const val = chatInput.value.trim();
-    if (!val) return;
-    
-    chatInput.value = '';
-    appendBubble('me', val);
-    
-    const loadingBubble = appendBubble('agent', '<span class="spin"></span> Searching the universe...');
-    chatInputArea.style.display = 'none'; // hide input while thinking
-    
-    try {
-        const res = await fetch("/api/v1/companies/suggest?q=" + encodeURIComponent(val));
-        const data = await res.json();
-        const match = data.suggestions && data.suggestions.length > 0;
-        
-        loadingBubble.remove();
-        
-        if (match) {
-            // Listed Company
-            appendBubble('agent', `I found <b>${val}</b> in our database!<br><br>Redirecting you to the Valuation Dashboard...`);
-            setTimeout(() => {
-                window.location.href = "/report.html?q=" + encodeURIComponent(val);
-            }, 1500);
-        } else {
-            // Unlisted Company
-            let msg = `I couldn't find <b>${val}</b> in our listed universe, meaning it is an Unlisted MSME.<br><br>`;
-            msg += `How would you like to provide the financial data for this company?`;
-            msg += `<div class="action-buttons">
-                        <button class="action-btn" onclick="window.location.href='/extract/?q=${encodeURIComponent(val)}'">
-                            📄 Upload Financials (PDF)
-                            <small>Our EWS pipeline will automatically extract the figures.</small>
-                        </button>
-                        <button class="action-btn" onclick="window.location.href='/report.html?intake=true&q=${encodeURIComponent(val)}'">
-                            💬 Answer 12 Questions (Manual)
-                            <small>I'll ask you a few targeted questions about the business.</small>
-                        </button>
-                    </div>`;
-            appendBubble('agent', msg);
-            // keep input area hidden since they need to click a button
-        }
-    } catch (e) {
-        loadingBubble.innerHTML = "❌ Error connecting to the server. Please try again.";
+    function openChat() {
+        modalOverlay.classList.add('open');
+        chatBody.innerHTML = '';
         chatInputArea.style.display = 'flex';
+        chatInput.value = '';
+        
+        appendBubble('agent', 'Hi! I am your Valuation Assistant.<br><br><strong>Which company do you want to evaluate today?</strong>');
+        setTimeout(() => chatInput.focus(), 100);
     }
-}
+
+    function closeChat() {
+        modalOverlay.classList.remove('open');
+    }
+
+    function appendBubble(kind, html) {
+        const div = document.createElement('div');
+        div.style.maxWidth = '85%';
+        div.style.padding = 'var(--space-3)';
+        div.style.borderRadius = 'var(--radius-md)';
+        div.className = 'text-body';
+        
+        if (kind === 'agent') {
+            div.style.backgroundColor = 'var(--surface-sunk)';
+            div.style.color = 'var(--ink)';
+            div.style.alignSelf = 'flex-start';
+            div.style.borderBottomLeftRadius = '0';
+        } else {
+            div.style.backgroundColor = 'var(--accent)';
+            div.style.color = 'var(--surface)';
+            div.style.alignSelf = 'flex-end';
+            div.style.borderBottomRightRadius = '0';
+        }
+        
+        div.innerHTML = html;
+        chatBody.appendChild(div);
+        chatBody.scrollTop = chatBody.scrollHeight;
+        return div;
+    }
+
+    async function handleChatSubmit() {
+        const val = chatInput.value.trim();
+        if (!val) return;
+        
+        chatInput.value = '';
+        appendBubble('me', val);
+        
+        const loadingBubble = appendBubble('agent', '<span class="spinner"></span> Searching the universe...');
+        chatInputArea.style.display = 'none';
+        
+        try {
+            const res = await fetch("/api/v1/companies/suggest?q=" + encodeURIComponent(val));
+            const data = await res.json();
+            const match = data.suggestions && data.suggestions.length > 0;
+            
+            loadingBubble.remove();
+            
+            if (match) {
+                appendBubble('agent', `I found <strong>${val}</strong> in our database!<br><br>Redirecting you to the Valuation Dashboard...`);
+                setTimeout(() => {
+                    window.location.href = "/report.html?q=" + encodeURIComponent(val);
+                }, 1500);
+            } else {
+                let msg = `I couldn't find <strong>${val}</strong> in our listed universe, meaning it is an Unlisted MSME.<br><br>How would you like to provide the financial data?`;
+                msg += `<div class="flex-col gap-2" style="margin-top: var(--space-2)">
+                            <button class="btn btn-secondary btn-sm" onclick="window.location.href='/extract/?q=${encodeURIComponent(val)}'" style="justify-content: flex-start;">
+                                Upload Financials (PDF)
+                            </button>
+                            <button class="btn btn-secondary btn-sm" onclick="window.location.href='/report.html?intake=true&q=${encodeURIComponent(val)}'" style="justify-content: flex-start;">
+                                Enter manually (Guided Intake)
+                            </button>
+                        </div>`;
+                appendBubble('agent', msg);
+            }
+        } catch (e) {
+            loadingBubble.innerHTML = "Error connecting to the server. Please try again.";
+            chatInputArea.style.display = 'flex';
+        }
+    }
 </script>
 
 </body>
