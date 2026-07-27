@@ -58,7 +58,7 @@ _CACHE = {}
 def real_validation(client=None):
     """Value every observed company; return per-row comparison. Deterministic
     given the database + the pinned observation set."""
-    from run import run_pipeline, make_client
+    from valuation_run import run_pipeline, make_client
     client = client or make_client("real")
     rows = []
     for name, actual in OBSERVED.items():

@@ -35,7 +35,7 @@ new_html_start = '''<body class="bg-subtle">
 <nav class="global-nav">
     <a href="/" class="global-nav-brand">
         <div class="global-nav-brand-icon">T</div>
-        Touchless Valuation Engine
+        Deloitte Valuation Engine
     </a>
     <div class="global-nav-links">
         <a href="workflow.html" class="global-nav-link">Workflow & Vision</a>
@@ -54,7 +54,7 @@ new_html_start = '''<body class="bg-subtle">
     <!-- Page Header (Universal Template) -->
     <div class="page-header">
         <div class="page-title-area">
-            <h1 class="text-display">Touchless Valuation Flow</h1>
+            <h1 class="text-display">Deloitte Valuation Flow</h1>
             <p class="text-body color-ink-secondary" style="max-width: 800px;">
                 A step-by-step simulation demonstrating agent orchestration, extraction routing, and deterministic output.
             </p>
@@ -138,7 +138,7 @@ new_html_start = '''<body class="bg-subtle">
 
 <!-- Global Footer -->
 <footer class="global-footer">
-    <div class="text-small">© 2026 Touchless Valuation Engine. All rights reserved.</div>
+    <div class="text-small">© 2026 Deloitte Valuation Engine. All rights reserved.</div>
     <div class="text-small">Confidential & Proprietary</div>
 </footer>
 '''

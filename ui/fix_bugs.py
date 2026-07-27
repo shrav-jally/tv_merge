@@ -120,7 +120,7 @@ def fix_workflow():
     html = html.replace("getComputedStyle(document.body).getPropertyValue('--surface')", "'#FFFFFF'")
     html = html.replace("getComputedStyle(document.body).getPropertyValue('--paper')", "'#FBFAF8'")
 
-    html = html.replace("getComputedStyle(document.body).getPropertyValue('--accent')", "'#1D3A5F'")
+    html = html.replace("getComputedStyle(document.body).getPropertyValue('--accent')", "'#86BC25'")
     html = html.replace("getComputedStyle(document.body).getPropertyValue('--positive')", "'#1B6B4A'")
     html = html.replace("getComputedStyle(document.body).getPropertyValue('--negative')", "'#9B2C2C'")
     html = html.replace("getComputedStyle(document.body).getPropertyValue('--warning')", "'#8A6D1F'")

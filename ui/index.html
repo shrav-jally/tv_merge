@@ -4,14 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Touchless Valuation Engine</title>
-    <link rel="stylesheet" href="/design-system.css?v=2">
+    <link rel="stylesheet" href="/design-system.css?v=4">
+    <style>
+        .home-feature-card {
+            position: relative;
+            overflow: hidden;
+            min-height: 150px;
+            cursor: default;
+            transition: transform var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+        }
+
+        .home-feature-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-overlay);
+        }
+
+        .home-feature-desc {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(6px);
+            transition: max-height var(--duration-slow) var(--ease-standard), opacity var(--duration-slow) var(--ease-standard), transform var(--duration-slow) var(--ease-standard);
+        }
+
+        .home-feature-card:hover .home-feature-desc,
+        .home-feature-card:focus-within .home-feature-desc {
+            max-height: 160px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .home-feature-title {
+            margin-bottom: var(--space-2);
+        }
+    </style>
 </head>
 <body>
 
 <!-- Global Nav -->
 <nav class="global-nav">
     <a href="/" class="global-nav-brand">
-        <div class="global-nav-brand-icon">T</div>
+        <div class="global-nav-brand-icon">D</div>
         Touchless Valuation Engine
     </a>
     <div class="global-nav-links">
@@ -22,15 +56,8 @@
 
 <div class="page-container">
     
-    <!-- Breadcrumb / context line -->
-    <div class="breadcrumb mb-5">
-        <a href="/">Home</a>
-        <span class="breadcrumb-separator">/</span>
-        <span class="text-small" style="color:var(--ink)">Valuation Engine</span>
-    </div>
-
     <!-- Page Header (Universal Template) -->
-    <div class="page-header">
+    <div class="page-header" style="flex-direction:column; align-items:center; text-align:center; gap: var(--space-5); margin-bottom: var(--space-8); min-height: 42vh; justify-content:center;">
         <div class="page-title-area">
             <h1 class="text-display">Value any Indian MSME in seconds.</h1>
             <p class="text-body color-ink-secondary" style="max-width: 600px;">
@@ -38,28 +65,7 @@
             </p>
         </div>
         <div>
-            <button class="btn btn-primary btn-lg" onclick="openChat()">Start Touchless Valuation</button>
-        </div>
-    </div>
-
-    <!-- Metric Row -->
-    <div class="page-section">
-        <div class="flex gap-5">
-            <div class="metric-block" style="flex: 1;">
-                <div class="metric-label">Listed Companies</div>
-                <div class="metric-val mono">42,951</div>
-                <div class="metric-delta color-ink-secondary">Ground-truth financial data spanning 5 years</div>
-            </div>
-            <div class="metric-block" style="flex: 1;">
-                <div class="metric-label">Extraction Accuracy</div>
-                <div class="metric-val mono">98.4%</div>
-                <div class="metric-delta color-ink-secondary">9-layer EWS hybrid pipeline</div>
-            </div>
-            <div class="metric-block" style="flex: 1;">
-                <div class="metric-label">Valuation Methods</div>
-                <div class="metric-val mono">3</div>
-                <div class="metric-delta color-ink-secondary">EV/EBITDA, EV/Revenue, P/E</div>
-            </div>
+            <button class="btn btn-primary btn-lg" onclick="openChat()" style="min-width: 320px; height: 56px; padding: 0 var(--space-6); font-size: 16px; box-shadow: var(--shadow-overlay);">Start Touchless Valuation</button>
         </div>
     </div>
 
@@ -67,24 +73,42 @@
     <div class="page-section">
         <div class="page-section-inner">
             <div class="flex gap-5">
-                <div class="card" style="flex: 1;">
-                    <h3 class="text-h3 mb-2">Listed Company Analysis</h3>
-                    <p class="text-body color-ink-secondary">Type any listed company name and instantly receive an audited valuation report. Complete with peer comparisons, filters, and full line-by-line lineage trace back to the source data.</p>
+                <div class="card home-feature-card" style="flex: 1;">
+                    <h3 class="text-h3 home-feature-title">Listed Company Analysis</h3>
+                        <p class="text-body color-ink-secondary home-feature-desc">Type any listed company name and instantly receive an audited valuation report. Complete with peer comparisons, filters, and full line-by-line lineage trace back to the source data.</p>
                 </div>
-                <div class="card" style="flex: 1;">
-                    <h3 class="text-h3 mb-2">PDF Ground Truth Extraction</h3>
-                    <p class="text-body color-ink-secondary">Have an unlisted company's Annual Report? Upload the PDF and watch our pipeline extract and normalize the balance sheet and P&L in real-time.</p>
+                <div class="card home-feature-card" style="flex: 1;">
+                    <h3 class="text-h3 home-feature-title">PDF Ground Truth Extraction</h3>
+                    <p class="text-body color-ink-secondary home-feature-desc">Have an unlisted company's Annual Report? Upload the PDF and watch the pipeline extract and normalize the balance sheet and P&L in real-time.</p>
                 </div>
             </div>
             <div class="flex gap-5">
-                <div class="card" style="flex: 1;">
-                    <h3 class="text-h3 mb-2">Agentic Manual Intake</h3>
-                    <p class="text-body color-ink-secondary">Don't have the PDF? Answer targeted questions about your unlisted MSME in our guided chat. We'll find your closest listed peers and compute an accurate valuation.</p>
+                <div class="card home-feature-card" style="flex: 1;">
+                    <h3 class="text-h3 home-feature-title">Agentic Manual Intake</h3>
+                    <p class="text-body color-ink-secondary home-feature-desc">Don't have the PDF? Answer targeted questions about your unlisted MSME in our guided chat. We'll find your closest listed peers and compute an accurate valuation.</p>
                 </div>
-                <div class="card" style="flex: 1;">
-                    <h3 class="text-h3 mb-2">Professional Reports</h3>
-                    <p class="text-body color-ink-secondary">Every valuation outputs into a presentation-ready dashboard. Export the final results to PDF for your board, investors, or clients.</p>
+                <div class="card home-feature-card" style="flex: 1;">
+                    <h3 class="text-h3 home-feature-title">Professional Reports</h3>
+                    <p class="text-body color-ink-secondary home-feature-desc">Every valuation outputs into a presentation-ready dashboard. Export the final results to PDF for your board, investors, or clients.</p>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Metric Row -->
+    <div class="page-section" style="margin-top: var(--space-8); padding-top: var(--space-5);">
+        <div class="flex gap-4" style="flex-wrap: wrap;">
+            <div class="metric-block" title="Ground-truth financial data spanning 5 years" style="flex: 1; min-width: 180px; padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: #000000;">
+                <div class="metric-label" style="font-size: 11px; color: var(--accent);">Listed Companies</div>
+                <div class="metric-val mono" style="font-size: 22px; color: var(--accent);">42,951</div>
+            </div>
+            <div class="metric-block" title="9-layer EWS hybrid pipeline" style="flex: 1; min-width: 180px; padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: #000000;">
+                <div class="metric-label" style="font-size: 11px; color: var(--accent);">Extraction Accuracy</div>
+                <div class="metric-val mono" style="font-size: 22px; color: var(--accent);">98.4%</div>
+            </div>
+            <div class="metric-block" title="EV/EBITDA, EV/Revenue, P/E" style="flex: 1; min-width: 180px; padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: #000000;">
+                <div class="metric-label" style="font-size: 11px; color: var(--accent);">Valuation Methods</div>
+                <div class="metric-val mono" style="font-size: 22px; color: var(--accent);">3</div>
             </div>
         </div>
     </div>

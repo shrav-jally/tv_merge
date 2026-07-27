@@ -2,31 +2,31 @@
 
 :root {
   /* Surfaces */
-  --paper: #FBFAF8;
-  --surface: #FFFFFF;
-  --surface-sunk: #F4F2EE;
+  --paper: #000000;
+  --surface: #111111;
+  --surface-sunk: #111111;
 
   /* Ink */
-  --ink: #14181C;
-  --ink-secondary: #4A5158;
-  --ink-muted: #7B838C;
+  --ink: #E8E8E8;
+  --ink-secondary: #B5B5B5;
+  --ink-muted: #8A8A8A;
 
   /* Lines */
-  --line: #E3E0DA;
-  --line-strong: #C9C5BD;
+  --line: #111111;
+  --line-strong: #1F1F1F;
 
   /* Accent */
-  --accent: #1D3A5F;
-  --accent-hover: #16304F;
-  --accent-weak: #EDF1F6;
+  --accent: #86BC25;
+  --accent-hover: #6E9D1E;
+  --accent-weak: #0E1408;
 
   /* Semantic */
   --positive: #1B6B4A;
-  --positive-weak: #EBF3EF;
+  --positive-weak: #0F1712;
   --negative: #9B2C2C;
-  --negative-weak: #F7EDED;
+  --negative-weak: #120D0D;
   --warning: #8A6D1F;
-  --warning-weak: #F7F2E4;
+  --warning-weak: #121108;
 
   /* Typography */
   --font-display: \'Instrument Serif\', Georgia, serif;
@@ -179,7 +179,7 @@ h1, h2, h3, h4, h5, h6, p {
 
 .btn-primary {
   background-color: var(--accent);
-  color: var(--surface);
+  color: #000000;
 }
 .btn-primary:hover:not(:disabled) {
   background-color: var(--accent-hover);
@@ -191,18 +191,18 @@ h1, h2, h3, h4, h5, h6, p {
   border-color: var(--line);
 }
 .btn-secondary:hover:not(:disabled) {
-  background-color: var(--surface-sunk);
-  color: var(--ink);
-  border-color: var(--line-strong);
+  background-color: #000000;
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .btn-ghost {
   background-color: transparent;
-  color: var(--ink-secondary);
+  color: var(--accent);
 }
 .btn-ghost:hover:not(:disabled) {
-  background-color: var(--surface-sunk);
-  color: var(--ink);
+  background-color: #000000;
+  color: var(--accent-hover);
 }
 
 .btn-destructive {
@@ -354,9 +354,9 @@ h1, h2, h3, h4, h5, h6, p {
   text-transform: uppercase;
 }
 .badge-neutral {
-  background-color: var(--surface-sunk);
+  background-color: #000000;
   color: var(--ink-secondary);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
 }
 .badge-positive {
   background-color: var(--positive-weak);
@@ -410,7 +410,7 @@ h1, h2, h3, h4, h5, h6, p {
 .modal-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background-color: rgba(20,24,28,0.4);
+  background-color: rgba(0,0,0,0.82);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -458,7 +458,7 @@ h1, h2, h3, h4, h5, h6, p {
 .drawer-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background-color: rgba(20,24,28,0.4);
+  background-color: rgba(0,0,0,0.82);
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
@@ -493,8 +493,8 @@ h1, h2, h3, h4, h5, h6, p {
   z-index: 1010;
 }
 .toast {
-  background-color: var(--ink);
-  color: var(--surface);
+  background-color: #000000;
+  color: var(--accent);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-overlay);
@@ -690,8 +690,8 @@ h1, h2, h3, h4, h5, h6, p {
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--space-6);
-  background-color: var(--surface);
-  border-bottom: 1px solid var(--line);
+  background-color: #000000;
+  border-bottom: 1px solid var(--line-strong);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -709,8 +709,9 @@ h1, h2, h3, h4, h5, h6, p {
 .global-nav-brand-icon {
   width: 24px;
   height: 24px;
-  background-color: var(--accent);
-  color: var(--surface);
+  background-color: #000000;
+  color: var(--accent);
+  border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
@@ -731,7 +732,7 @@ h1, h2, h3, h4, h5, h6, p {
   font-weight: 500;
 }
 .global-nav-link:hover {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .page-container {

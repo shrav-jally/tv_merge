@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Touchless Valuation - Agentic Flow</title>
-  <link rel="stylesheet" href="/design-system.css?v=2" />
+  <title>Deloitte Valuation - Agentic Flow</title>
+  <link rel="stylesheet" href="/design-system.css?v=4" />
   <style>
     /* Specific interactive flow styles layered on design system */
     .flow-layout {
@@ -37,9 +37,9 @@
     }
     
     .view-tabs button.active {
-      background: var(--ink);
-      color: var(--surface);
-      border-color: var(--ink);
+      background: #000000;
+      color: var(--accent);
+      border-color: var(--accent);
     }
     
     .timeline {
@@ -139,10 +139,10 @@
       opacity: 1;
     }
     
-    .step.active::before {
+      .step.active::before {
       border-color: var(--accent);
       background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(28, 92, 171, 0.15);
+      box-shadow: 0 0 0 4px rgba(134, 188, 37, 0.18);
     }
     
     .step.past { opacity: 0.85; }
@@ -213,8 +213,8 @@
 <!-- Global Nav -->
 <nav class="global-nav">
     <a href="/" class="global-nav-brand">
-        <div class="global-nav-brand-icon">T</div>
-        Touchless Valuation Engine
+        <div class="global-nav-brand-icon">D</div>
+        Deloitte Valuation Engine
     </a>
     <div class="global-nav-links">
         <a href="workflow.html" class="global-nav-link">Workflow & Vision</a>
@@ -227,15 +227,15 @@
     <div class="breadcrumb mb-5">
         <a href="/">Home</a>
         <span class="breadcrumb-separator">/</span>
-        <span class="text-small" style="color:var(--ink)">Interactive Agentic Flow</span>
+            <span class="text-small" style="color:var(--ink)">Deloitte Interactive Agentic Flow</span>
     </div>
 
     <!-- Page Header (Universal Template) -->
     <div class="page-header">
         <div class="page-title-area">
-            <h1 class="text-display">Touchless Valuation Flow</h1>
+            <h1 class="text-display">Deloitte Valuation Flow</h1>
             <p class="text-body color-ink-secondary" style="max-width: 800px;">
-                A step-by-step simulation demonstrating agent orchestration, extraction routing, and deterministic output.
+              A step-by-step simulation demonstrating agent orchestration, extraction routing, and deterministic output.
             </p>
         </div>
         <div>
@@ -317,7 +317,7 @@
 
 <!-- Global Footer -->
 <footer class="global-footer">
-    <div class="text-small">© 2026 Touchless Valuation Engine. All rights reserved.</div>
+    <div class="text-small">© 2026 Deloitte Valuation Engine. All rights reserved.</div>
     <div class="text-small">Confidential & Proprietary</div>
 </footer>
 
@@ -604,7 +604,7 @@
     function typeColor(type) {
       if (type === 'agent') return '#1B6B4A';
       if (type === 'api') return '#8A6D1F';
-      if (type === 'decision') return '#1D3A5F';
+      if (type === 'decision') return 'var(--accent)';
       if (type === 'fallback') return '#9B2C2C';
       return '#7B838C';
     }
@@ -733,7 +733,7 @@
         const path = document.createElementNS(ns, 'path');
         path.setAttribute('d', `M ${x} ${y} L ${x + w - 24} ${y} L ${x + w} ${y + 24} L ${x + w} ${y + h} L ${x} ${y + h} Z`);
         path.setAttribute('fill', '#FFFFFF');
-        path.setAttribute('stroke', active ? '#1D3A5F' : 'var(--line-strong)');
+        path.setAttribute('stroke', active ? 'var(--accent)' : 'var(--line-strong)');
         path.setAttribute('stroke-width', active ? '2.4' : '1.6');
         path.setAttribute('filter', 'url(#nodeShadow)');
         g.appendChild(path);
@@ -741,7 +741,7 @@
         const fold = document.createElementNS(ns, 'polygon');
         fold.setAttribute('points', `${x + w - 24},${y} ${x + w - 24},${y + 24} ${x + w},${y + 24}`);
         fold.setAttribute('fill', 'var(--accent-weak)');
-        fold.setAttribute('stroke', active ? '#1D3A5F' : 'var(--line-strong)');
+        fold.setAttribute('stroke', active ? 'var(--accent)' : 'var(--line-strong)');
         fold.setAttribute('stroke-width', active ? '2.0' : '1.2');
         g.appendChild(fold);
 
@@ -817,7 +817,7 @@
 
         const g = document.createElementNS(ns, 'g');
         const active = i === idx;
-        const stroke = active ? '#1D3A5F' : typeColor(s.type);
+        const stroke = active ? 'var(--accent)' : typeColor(s.type);
         const fill = active ? 'var(--accent-weak)' : '#FFFFFF';
 
         const shape = nodeShape(s.type);
@@ -910,7 +910,7 @@
         const cY = (fromY + toY) / 2;
         p.setAttribute('d', `M ${fromX} ${fromY} C ${fromX} ${cY}, ${toX} ${cY}, ${toX} ${toY - 6}`);
         p.setAttribute('fill', 'none');
-        p.setAttribute('stroke', i < idx ? '#1D3A5F' : 'var(--line-strong)');
+        p.setAttribute('stroke', i < idx ? 'var(--accent)' : 'var(--line-strong)');
         p.setAttribute('stroke-width', i < idx ? '2.3' : '1.5');
         p.setAttribute('marker-end', 'url(#arrowHeadFlow)');
         flowchartSvg.insertBefore(p, flowchartSvg.children[1]);
@@ -935,7 +935,7 @@
             outputs: 'Route branch with API-first peer pull and report-backed fallback readiness.',
             controls: 'Decision logged for audit and reproducibility.',
             fallback: 'If report missing and fallback needed later, prompt upload before fallback step.',
-            human: 'No human-in-loop (touchless automation after Step 1).'
+            human: 'No human-in-loop (Deloitte-managed automation after Step 1).'
           },
           s3: {
             objective: 'Extract structured financial, company, and governance parameters from uploaded records.',
@@ -951,7 +951,7 @@
             outputs: 'Merged profile with source provenance across finance, company, and governance fields.',
             controls: 'Source precedence rules and conflict resolution policy.',
             fallback: 'Preserve user/extracted values when APIs are incomplete.',
-            human: 'No human-in-loop (touchless automation after Step 1).'
+            human: 'No human-in-loop (Deloitte-managed automation after Step 1).'
           },
           s5: {
             objective: 'Close data gaps before moving to peer discovery.',
@@ -967,7 +967,7 @@
             outputs: 'Ranked peer candidate list.',
             controls: 'Priority order enforced: Industry -> Sector -> Size/Scale -> Geography.',
             fallback: 'If low peer count, progressively relax filters in controlled order.',
-            human: 'No human-in-loop (touchless automation after Stage 1).'
+            human: 'No human-in-loop (Deloitte-managed automation after Stage 1).'
           },
           s7: {
             objective: 'Route peer retrieval using listing status decision logic.',
@@ -975,7 +975,7 @@
             outputs: 'API peer pull route with fallback trigger condition.',
             controls: 'Decision branch and reason stored for governance.',
             fallback: 'If peer set not found in listed API, trigger nearest-listed fallback method.',
-            human: 'No human-in-loop (touchless automation after Stage 1).'
+            human: 'No human-in-loop (Deloitte-managed automation after Stage 1).'
           },
           s8: {
             objective: 'Fetch listed peers directly from primary provider.',
@@ -983,7 +983,7 @@
             outputs: 'Peer list from direct pull.',
             controls: 'Coverage and quality checks before downstream extraction.',
             fallback: 'If peer count/coverage weak, route to controlled fallback.',
-            human: 'No human-in-loop (touchless automation after Stage 1).'
+            human: 'No human-in-loop (Deloitte-managed automation after Stage 1).'
           },
           s8u: {
             objective: 'Handle peer-not-found scenario using nearest listed peer method.',
@@ -999,7 +999,7 @@
             outputs: 'Normalized peer dataset including financial and governance context for valuation engine.',
             controls: 'API-first retrieval and completeness threshold checks.',
             fallback: 'Call extractor only for missing fields and flag confidence impact.',
-            human: 'No human-in-loop (touchless automation after Stage 1).'
+            human: 'No human-in-loop (Deloitte-managed automation after Stage 1).'
           },
           s10: {
             objective: 'Compute valuation with deterministic, auditable formulas.',
@@ -1007,7 +1007,7 @@
             outputs: 'Enterprise value and equity value range.',
             controls: 'Primary EV/EBITDA; fallback EV/Revenue; net-debt bridge.',
             fallback: 'Fallback path invoked for unreliable EBITDA scenarios.',
-            human: 'No human-in-loop (touchless automation after Stage 1).'
+            human: 'No human-in-loop (Deloitte-managed automation after Stage 1).'
           },
           s11: {
             objective: 'Quantify output reliability before report release.',
@@ -1015,7 +1015,7 @@
             outputs: 'Confidence score and confidence band.',
             controls: 'Weighted scoring framework with threshold rules.',
             fallback: 'Low confidence triggers automated caution annotation.',
-            human: 'No human-in-loop (touchless automation after Stage 1).'
+            human: 'No human-in-loop (Deloitte-managed automation after Stage 1).'
           },
           s12: {
             objective: 'Publish a business-ready valuation pack with full traceability and business context.',
@@ -1023,7 +1023,7 @@
             outputs: 'Final valuation report (PDF) and audit record.',
             controls: 'Release after deterministic workflow completion and integrity checks.',
             fallback: 'If integrity checks fail, hold report release.',
-            human: 'No human-in-loop (touchless automation after Stage 1).'
+            human: 'No human-in-loop (Deloitte-managed automation after Stage 1).'
           }
         };
 

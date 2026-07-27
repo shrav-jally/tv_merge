@@ -9,7 +9,7 @@ def cache_bust():
                 content = f.read()
             
             if 'href="design-system.css"' in content:
-                content = content.replace('href="design-system.css"', 'href="design-system.css?v=2"')
+                content = content.replace('href="design-system.css"', 'href="design-system.css?v=4"')
                 with open(filepath, 'w', encoding='utf-8') as f:
                     f.write(content)
 

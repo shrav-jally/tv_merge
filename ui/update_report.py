@@ -21,7 +21,7 @@ new_html_start = '''<body class="bg-subtle">
 <nav class="global-nav no-print">
     <a href="/" class="global-nav-brand">
         <div class="global-nav-brand-icon">T</div>
-        Touchless Valuation Engine
+        Deloitte Valuation Engine
     </a>
     <div class="global-nav-links">
         <a href="workflow.html" class="global-nav-link">Workflow & Vision</a>
@@ -83,7 +83,7 @@ new_html_start = '''<body class="bg-subtle">
             <div class="card">
                 <h3 class="text-h3 mb-2">📄 Upload financial PDFs</h3>
                 <p class="text-small color-ink-secondary mb-4">
-                    Drop annual-report PDFs and the figures will be extracted automatically into structured data. The Touchless EWS VLM extraction layer powers this part.
+                    Drop annual-report PDFs and the figures will be extracted automatically into structured data. The Deloitte EWS VLM extraction layer powers this part.
                 </p>
                 <button class="btn btn-primary btn-md" onclick="window.location.href='/extract/'">Upload PDFs</button>
             </div>
@@ -114,7 +114,7 @@ new_html_start = '''<body class="bg-subtle">
 
 <!-- Global Footer -->
 <footer class="global-footer no-print">
-    <div class="text-small">© 2026 Touchless Valuation Engine. All rights reserved.</div>
+    <div class="text-small">© 2026 Deloitte Valuation Engine. All rights reserved.</div>
     <div class="text-small">Confidential & Proprietary</div>
 </footer>
 '''

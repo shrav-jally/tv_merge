@@ -10,8 +10,8 @@ def fix_css_links():
             content = f.read()
             
         # Fix relative links to absolute root links so they work on sub-paths like /extract/
-        content = content.replace('href="design-system.css?v=2"', 'href="/design-system.css?v=2"')
-        content = content.replace('href="design-system.css"', 'href="/design-system.css?v=2"')
+        content = content.replace('href="design-system.css?v=2"', 'href="/design-system.css?v=4"')
+        content = content.replace('href="design-system.css"', 'href="/design-system.css?v=4"')
         
         with open(filepath, 'w', encoding='utf-8') as f:
             f.write(content)

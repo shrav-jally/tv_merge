@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MSME Valuation — Live Report</title>
-<link rel="stylesheet" href="/design-system.css?v=2">
+<title>Deloitte Valuation — Live Report</title>
+<link rel="stylesheet" href="/design-system.css?v=4">
 <style>
 /* Specific overrides for report.html charts and legacy elements not in design-system */
 .callout { border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-size: 13px; margin: var(--space-3) 0; border: 1px solid; }
@@ -127,8 +127,8 @@
 <!-- Global Nav -->
 <nav class="global-nav no-print">
     <a href="/" class="global-nav-brand">
-        <div class="global-nav-brand-icon">T</div>
-        Touchless Valuation Engine
+        <div class="global-nav-brand-icon">D</div>
+        Deloitte Valuation Engine
     </a>
     <div class="global-nav-links">
         <a href="workflow.html" class="global-nav-link">Workflow & Vision</a>
@@ -145,7 +145,7 @@
     <div class="breadcrumb mb-5 no-print" id="breadcrumb" style="display:none">
         <a href="/">Home</a>
         <span class="breadcrumb-separator">/</span>
-        <span class="text-small" style="color:var(--ink)" id="bc-name">Valuation</span>
+            <span class="text-small" style="color:var(--ink)" id="bc-name">Deloitte Valuation</span>
     </div>
 
     <!-- Tabs Nav -->
@@ -162,9 +162,9 @@
     <div id="hero" class="hero page-section">
         <div class="page-header">
             <div class="page-title-area">
-                <h2 class="text-display">Value an Indian MSME — audited, ranged, explained</h2>
+                    <h2 class="text-display">Value an Indian MSME — audited, ranged, Deloitte-branded</h2>
                 <p class="text-body color-ink-secondary" style="max-width: 800px;">
-                    The engine screens the whole universe through a 15-control filter chain and produces a
+                      Deloitte screens the whole universe through a 15-control filter chain and produces a
                     ranged, confidence-scored equity valuation with a complete audit trail — downloadable as PDF.
                 </p>
             </div>
@@ -190,7 +190,7 @@
             <div class="card">
                 <h3 class="text-h3 mb-2">📄 Upload financial PDFs</h3>
                 <p class="text-small color-ink-secondary mb-4">
-                    Drop annual-report PDFs and the figures will be extracted automatically into structured data. The Touchless EWS VLM extraction layer powers this part.
+                Drop annual-report PDFs and the figures will be extracted automatically into structured data. The Deloitte-branded extraction layer powers this part.
                 </p>
                 <button class="btn btn-primary btn-md" onclick="window.location.href='/extract/'">Upload PDFs</button>
             </div>
@@ -221,7 +221,7 @@
 
 <!-- Global Footer -->
 <footer class="global-footer no-print">
-    <div class="text-small">© 2026 Touchless Valuation Engine. All rights reserved.</div>
+    <div class="text-small">© 2026 Deloitte Valuation Engine. All rights reserved.</div>
     <div class="text-small">Confidential & Proprietary</div>
 </footer>
 
@@ -507,7 +507,7 @@ function cover(){
       <div class="sub">DUNS ${esc(t.duns||"—")} · CIN ${esc(t.cin||"—")} · ${esc(t.city||"")} ·
         ${t.listed?"Listed":"Unlisted (private)"} · NAICS ${esc(t.naics||"—")}</div>
       <div class="sub mono">ref ${esc(ref)} · run ${esc(meta.run_timestamp)} · ${esc(meta.data_source)} ·
-        methodology v${esc(meta.methodology_version)} · units ${esc(meta.source_units)}→${esc(meta.reporting_units)} · touchless</div>
+        methodology v${esc(meta.methodology_version)} · units ${esc(meta.source_units)}→${esc(meta.reporting_units)} · Deloitte-managed</div>
     </div>
     <div class="badges" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; align-items: center;">
       ${DATA.confidence?confBadge():""}
@@ -949,7 +949,7 @@ function auditTable(){
 function drawField(){
   const el=$("#ffchart"); if(!el)return;
   const val=DATA.valuation, t=DATA.target;
-  const series=[["EV/EBITDA","var(--accent)","#1c5cab"],["EV/Revenue","var(--positive)","#0c5c3f"],["EV/EBIT","var(--warning)","#7a5300"]];
+  const series=[["EV/EBITDA","var(--accent)","var(--accent)"],["EV/Revenue","var(--positive)","#0c5c3f"],["EV/EBIT","var(--warning)","#7a5300"]];
   const useEV=eqWithheld();
   const ms=val.methods.map(m=>useEV?{...m,equity_low_cr:m.ev_low_cr,equity_mid_cr:m.ev_mid_cr,equity_high_cr:m.ev_high_cr}:m);
   const lows=ms.map(m=>m.equity_low_cr), highs=ms.map(m=>m.equity_high_cr);
