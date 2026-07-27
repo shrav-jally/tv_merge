@@ -1138,7 +1138,7 @@ def compute_valuation(target: Company, peers, top_n=15, audit=None,
     # is itself listed we can compare our comps-derived equity to its OWN observed
     # market capitalisation. A small delta means the engine is well-calibrated.
     market_cross_check = None
-    if target.listed and target.market_cap_cr and target.market_cap_cr > 0:
+    if target.listed and target.market_cap_cr and target.market_cap_cr > 0 and h.get("equity_mid_cr") is not None:
         own = target.market_cap_cr
         delta = h["equity_mid_cr"] / own - 1.0
         market_cross_check = {

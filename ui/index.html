@@ -9,8 +9,11 @@
         .home-feature-card {
             position: relative;
             overflow: hidden;
-            min-height: 150px;
             cursor: default;
+            height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
             transition: transform var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
         }
 
@@ -45,7 +48,7 @@
 <!-- Global Nav -->
 <nav class="global-nav">
     <a href="/" class="global-nav-brand">
-        <div class="global-nav-brand-icon">D</div>
+        <div style="font-family: Arial, sans-serif; font-weight: bold; font-size: 20px; letter-spacing: -0.5px; color: #fff; margin-right: 4px;">Deloitte<span style="color: #86BC25;">.</span></div>
         Touchless Valuation Engine
     </a>
     <div class="global-nav-links">
@@ -57,15 +60,15 @@
 <div class="page-container">
     
     <!-- Page Header (Universal Template) -->
-    <div class="page-header" style="flex-direction:column; align-items:center; text-align:center; gap: var(--space-5); margin-bottom: var(--space-8); min-height: 42vh; justify-content:center;">
+    <div class="page-header" style="flex-direction:column; align-items:center; text-align:center; gap: var(--space-5); margin-bottom: var(--space-6); padding-top: var(--space-4); justify-content:center;">
         <div class="page-title-area">
-            <h1 class="text-display">Value any Indian MSME in seconds.</h1>
-            <p class="text-body color-ink-secondary" style="max-width: 600px;">
+            <h1 class="text-display" style="margin-bottom: var(--space-2);">Value any Indian MSME in seconds.</h1>
+            <p class="text-body color-ink-secondary" style="max-width: 600px; margin: 0 auto;">
                 The first deterministic valuation engine that combines a 42k+ company database, live PDF extraction, and conversational intake to produce audited, confidence-scored reports.
             </p>
         </div>
-        <div>
-            <button class="btn btn-primary btn-lg" onclick="openChat()" style="min-width: 320px; height: 56px; padding: 0 var(--space-6); font-size: 16px; box-shadow: var(--shadow-overlay);">Start Touchless Valuation</button>
+        <div style="margin-top: var(--space-2);">
+            <button class="btn btn-primary btn-lg" onclick="openChat()" style="min-width: 400px; height: 64px; padding: 0 var(--space-6); font-size: 20px; box-shadow: 0 12px 32px rgba(134, 188, 37, 0.15); font-weight: bold;">Start Touchless Valuation</button>
         </div>
     </div>
 
@@ -96,23 +99,22 @@
     </div>
 
     <!-- Metric Row -->
-    <div class="page-section" style="margin-top: var(--space-8); padding-top: var(--space-5);">
-        <div class="flex gap-4" style="flex-wrap: wrap;">
-            <div class="metric-block" title="Ground-truth financial data spanning 5 years" style="flex: 1; min-width: 180px; padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: #000000;">
+    <div class="page-section" style="margin-top: var(--space-5);">
+        <div class="flex gap-4" style="flex-wrap: wrap; justify-content: center; width: 100%; max-width: 800px; margin: 0 auto;">
+            <div class="metric-block" title="Ground-truth financial data spanning 5 years" style="flex: 1; min-width: 180px; padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: #000000; text-align: center;">
                 <div class="metric-label" style="font-size: 11px; color: var(--accent);">Listed Companies</div>
-                <div class="metric-val mono" style="font-size: 22px; color: var(--accent);">42,951</div>
+                <div class="metric-val mono" style="font-size: 24px; color: var(--accent);">42,951</div>
             </div>
-            <div class="metric-block" title="9-layer EWS hybrid pipeline" style="flex: 1; min-width: 180px; padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: #000000;">
+            <div class="metric-block" title="9-layer EWS hybrid pipeline" style="flex: 1; min-width: 180px; padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: #000000; text-align: center;">
                 <div class="metric-label" style="font-size: 11px; color: var(--accent);">Extraction Accuracy</div>
-                <div class="metric-val mono" style="font-size: 22px; color: var(--accent);">98.4%</div>
+                <div class="metric-val mono" style="font-size: 24px; color: var(--accent);">98.4%</div>
             </div>
-            <div class="metric-block" title="EV/EBITDA, EV/Revenue, P/E" style="flex: 1; min-width: 180px; padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: #000000;">
+            <div class="metric-block" title="EV/EBITDA, EV/Revenue, P/E" style="flex: 1; min-width: 180px; padding: var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: #000000; text-align: center;">
                 <div class="metric-label" style="font-size: 11px; color: var(--accent);">Valuation Methods</div>
-                <div class="metric-val mono" style="font-size: 22px; color: var(--accent);">3</div>
+                <div class="metric-val mono" style="font-size: 24px; color: var(--accent);">3</div>
             </div>
         </div>
     </div>
-
 </div>
 
 <!-- Global Footer -->

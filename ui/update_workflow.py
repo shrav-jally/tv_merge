@@ -35,7 +35,8 @@ new_html_start = '''<body class="bg-subtle">
 <nav class="global-nav">
     <a href="/" class="global-nav-brand">
         <div class="global-nav-brand-icon">T</div>
-        Deloitte Valuation Engine
+        Touchless Valuation Engine
+        <div style="font-family: Arial, sans-serif; font-weight: bold; font-size: 20px; letter-spacing: -0.5px; color: #fff; margin-right: 4px;">Deloitte<span style="color: #86BC25;">.</span></div>
     </a>
     <div class="global-nav-links">
         <a href="workflow.html" class="global-nav-link">Workflow & Vision</a>
@@ -47,31 +48,19 @@ new_html_start = '''<body class="bg-subtle">
     <!-- Breadcrumb / context line -->
     <div class="breadcrumb mb-5">
         <a href="/">Home</a>
-        <span class="breadcrumb-separator">/</span>
-        <span class="text-small" style="color:var(--ink)">Interactive Agentic Flow</span>
     </div>
 
     <!-- Page Header (Universal Template) -->
     <div class="page-header">
         <div class="page-title-area">
-            <h1 class="text-display">Deloitte Valuation Flow</h1>
+            <h1 class="text-display">Touchless Valuation Flow</h1>
             <p class="text-body color-ink-secondary" style="max-width: 800px;">
-                A step-by-step simulation demonstrating agent orchestration, extraction routing, and deterministic output.
+              A step-by-step simulation demonstrating agent orchestration, extraction routing, and deterministic output.
             </p>
-        </div>
-        <div>
-            <button class="btn btn-primary btn-lg" id="playBtnHeader">Play Simulation</button>
         </div>
     </div>
     
     <div class="page-section">
-        <div class="flex gap-2 mb-5" style="flex-wrap: wrap;">
-            <span class="badge badge-neutral">Source: TV_New version.xlsx</span>
-            <span class="badge badge-accent">Peer Priority: Industry -&gt; Sector -&gt; Size/Scale -&gt; Geography</span>
-            <span class="badge badge-positive">Valuation: EV/EBITDA Primary | EV/Revenue Fallback</span>
-        </div>
-
-        <section class="flow-layout">
           <section class="left-pane">
             <div class="tabs-nav view-tabs" style="margin-bottom: var(--space-4);">
               <button id="tabTimeline" class="tab-btn active" type="button">Vertical Timeline</button>

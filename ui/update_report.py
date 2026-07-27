@@ -21,7 +21,7 @@ new_html_start = '''<body class="bg-subtle">
 <nav class="global-nav no-print">
     <a href="/" class="global-nav-brand">
         <div class="global-nav-brand-icon">T</div>
-        Deloitte Valuation Engine
+        Touchless Valuation Engine
     </a>
     <div class="global-nav-links">
         <a href="workflow.html" class="global-nav-link">Workflow & Vision</a>
@@ -114,7 +114,7 @@ new_html_start = '''<body class="bg-subtle">
 
 <!-- Global Footer -->
 <footer class="global-footer no-print">
-    <div class="text-small">© 2026 Deloitte Valuation Engine. All rights reserved.</div>
+    <div class="text-small">© 2026 Touchless Valuation Engine. All rights reserved.</div>
     <div class="text-small">Confidential & Proprietary</div>
 </footer>
 '''

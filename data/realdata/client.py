@@ -116,8 +116,7 @@ class RealDnBClient:
             "SELECT accord, short_name, name, sector, industry, macro_sector, bse_sector, "
             "bse_industry, basic_industry, activities, src_row_basic FROM companies"
         ):
-            a, short_name, name, sector, industry, macro_sector, bse_sector, bse_industry,
-            basic_industry, activities, src_row = row
+            a, short_name, name, sector, industry, macro_sector, bse_sector, bse_industry, basic_industry, activities, src_row = row
             self._co[a] = {
                 "accord": a,
                 "short_name": short_name,

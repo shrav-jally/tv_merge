@@ -72,6 +72,24 @@ body {
   min-height: 100vh;
 }
 
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-sunk);
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
 h1, h2, h3, h4, h5, h6, p {
   margin: 0;
 }
